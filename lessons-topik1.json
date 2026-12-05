@@ -1,0 +1,81 @@
+{
+ "1-1": {
+  "t": "Eng ko'p uchraydigan so'zlar",
+  "x": [
+   "Bu darsdagi so'zlar TOPIK savollarida eng ko'p uchraydi. 듣다, 보다, 가다 va 고르다 fe'l, ya'ni harakatni bildiradi. Lug'atda ular doim -다 bilan tugaydi.",
+   "많다 va 좋다 sifat. Koreys tilida sifat ham fe'l kabi tuslanadi: 좋아요 (yaxshi), 많아요 (ko'p).",
+   "듣다 tuslanganda ㄷ harfi ㄹ ga aylanadi: 들어요. 고르다 esa 골라요 bo'ladi. 남자 va 여자 tinglash savollaridagi dialoglarda doim uchraydi."
+  ],
+  "e": [
+   ["알맞은 것을 고르십시오.", "To'g'ri javobni tanlang. (TOPIK topshirig'i)"],
+   ["남자는 영화를 봐요.", "Erkak kino ko'ryapti."],
+   ["여자는 물을 마셔요.", "Ayol suv ichyapti."],
+   ["오늘 학교에 가요.", "Bugun maktabga boraman."],
+   ["음악을 들어요. 정말 좋아요.", "Musiqa tinglayman. Juda yaxshi."]
+  ]
+ },
+ "1-2": {
+  "t": "Inkor, borlik va sanoq",
+  "x": [
+   "안 fe'ldan oldin qo'yilsa, inkor bo'ladi: 안 가요 — bormayman, 안 먹어요 — yemayman.",
+   "있다 \"bor\" degani. Teskarisi 없다 (yo'q), uni keyingi darsda o'rganamiz. 하다 \"qilmoq\" degani, ko'p fe'llar shu so'z bilan yasaladi: 공부하다, 운동하다.",
+   "-하고 \"bilan\" yoki \"va\" ma'nosini beradi: 친구하고 — do'stim bilan.",
+   "Soatni aytganda koreyscha sanoq ishlatiladi va u qisqaradi: 하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네. Masalan, 세 시 — soat uch."
+  ],
+  "e": [
+   ["지금 세 시예요.", "Hozir soat uch."],
+   ["친구하고 책을 읽어요.", "Do'stim bilan kitob o'qiyman."],
+   ["사과를 두 개 사요.", "Ikkita olma sotib olaman."],
+   ["시간이 있어요? — 네, 있어요.", "Vaqtingiz bormi? — Ha, bor."],
+   ["오늘은 운동을 안 해요.", "Bugun sport bilan shug'ullanmayman."]
+  ]
+ },
+ "1-3": {
+  "t": "Raqamlar, sana va odamlar",
+  "x": [
+   "Koreys tilida ikki xil sanoq bor. Koreyscha sanoq (하나, 둘, 셋…) soat, dona va yosh uchun ishlatiladi. Xitoycha sanoq (일, 이, 삼…) sana, pul, telefon raqami va daqiqa uchun ishlatiladi.",
+   "-일 sanani bildiradi: 팔 일 — 8-sana. 일 so'zining yana bir ma'nosi \"ish\": 일이 많아요 — ishim ko'p.",
+   "씨 ismdan keyin hurmat bilan qo'shiladi: 민수 씨. Uni o'zingizning ismingizga qo'shmang. 없다 — \"yo'q\", 있다 ning teskarisi."
+  ],
+  "e": [
+   ["친구가 우리 집에 와요.", "Do'stim bizning uyimizga keladi."],
+   ["우리 같이 가요.", "Keling, birga boraylik."],
+   ["오늘은 십오 일이에요.", "Bugun 15-sana."],
+   ["민수 씨, 이 책을 주세요.", "Minsu, bu kitobni bering."],
+   ["오늘은 일이 없어요.", "Bugun ishim yo'q."]
+  ]
+ },
+ "1-4": {
+  "t": "Kundalik hayot",
+  "x": [
+   "지금 (hozir) va 자주 (tez-tez) odatda fe'ldan oldin keladi: 자주 가요 — tez-tez boraman.",
+   "시간 \"vaqt\" va \"soat davomida\" degani: 두 시간 — ikki soat davomida. 시 esa aniq vaqtni bildiradi: 두 시 — soat ikki. Bu ikkisini adashtirmang.",
+   "제가 — \"men\" so'zining kamtarona shakli (저) va ega qo'shimchasi -가. 배 so'zi uch xil ma'noga ega: qorin, nok, kema. Qaysi biri ekanini gapdan tushunasiz.",
+   "요일 — hafta kuni: 무슨 요일이에요? — Bugun haftaning qaysi kuni?"
+  ],
+  "e": [
+   ["지금 집에서 밥을 먹어요.", "Hozir uyda ovqatlanyapman."],
+   ["저는 학교에 자주 가요.", "Men maktabga tez-tez boraman."],
+   ["오늘은 무슨 요일이에요?", "Bugun haftaning qaysi kuni?"],
+   ["제가 할게요.", "Men qilaman."],
+   ["배가 정말 아파요.", "Qornim juda og'riyapti."]
+  ]
+ },
+ "1-5": {
+  "t": "Reja va joylar",
+  "x": [
+   "내일 (ertaga) kelajakdagi ish haqida gapirganda ishlatiladi: 내일 여행을 가요 — ertaga sayohatga boraman.",
+   "살 va 살다 boshqa-boshqa so'z. 살 yoshni bildiradi va koreyscha sanoq bilan keladi: 스무 살 — yigirma yosh. 살다 \"yashamoq\" degani: 서울에 살아요.",
+   "아니다 \"emas\" degani: 학생이 아니에요 — o'quvchi emasman. 비가 오다 — \"yomg'ir yog'moq\", so'zma-so'z \"yomg'ir keladi\".",
+   "운동 — sport, 운동하다 — sport bilan shug'ullanmoq. 회사 — kompaniya, ish joyi."
+  ],
+  "e": [
+   ["내일 비가 와요.", "Ertaga yomg'ir yog'adi."],
+   ["저는 서울에 살아요.", "Men Seulda yashayman."],
+   ["동생은 열 살이에요.", "Ukam o'n yoshda."],
+   ["아버지는 회사에 다녀요.", "Otam kompaniyada ishlaydi."],
+   ["저는 의사가 아니에요.", "Men shifokor emasman."],
+   ["주말에 여행을 가요. 이 장소가 좋아요.", "Dam olish kuni sayohatga boraman. Bu joy yaxshi."]
+  ]
+ }
+}
