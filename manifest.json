@@ -1,0 +1,2 @@
+{"name":"Koreys tili platformasi · Xusniddin Sem","short_name":"Koreys tili","start_url":"./?app=1","scope":"./","display":"standalone","orientation":"portrait","background_color":"#151318","theme_color":"#151318","lang":"uz",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
