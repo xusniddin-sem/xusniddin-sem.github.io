@@ -743,6 +743,7 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .gtrow .gts{margin-top:8px}
 </style>
 <style>.gjhero+.folds{margin-top:24px}</style>
+<style>.verl{text-align:center;font-size:12px;color:var(--mute);padding:18px 0 28px}</style>
 
 <script type="module">
 {
@@ -842,7 +843,7 @@ async function fbBackend(){
   query:async(c,f,v)=>{const s=await F.getDocs(F.query(F.collection(db,c),F.where(f,'==',v)));const o={};s.docs.forEach(d=>o[d.id]=d.data());return o},
   signIn:(e,p)=>U.signInWithEmailAndPassword(auth,e,p),signOut:()=>U.signOut(auth),
   create:async(e,p)=>{const r=await U.createUserWithEmailAndPassword(auth2,e,p);const uid=r.user.uid;try{await U.signOut(auth2)}catch(x){}return uid},
-  onAuth:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email}:null))};
+  onAuth:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email}:null)),idToken:async()=>auth.currentUser?auth.currentUser.getIdToken():null};
 }
 function DEMO_EXTRA(d){const now=Date.now(),H=3600e3,C=d.col;
  C.groups={g1:{name:'TOPIK 2 pro',created:1,tg:'https://t.me/+NamunaGuruh1'},g2:{name:"Boshlang'ich A",created:2}};
@@ -2302,7 +2303,11 @@ function msgBubbles(list,me,other){let prevDay='';return list.map(m=>{const day=
  return sep+`<div class="mb ${m.f===me?'me':''}"><div class="mbx"><div class="mbt">${esc(m.x)}</div><div class="mbd">${m.f===me?'':esc(other)+' · '}${msgTime(m.at)}</div></div></div>`}).join('')}
 async function msgSend(login,from,text,base){
  let d=await Store.B.get('msgs',login);d=d||base;d.list=(d.list||[]).concat([{id:msgId(),f:from,x:text,at:Date.now()}]).slice(-300);d.last=Date.now();if(from==='s'){d.sr=Date.now();d.name=S.acc.name||S.acc.login;d.group=S.acc.group||''}else d.tr=Date.now();
- await Store.B.set('msgs',login,d);return d}
+ await Store.B.set('msgs',login,d);if(from==='s')msgNotify(text);return d}
+/* Telegram: o'quvchi yozganda ustozga bot orqali xabar (Cloudflare Worker) */
+const TG_WORKER='https://ustoz-xabar.xusniddinganiyev18.workers.dev/notify';
+async function msgNotify(text){try{if(DEMO||!Store.B.idToken)return;const tk=await Store.B.idToken();if(!tk)return;const gn=(typeof GRP!=='undefined'&&GRP&&GRP.id===S.acc.group&&GRP.g&&GRP.g.name)||'';
+ fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({name:S.acc.name||S.acc.login,group:gn,text:String(text).slice(0,1500)})}).catch(()=>{})}catch(e){}}
 
 /* o'quvchi: bosh sahifadagi kartochka */
 async function msgCard(box){if(!MSG_ON||!box||S.preview||!S.acc)return;const d=await msgLoad(S.acc.login);if(d===undefined||!document.body.contains(box))return;MSG=d||null;
@@ -2469,7 +2474,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tabs"><button data-t="list" class="${tTab==='list'?'on':''}">O'quvchilar</button><button data-t="grp" class="${tTab==='grp'?'on':''}">Guruhlar</button><button data-t="hw" class="${tTab==='hw'?'on':''}">Vazifa</button><button data-t="mock" class="${tTab==='mock'?'on':''}">Mock test</button><button data-t="med" class="${tTab==='med'?'on':''}">Media</button><button data-t="video" class="${tTab==='video'?'on':''}">Video darslar</button><button data-t="add" class="${tTab==='add'?'on':''}">Yangi o'quvchi</button><button data-t="msg" class="${tTab==='msg'?'on':''}">Xabarlar</button><button data-t="news" class="${tTab==='news'?'on':''}">E'lonlar</button><button data-t="set" class="${tTab==='set'?'on':''}">Sozlamalar</button></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 01:45</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
