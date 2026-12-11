@@ -693,6 +693,18 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .btn.pvb b{font-size:22px;font-weight:800;line-height:1.15}.btn.pvb span{font-size:14px;font-weight:600;opacity:.8}
 .oimg summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--mute,#8a7f72);list-style:none}.oimg summary::before{content:"🖼 "}.oimg[open] summary{margin-bottom:8px}.oimg .qimg{margin-top:6px}
 .tgcode{margin:12px 0 4px;padding:10px 12px;border:1px dashed var(--line,#d9cfbf);border-radius:12px;text-align:center;display:flex;flex-direction:column;gap:4px}.tgcv{font-size:24px;letter-spacing:3px;font-family:ui-monospace,Menlo,monospace;user-select:all;-webkit-user-select:all}
+.sec.k6{background:linear-gradient(135deg,#1f6f5c,#2f8f74)}.sec.k6 .big{color:#d6f5e8}
+.rvhd{background:linear-gradient(135deg,#1f6f5c,#2f8f74);color:#fff;border:0}.rvhd .mute{color:rgba(255,255,255,.82)!important}.rvk{font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:2px;opacity:.8}
+.rvl{font-weight:800;font-size:16px;margin-bottom:10px}
+.rvrow{display:flex;gap:8px;flex-wrap:wrap}.rvrow.scroll>*{flex-shrink:0}.rvrow.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.rvc{border:1.5px solid var(--line,#ddd);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:42px}.rvc i{font-style:normal;font-weight:600;font-size:12px;color:var(--mute);margin-left:4px}.rvc.on{border-color:#2f8f74;background:#e7f5ef;color:#1f6f5c}
+.rvft{display:flex;align-items:flex-end;gap:10px;margin-top:12px}.rvft label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--mute);gap:4px}.rvin{width:96px;font:inherit;font-size:22px;font-weight:800;padding:8px 10px;border:1.5px solid var(--line,#ddd);border-radius:12px;background:#fff;color:var(--ink);text-align:center}.rvdash{padding-bottom:12px;color:var(--mute)}
+.rvsel{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:10px 12px;border-radius:12px;background:#f3efe6}.rvsel .ko{font-size:15px;color:var(--mute)}
+.rvseg{display:flex;gap:4px;padding:4px;background:#ece5d8;border-radius:14px}.rvseg button{flex:1;border:0;min-height:44px;border-radius:11px;background:transparent;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}.rvseg button.on{background:var(--card,#fff);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.rvcard{cursor:pointer}.rvcard .rvu{font-size:clamp(28px,8vw,40px);font-weight:800;line-height:1.2}.rvcard .hint{margin-top:18px;opacity:.6;font-size:14px}
+.rvk2{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}.rvk2 .k{font-family:"Noto Serif KR",serif;font-size:clamp(36px,10vw,52px);color:var(--gold2)}.say.in{position:static}
+.rvbtns{display:flex;gap:10px;margin-top:18px}.rvbtns .btn{flex:1;min-height:56px;font-size:17px}
+.rvstat{display:flex;justify-content:center;gap:18px;margin-top:16px}.rvcnt{font-size:13px;font-weight:800;color:var(--mute);min-width:44px;text-align:end}
 </style>
 <style>
 /* grammatika */
@@ -1003,13 +1015,15 @@ async function viewHome(){
  if(a.track==='hangul')tiles=[
   ...(K&&K.books?K.books:[]).map((B,k)=>{const dn=B.lessons.filter(L=>testOk(t,L)).length;return tile(['k4','k1','k3'][k%3],B.id==='hangul'?'한글':B.id.toUpperCase(),B.id==='hangul'?'Hangul alifbosi':B.id.toUpperCase()+' darslik',`${B.lessons.length} ta dars · ${dn} tasi yakunlangan`,'b:'+B.id)}),
   tile('k2','영상','Video darslar',vc?vc+' ta video':"Darslar bo'yicha",ks?'video':''),
-  tile('k5','미디어','Media',mc?`${mc} ta papka${mn?` · ${mn} qism ko'rilmagan`:''}`:'Seriallar va videolar','media')];
+  tile('k5','미디어','Media',mc?`${mc} ta papka${mn?` · ${mn} qism ko'rilmagan`:''}`:'Seriallar va videolar','media'),
+  tile('k6','복습','Takrorlash',"O'zingiz tanlagan so'zlar",'rev')];
  else tiles=[
   tile('k1','말',"Lug'at",V?V.words.length+" ta so'z · "+tot+" bo'lim":'Tayyorlanmoqda',V?'vocab':''),
   tile('k4','시험','Savol turlari',ks?(ks.ready?`${ks.ready} ta tayyor · ${ks.all} ta tur`:`${ks.all} ta bo'lim · tez orada`):'Tayyorlanmoqda',ks?'qt':''),
   tile('k2','영상','Video darslar',vc?vc+' ta video':"Darslar bo'yicha",V||ks?'video':''),
   tile('k5','미디어','Media',mc?`${mc} ta papka${mn?` · ${mn} qism ko'rilmagan`:''}`:'Seriallar va videolar','media'),
-  tile('k3','문법','Grammatika',G?`${G.all.length} ta grammatika · ${gd} tasi o'tilgan`:'Tayyorlanmoqda',G?'gram':'')];
+  tile('k3','문법','Grammatika',G?`${G.all.length} ta grammatika · ${gd} tasi o'tilgan`:'Tayyorlanmoqda',G?'gram':''),
+  tile('k6','복습','Takrorlash',V?"O'zingiz tanlagan so'zlar":'Tayyorlanmoqda',V?'rev':'')];
  app.innerHTML=topBar(T.name,S.preview)+`<div class="wrap">
   ${S.preview?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Ko'rish rejimi: o'quvchi ekrani. Natijalar saqlanmaydi.</div>`:''}
   <div id="hwc"></div><div id="mkc"></div>
@@ -1020,7 +1034,7 @@ async function viewHome(){
   <div class="secs">${tiles.join('')}</div>
   <div style="text-align:center;margin-top:24px">${S.preview?'':installBtn()} <button class="btn line sm" id="lo">${IC.out} ${S.preview?"O'qituvchi paneliga qaytish":'Chiqish'}</button></div></div>`;
  bindSound();const bk=$('#bk');if(bk)bk.onclick=()=>viewTeacher();$('#lo').onclick=S.preview?()=>viewTeacher():logout;
- const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia};
+ const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia,rev:viewRev};
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.pop();const v=b.dataset.s;if(v.startsWith('b:'))viewBook(v.slice(2),viewHome);else go[v]()});
  rankCard($('#rkc'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
 }
@@ -1123,7 +1137,7 @@ function sylVar(c){const x=c.charCodeAt(0)-0xAC00;if(x<0||x>11171)return null;co
 const buildable=w=>{const s=plain(w.ko).replace(/^-/,'');const n=s.replace(/\s/g,'').length;return /^[가-힣\s]+$/.test(s)&&n>=2&&n<=6};
 const OKS=["To'g'ri!","Barakalla!","A'lo!","Ajoyib!","Juda yaxshi!","Aynan shunday!"];
 const BADS=["Afsus, xato","Bu safar emas","Yana bir bor qarang"];
-function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr}){
+function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr,voice}){
  FLOW_ALL=all||null;const P=pts||CTX.lesson;
  let i=0,mistakes=0,correct=0,combo=0,maxCombo=0,net=0,lastG=0,tmo=null,tmi=null;
  const clearT=()=>{clearTimeout(tmo);clearInterval(tmi);tmo=tmi=null};
@@ -1154,8 +1168,8 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr}){
  };
  const drawChoice=s=>{const w=s.w,ku=s.type==='ku',veil=(mode==='test'||mode==='hw')&&!s.seen&&!tmr;s.seen=1;const opts=s.opts||(s.opts=shuffle([w,...distract(w,pool,ku?'uz':'ko',3)]));
   shell(`<div class="ask">${ku?"Bu so'zning ma'nosi qaysi?":"Koreyschasini toping"}</div><div class="prompt">${ku?`<button class="say" id="sy" aria-label="Eshitish">${IC.say}</button><div class="k">${esc(w.ko)}</div>`:`<div class="u">${esc(w.uz)}</div>`}</div><div class="opts ${veil?'veil':''}" id="ops">${opts.map((o,k)=>`<button class="opt ${ku?'':'ko'}" data-k="${k}">${esc(ku?o.uz:o.ko)}</button>`).join('')}</div>${veil?`<button class="vlb" id="vl">Avval o'zingiz eslang… <u>variantlarni ko'rsatish</u></button>`:''}${idkBtn}`);
-  const sy=$('#sy');if(sy)sy.onclick=()=>speak(w.ko);if(veil){const un=()=>{const o=$('#ops'),v=$('#vl');if(o)o.classList.remove('veil');if(v)v.remove()};$('#vl').onclick=un;setTimeout(un,1600)}bindIdk(()=>{app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');feedback(false,w,true)});startT(s,()=>{app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');timeUp(w)});
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');if(o===w){if(!ku)speak(w.ko);feedback(true,w)}else{b.classList.add('wrong');feedback(false,w)}});
+  const sy=$('#sy');if(sy)sy.onclick=()=>speak(w.ko);if(veil){const un=()=>{const o=$('#ops'),v=$('#vl');if(o)o.classList.remove('veil');if(v)v.remove()};$('#vl').onclick=un;setTimeout(un,1600)}bindIdk(()=>{app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');if(voice)speak(w.ko);feedback(false,w,true)});startT(s,()=>{app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');timeUp(w)});
+  if(voice&&ku)setTimeout(()=>speak(w.ko),250);app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];app.querySelectorAll('.opt').forEach(x=>x.disabled=true);app.querySelectorAll('.opt')[opts.indexOf(w)].classList.add('right');if(voice)speak(w.ko);if(o===w){if(!ku&&!voice)speak(w.ko);feedback(true,w)}else{b.classList.add('wrong');feedback(false,w)}});
  };
  const drawQ=s=>{const it=s.it,long=it.o.some(o=>o.length>12);
   shell(`<div class="ask">${esc(it.ask||"To'g'ri javobni tanlang")}</div>${qPrompt(it)}<div class="opts ${long?'one':''}">${it.o.map((o,k)=>`<button class="opt ${it.ko?'ko':''} ${it.ko&&o.length>6?'sm2':''}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`);
@@ -2656,6 +2670,88 @@ async function tTg(){
   b.disabled=false;b.textContent="Hozir yuborib ko'rish"};
 }
 
+/* ---------- o'quvchi: «Takrorlash» — o'zi tanlagan so'zlar bo'yicha erkin mashq ---------- */
+const REV_CAP=20;
+function revKey(){return 'kp_rev_'+((S.acc&&S.acc.login)||'')+'_'+((S.acc&&S.acc.track)||'')}
+async function viewRev(){
+ const tr=S.acc.track,V=await hwVocab(tr);
+ if(!V.all.length){toast("So'zlar hali tayyor emas");return viewHome()}
+ const st=Object.assign({bk:(V.books&&V.books[0]||{}).id||'',a:1,b:Math.min(20,V.all.length),dir:'mix'},LS.get(revKey(),{}));
+ const kurs=!V.vocab&&V.books&&V.books.length;
+ const book=()=>kurs?(V.books.find(x=>x.id===st.bk)||V.books[0]):{id:'',from:0,to:V.all.length,bk:''};
+ const range=()=>{const B=book(),max=B.to-B.from;let a=Math.max(1,Math.min(+st.a||1,max)),b=Math.max(1,Math.min(+st.b||1,max));if(b<a)[a,b]=[b,a];return{B,a,b,from:B.from+a-1,to:B.from+b}};
+ const draw=()=>{const B=book(),max=B.to-B.from,R=range(),k=R.to-R.from,ws=V.all.slice(R.from,R.to);
+  const les=kurs?V.les.filter(l=>l.bid===B.id):[];
+  const units=!kurs?Array.from({length:Math.ceil(V.all.length/UNIT)},(_,u)=>[u*UNIT+1,Math.min((u+1)*UNIT,V.all.length)]):[];
+  app.innerHTML=topBar('Takrorlash',true)+`<div class="wrap">
+   <div class="card rvhd"><div class="ko rvk">복습</div><div class="t-h">O'zingiz uchun takrorlash</div><p class="t-s mute" style="margin:4px 0 0">Yodlagan so'zlaringiz oralig'ini tanlang. Bu test emas: so'z chiqadi, siz eslashga harakat qilasiz, keyin javobni ochib ko'rasiz. Xohlagancha takrorlang — «Yakunlash» ni bosmaguningizcha so'zlar aylanib turaveradi.</p></div>
+   <div class="card"><div class="rvl">1. Qaysi so'zlar?</div>
+    ${kurs?`<div class="rvrow">${V.books.map(x=>`<button class="rvc ${x.id===B.id?'on':''}" data-bk="${esc(x.id)}">${esc(x.bk)}</button>`).join('')}</div>`:''}
+    <div class="rvft"><label>dan<input class="rvin" id="ra" type="number" inputmode="numeric" min="1" max="${max}" value="${R.a}"></label><span class="rvdash">—</span><label>gacha<input class="rvin" id="rb" type="number" inputmode="numeric" min="1" max="${max}" value="${R.b}"></label><span class="t-s mute grow" style="text-align:end">jami ${max} ta so'z</span></div>
+    <div class="rvsel"><b>${k} ta so'z tanlandi</b><span class="ko">${esc(ws.slice(0,4).map(w=>w.ko).join(' · '))}${k>4?' …':''}</span></div>
+    ${les.length?`<div class="t-s mute" style="margin:12px 0 6px">Yoki darsni tanlang:</div><div class="rvrow">${les.map(l=>`<button class="rvc ${R.a===l.from-B.from+1&&R.b===l.to-B.from?'on':''}" data-la="${l.from-B.from+1}" data-lb="${l.to-B.from}">${l.n}-dars <i>${l.from-B.from+1}–${l.to-B.from}</i></button>`).join('')}</div>`:''}
+    ${units.length?`<div class="t-s mute" style="margin:12px 0 6px">Yoki bo'limni tanlang:</div><div class="rvrow scroll">${units.map(([x,y],u)=>`<button class="rvc ${R.a===x&&R.b===y?'on':''}" data-la="${x}" data-lb="${y}">${u+1}-bo'lim <i>${x}–${y}</i></button>`).join('')}</div>`:''}
+   </div>
+   <div class="card"><div class="rvl">2. Qaysi tomoni ko'rsatilsin?</div>
+    <div class="rvseg">${[['mix','Aralash'],['ku','Ko → Uz'],['uk','Uz → Ko']].map(([v,t])=>`<button class="${st.dir===v?'on':''}" data-dir="${v}">${t}</button>`).join('')}</div>
+    <p class="t-s mute" style="margin:8px 0 0">Ko → Uz: koreyscha so'z chiqadi, ma'nosini eslaysiz. Uz → Ko: aksincha. Aralash: har safar navbatma-navbat. Koreyscha so'z bir marta eshittiriladi: Ko → Uz da so'z chiqqanda, Uz → Ko da javob ochilganda.</p></div>
+   <button class="btn gold full" id="rgo" style="margin-top:6px">Takrorlashni boshlash</button><p class="t-s mute" style="text-align:center;margin:10px 0 0">Ball takrorlashga sarflangan vaqtga qarab beriladi: har bir daqiqaga 1 ball, kuniga ${REV_CAP} balldan oshmaydi.</p></div>`;
+  bindSound();$('#bk').onclick=()=>viewHome();
+  const keep=()=>LS.set(revKey(),{bk:st.bk,a:st.a,b:st.b,dir:st.dir});
+  app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{sfx.pop();st.bk=b.dataset.bk;const B2=book();st.a=1;st.b=Math.min(20,B2.to-B2.from);keep();draw()});
+  app.querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{sfx.pop();st.a=+b.dataset.la;st.b=+b.dataset.lb;keep();draw()});
+  app.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{sfx.pop();st.dir=b.dataset.dir;keep();draw()});
+  const upd=()=>{st.a=+$('#ra').value||1;st.b=+$('#rb').value||1;keep()};
+  const live=()=>{upd();const R2=range(),k2=R2.to-R2.from,ws2=V.all.slice(R2.from,R2.to);const sel=app.querySelector('.rvsel');if(sel)sel.innerHTML=`<b>${k2} ta so'z tanlandi${(R2.a!==(+$('#ra').value)||R2.b!==(+$('#rb').value))?` (${R2.a}–${R2.b})`:''}</b><span class="ko">${esc(ws2.slice(0,4).map(w=>w.ko).join(' · '))}${k2>4?' …':''}</span>`;app.querySelectorAll('[data-la]').forEach(b=>b.classList.toggle('on',+b.dataset.la===R2.a&&+b.dataset.lb===R2.b))};
+  ['#ra','#rb'].forEach(s=>{const e=$(s);e.oninput=live;e.onchange=live;e.onkeydown=ev=>{if(ev.key==='Enter'){e.blur()}}});
+  $('#rgo').onclick=()=>{upd();const R2=range();st.a=R2.a;st.b=R2.b;keep();sfx.pop();revRun(V.all.slice(R2.from,R2.to),st.dir,R2)};
+ };
+ draw();
+}
+function revRun(words,dir,R){
+ const W=words.filter(w=>w&&w.ko&&w.uz);if(!W.length){toast("Bu oraliqda so'z topilmadi");return}
+ const lastDir=new Map(),miss=new Map();let round=0,order=[],pos=0,cur=null,open=false,shown=0,known=0,unk=0,active=0,tCard=Date.now();const t0=Date.now();
+ const newRound=()=>{round++;let o=shuffle(W);if(cur&&o.length>1&&o[0]===cur.w)[o[0],o[o.length-1]]=[o[o.length-1],o[0]];order=o;pos=0};
+ const pickDir=w=>{let d=dir;if(dir==='mix'){const p=lastDir.get(w.i);d=p?(p==='ku'?'uk':'ku'):(Math.random()<.5?'ku':'uk')}lastDir.set(w.i,d);return d};
+ const tick=()=>{active+=Math.min(30,(Date.now()-tCard)/1000);tCard=Date.now()};
+ const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ const finish=()=>{tick();hush();revDone(W,dir,R,{shown,known,unk,active,secs:Math.round((Date.now()-t0)/1000),miss:[...miss.values()]})};
+ const card=()=>{if(pos>=order.length)newRound();const w=order[pos++];cur={w,d:pickDir(w)};open=false;shown++;tCard=Date.now();paint();if(cur.d==='ku')setTimeout(()=>speak(w.ko),200)};
+ const paint=()=>{const {w,d}=cur,ku=d==='ku';
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Yakunlash">${IC.x}</button><div class="prog"><i style="width:${(pos/order.length)*100}%"></i></div><span class="rvcnt">${pos}/${order.length}</span></div>
+   <div class="stage"><div class="ask">${round>1?`${round}-aylana · `:''}${ku?"Ma'nosini eslang":"Koreyschasini eslang"}</div>
+   <div class="wcard rvcard" id="wc">${ku?`<button class="say" id="sy" aria-label="Eshitish">${IC.say}</button>`:''}
+    <div class="${ku?'k':'rvu'}">${esc(ku?w.ko:w.uz)}</div>
+    <div id="rv">${open?`<div class="reveal">${ku?`<div class="u">${esc(w.uz)}</div>`:`<div class="rvk2"><button class="say in" id="sy2" aria-label="Eshitish">${IC.say}</button><span class="k">${esc(w.ko)}</span></div>`}${w.exK?`<div class="ex"><div class="ko">${esc(w.exK)}</div><div class="tr">${esc(w.exU||'')}</div></div>`:''}</div>`:`<div class="hint">O'ylab ko'ring, keyin oching</div>`}</div></div>
+   ${open?`<div class="rvbtns"><button class="btn line rvno" id="no">Bilmadim</button><button class="btn jade rvyes" id="yes">Esladim</button></div>`:`<button class="btn plum full" id="op" style="margin-top:18px">Javobni ko'rsatish</button>`}
+   <div class="rvstat t-s mute"><span>Esladim: <b>${known}</b></span><span>Bilmadim: <b>${unk}</b></span><span>${Math.floor(active/60)} daq</span></div>
+   <button class="btn line full" id="fin" style="margin-top:14px">Yakunlash</button></div></div>`;
+  window.scrollTo(0,0);bindSound&&0;
+  $('#xx').onclick=finish;$('#fin').onclick=()=>{sfx.pop();finish()};
+  const sy=$('#sy');if(sy)sy.onclick=e=>{e.stopPropagation();speak(w.ko)};const sy2=$('#sy2');if(sy2)sy2.onclick=e=>{e.stopPropagation();speak(w.ko)};
+  if(!open){const reveal=()=>{open=true;sfx.pop();paint();if(!ku)speak(w.ko)};$('#op').onclick=reveal;$('#wc').onclick=reveal}
+  else{$('#yes').onclick=()=>{known++;miss.delete(w.i);tick();sfx.ok();card()};$('#no').onclick=()=>{unk++;miss.set(w.i,w);tick();sfx.pop();card()};$('#wc').onclick=()=>speak(w.ko)}
+ };
+ newRound();card();
+}
+function revDone(W,dir,R,r){
+ const mins=Math.floor(r.active/60);let pts=0;
+ if(!S.preview&&mins>0){const p=S.prog.revDay&&S.prog.revDay.d===today()?S.prog.revDay:{d:today(),p:0};const give=Math.max(0,Math.min(mins,REV_CAP-p.p));if(give){pts=award(give);p.p+=give}S.prog.revDay=p}
+ if(!S.preview&&r.shown>=5){bumpStreak();save()}
+ const lbl=R.B&&R.B.bk?`${R.B.bk} ${R.a}–${R.b}`:`${R.a}–${R.b}`;
+ app.innerHTML=`<div class="win"><div class="card"><div class="ko rvk" style="margin-bottom:6px;color:#2f8f74">복습</div>
+  <div class="t-x">${fmtSecs(r.secs)}</div><p class="mute" style="margin:8px 0 0">${r.shown<3?"Takrorlash qisqa bo'ldi — keyingi safar ko'proq o'tiring.":"Barakalla! Takrorlash — so'zlarni mustahkamlashning eng yaxshi yo'li."}</p>
+  <div class="stats"><div class="stat a"><b>${r.shown}</b><span>so'z ko'rildi</span></div><div class="stat b"><b>${r.known}/${r.known+r.unk}</b><span>esladim</span></div><div class="stat c"><b>${pts?'+'+pts:'—'}</b><span>ball</span></div></div>
+  ${!pts&&!S.preview?`<p class="t-s mute" style="margin:0 0 12px">${mins<1?"Ball kamida 1 daqiqa takrorlaganda beriladi.":`Bugungi takrorlash balli limitiga (${REV_CAP}) yetdingiz.`}</p>`:''}
+  ${r.miss.length?`<div class="t-s" style="font-weight:700;text-align:start">Hali eslab qolinmagan so'zlar (${r.miss.length}) · bosib eshiting</div><div class="wlist hwwl">${r.miss.map(w=>`<div data-say="${esc(w.ko)}"><span class="ko" style="font-size:18px">${esc(w.ko)}</span><span class="mute t-s" style="text-align:end">${esc(w.uz)}</span></div>`).join('')}</div>
+  <button class="btn red full" id="rw" style="margin-bottom:10px">Faqat shu so'zlarni takrorlash (${r.miss.length})</button>`:''}
+  <button class="btn gold full" id="ra2" style="margin-bottom:10px">Davom etish · ${esc(lbl)}</button>
+  <div class="row" style="gap:10px"><button class="btn line grow" id="rs">Sozlamalar</button><button class="btn line grow" id="rh">Bosh sahifa</button></div></div></div>`;
+ window.scrollTo(0,0);app.querySelectorAll('[data-say]').forEach(d=>d.onclick=()=>speak(d.dataset.say));
+ const rw=$('#rw');if(rw)rw.onclick=()=>{sfx.pop();revRun(r.miss,dir,R)};
+ $('#ra2').onclick=()=>{sfx.pop();revRun(W,dir,R)};$('#rs').onclick=()=>{sfx.pop();viewRev()};$('#rh').onclick=()=>{sfx.pop();viewHome()};
+}
+
 /* ---------- teacher ---------- */
 let tTab='list',vTrack='topik1';
 async function viewTeacher(){
@@ -2663,7 +2759,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec"><span>${({list:"O'quvchilar",grp:'Guruhlar',hw:'Vazifa',mock:'Mock test',med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 18:29</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 18:52</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
