@@ -744,6 +744,13 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 </style>
 <style>.gjhero+.folds{margin-top:24px}</style>
 <style>.verl{text-align:center;font-size:12px;color:var(--mute);padding:18px 0 28px}</style>
+<style>.gpool .tile.wt,.gsl .tile.wt{width:auto;min-width:0;padding:10px 14px;font-size:18px;height:auto}.gsl{min-height:64px;flex-wrap:wrap;gap:8px}.gpool{flex-wrap:wrap;gap:8px}</style>
+<style>.tgi{color:#229ED9;display:inline-grid;place-items:center}.tgc .tbn{background:#229ED9;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
+.tgsteps{margin:10px 0 14px;padding-inline-start:20px;line-height:1.7}.tgbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#229ED9;color:#fff;text-decoration:none}
+.tglist{margin-top:8px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}.tgok{color:var(--jade);font-weight:700}
+.tgchk{gap:10px;align-items:center}.tgchk input{width:20px;height:20px;flex:none}.tgrem{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.tgrem textarea{margin-top:6px}</style>
+<style>.tile.wt.end{color:#7a3f08;background:#fdf3e7;border-color:#e9c9a2}.gsl .tile.wt.end{margin-inline-start:-6px}</style>
+<style>.tgrem textarea,#trf textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}</style>
 
 <script type="module">
 {
@@ -985,14 +992,14 @@ async function viewHome(){
   <div id="hwc"></div><div id="mkc"></div>
   <div class="card"><div class="hello"><div class="ava">${esc(nm[0]||'?')}</div><div class="grow"><div class="t-h">Salom, ${esc(nm)}</div><div class="mute t-s">${esc(T.name)} · ${esc(T.desc)}</div></div></div>
    ${V?meter("Lug'at",done,tot,"bo'lim"):''}${ks&&ks.tot?meter(ks.label,ks.dn,ks.tot,ks.unit||'imtihon'):''}${G?meter('Grammatika',gd,G.all.length,'ta'):''}</div>
-  <div id="chc"></div><div id="msc"></div>
+  <div id="chc"></div><div id="msc"></div><div id="tgc"></div>
   <div id="rkc"></div>
   <div class="secs">${tiles.join('')}</div>
   <div style="text-align:center;margin-top:24px">${S.preview?'':installBtn()} <button class="btn line sm" id="lo">${IC.out} ${S.preview?"O'qituvchi paneliga qaytish":'Chiqish'}</button></div></div>`;
  bindSound();const bk=$('#bk');if(bk)bk.onclick=()=>viewTeacher();$('#lo').onclick=S.preview?()=>viewTeacher():logout;
  const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia};
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.pop();const v=b.dataset.s;if(v.startsWith('b:'))viewBook(v.slice(2),viewHome);else go[v]()});
- rankCard($('#rkc'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
+ rankCard($('#rkc'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
 }
 
 /* ---------- lessons list ---------- */
@@ -1115,7 +1122,7 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr}){
  const feedback=(ok,w,idk)=>judge(ok,ok?pick(OKS):idk?"Hechqisi yo'q, endi eslab qoling":pick(BADS),ok?`<span class="ko" style="font-size:18px">${esc(w.ko)}</span> — ${esc(w.uz)}`:`To'g'ri javob: <span class="ko" style="font-size:18px">${esc(w.ko)}</span> — ${esc(w.uz)}${mode==='lesson'?'<br><span class="t-s">Bu so\'z dars oxirida yana chiqadi.</span>':''}`,w,idk);
  const idkBtn=`<button class="idk" id="idk">Bilmayman</button>`;
  const bindIdk=f=>{const b=$('#idk');if(b)b.onclick=()=>{b.disabled=true;sfx.pop();f()}};
- const draw=()=>{const s=steps[i];if(s.type==='card')return drawCard(s);if(s.type==='match'||s.type==='qpair')return drawMatch(s);if(s.type==='build')return drawBuild(s);if(s.type==='q')return drawQ(s);return drawChoice(s)};
+ const draw=()=>{const s=steps[i];if(s.type==='card')return drawCard(s);if(s.type==='match'||s.type==='qpair')return drawMatch(s);if(s.type==='build')return drawBuild(s);if(s.type==='gsent')return drawGSent(s);if(s.type==='q')return drawQ(s);return drawChoice(s)};
  const drawCard=({w})=>{
   shell(`<div class="ask">Yangi so'z</div><div class="wcard"><button class="say" id="sy" aria-label="Eshitish">${IC.say}</button><div class="k">${esc(w.ko)}</div><div id="rv"><div class="hint">Ma'nosini eslab ko'ring, keyin oching</div></div></div><button class="btn plum full" id="nx" style="margin-top:18px">Ma'nosini ko'rish</button>`);
   let open=false;const nx=$('#nx');$('#sy').onclick=()=>speak(w.ko);
@@ -1142,6 +1149,19 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr}){
     if(!left){if(mode==='quiz'&&errs)mistakes++;else{correct++;combo++;maxCombo=Math.max(maxCombo,combo)}lastG=award(Math.max(1,set.length*QPTS.match*P.mult),P.low);net+=lastG;setTimeout(()=>sheet(!errs||mode!=='quiz',errs?'Hammasi topildi':'Bitta ham xatosiz!',errs?`${errs} ta xato bilan`:'Zo\'r ishladingiz'),400)}}
    else{a.classList.add('wrong');c.classList.add('wrong');errs++;net+=award(-1);if(mode!=='quiz')mistakes++;combo=0;sfx.bad();const w=set.find(x=>x.i==a.dataset.l);if(w&&mode!=='quiz')wrongWords.set(w.i,w);setTimeout(()=>{a.classList.remove('wrong');c.classList.remove('wrong')},450)}};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>pk(b,'l'));app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pk(b,'r'));
+ };
+ const drawGSent=s=>{const it=s.it,target=it.tiles||it.ko.trim().split(/\s+/),need=target.length;
+  if(!s.tiles){let t;let n=0;const all=target.concat(it.extra||[]);do{t=shuffle(all.map((c,k)=>({c,k})))}while(n++<8&&all.length>1&&t.every((x,j)=>x.c===all[j]));s.tiles=t}
+  const tiles=s.tiles.map(x=>({c:x.c,k:x.k,used:false}));let ans=[];
+  shell(`<div class="ask">${it.tiles?"Gap tuzing: so'zlarni tartib bilan bosing va to'g'ri qo'shimchani qo'shing":"So'zlarni to'g'ri tartibda qo'yib, gap tuzing"}</div><div class="prompt"><div class="u">${esc(it.uz)}</div></div><div class="slots ko gsl" id="sl"></div><div class="pool gpool" id="po"></div><button class="btn plum full" id="ck" style="margin-top:20px" disabled>Tekshirish</button>${idkBtn}`);
+  bindIdk(()=>{$('#ck').disabled=true;app.querySelectorAll('.tile').forEach(x=>x.disabled=true);judge(false,"Hechqisi yo'q, endi eslab qoling",`To'g'ri gap: <span class="ko" style="font-size:18px">${esc(it.ko)}</span><div class="t-s" style="margin-top:4px">${esc(it.uz)}</div>`,null,true)});
+  const lab=c=>c[0]==='~'?'-'+c.slice(1):c;
+  const paint=()=>{$('#sl').innerHTML=ans.length?ans.map((x,k)=>`<button class="tile wt ${x.c[0]==='~'?'end':''}" data-a="${k}">${esc(lab(x.c))}</button>`).join(''):'<span class="mute t-s" style="font-family:Pretendard,sans-serif;font-weight:500">So\'zlarni tartib bilan bosing</span>';
+   $('#po').innerHTML=tiles.map((x,j)=>`<button class="tile wt ${x.c[0]==='~'?'end':''} ${x.used?'used':''}" data-t="${j}">${esc(lab(x.c))}</button>`).join('');
+   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const x=tiles[+b.dataset.t];if(x.used)return;x.used=true;ans.push(x);sfx.pop();paint()});
+   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=ans.splice(+b.dataset.a,1)[0];x.used=false;paint()});$('#ck').disabled=ans.length!==need};
+  paint();$('#ck').onclick=()=>{$('#ck').disabled=true;app.querySelectorAll('.tile').forEach(x=>x.disabled=true);const ok=ans.map(x=>x.c.replace(/^~/,'')).join('')===it.ko.replace(/\s+/g,'');const sl=$('#sl');sl.style.borderColor=ok?'var(--jade)':'var(--red)';
+   if(ok)speak(it.ko);judge(ok,ok?pick(OKS):pick(BADS),`${ok?'':"To'g'ri gap: "}<span class="ko" style="font-size:18px">${esc(it.ko)}</span><div class="t-s" style="margin-top:4px">${esc(it.uz)}</div>`,null)};
  };
  const drawBuild=s=>{const w=s.w,target=plain(w.ko).replace(/^-/,'').replace(/\s/g,''),own=[...target];
   const others=s.others||(s.others=(()=>{const o=new Set();shuffle(own).forEach(c=>{if(o.size<2){const v=sylVar(c);if(v&&!own.includes(v))o.add(v)}});shuffle([...new Set(pool.flatMap(x=>[...plain(x.ko).replace(/[^가-힣]/g,'')]))]).forEach(c=>{if(o.size<4&&!own.includes(c))o.add(c)});return[...o]})());
@@ -1282,6 +1302,7 @@ const JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ'
 function jong(n){const s=n.replace(/[^가-힣]/g,'');const c=s.charCodeAt(s.length-1)-0xAC00;return c>=0&&c<11172?c%28:0}
 const PAIRS={'은는':['은','는'],'이에요예요':['이에요','예요'],'이에요?예요?':['이에요?','예요?'],'이가':['이 아니에요','가 아니에요'],ig:['이','가'],ul:['을','를'],ro:['으로','로'],rs:['이라서','라서'],se:['이세요','세요'],jy:['이지요?','지요?']};
 function prepItem(it){
+ if(it.t==='build')return{type:'gsent',it};
  if(it.t==='pair')return{type:'qpair',ask:it.ask,set:it.p.map((p,k)=>({i:k,ko:p[0],uz:p[1]}))};
  if(it.t==='pt'){const P=PAIRS[it.pair],j=jong(it.n),ans=j&&!(it.pair==='ro'&&j===8)?0:1,last=it.n.replace(/[^가-힣]/g,'').slice(-1),suf=P[ans];
   const full=it.s?it.s.replace('{}',it.n+suf):it.n+(it.pair==='이가'?suf:suf);
@@ -2155,10 +2176,12 @@ async function tNews(){
  const draw=()=>{c.innerHTML=`<form class="card" id="nf"><div class="t-h">Yangi e'lon</div><p class="t-s mute" style="margin:4px 0 0">O'quvchilar platformani ochganda 🔔 belgisida qizil raqam chiqadi.</p>
    <textarea id="nt" rows="4" maxlength="500" placeholder="Masalan: Ertaga dars soat 15:00 da. 301–340-so'zlarni yodlab keling."></textarea>
    ${G.list.length?`<select id="ng2" style="margin-top:10px"><option value="">Hamma o'quvchilarga</option>${G.list.map(g=>`<option value="${esc(g.id)}">${esc(g.name)} guruhiga</option>`).join('')}</select>`:''}
+   <label class="row tgchk" style="margin-top:10px"><input type="checkbox" id="ntg" checked><span class="grow t-s">Telegram'i ulangan o'quvchilarga botda ham yuborish</span></label>
    <button class="btn full" style="margin-top:12px">Yuborish</button></form>
    <div class="t-h" style="margin:20px 0 10px">Yuborilgan e'lonlar</div><div class="slist">${items.map(n=>`<div class="card"><div style="white-space:pre-wrap">${esc(n.text)}</div><div class="row t-s mute" style="margin-top:10px"><span class="grow">${fmtDate(n.at)} · ${n.g?esc(gname(n.g)||'guruh'):'hammaga'}</span><button class="btn line sm" data-nd="${esc(n.id)}">O'chirish</button></div></div>`).join('')||`<div class="card mute">Hali e'lon yo'q.</div>`}</div>`;
   const persist=async()=>{try{await Store.B.set('settings','news',{items:items.slice(0,30),upd:Date.now()});NEWS=items.slice(0,30);return true}catch(e){toast("Saqlab bo'lmadi");return false}};
-  $('#nf').onsubmit=async e=>{e.preventDefault();const t=$('#nt').value.trim();if(!t)return;items.unshift({id:'n'+Date.now().toString(36),text:t,at:Date.now(),g:$('#ng2')?$('#ng2').value:''});if(await persist()){sfx.ok();toast("E'lon yuborildi");draw()}};
+  $('#nf').onsubmit=async e=>{e.preventDefault();const t=$('#nt').value.trim();if(!t)return;const g=$('#ng2')?$('#ng2').value:'',viaTg=$('#ntg')&&$('#ntg').checked;items.unshift({id:'n'+Date.now().toString(36),text:t,at:Date.now(),g});if(await persist()){sfx.ok();toast("E'lon yuborildi");draw();
+   if(viaTg){try{const A=await Store.B.list('students');const ls=Object.entries(A||{}).filter(([l,a])=>!g||a.group===g).map(([l])=>l);const n=await tgSendLogins(ls,`📢 E'lon\n\n${t}\n\n👉 ${TG_SITE}`);toast(n?`Telegram'da ${n} kishiga yuborildi`:"Telegram'i ulangan o'quvchi topilmadi")}catch(x){}}}};
   c.querySelectorAll('[data-nd]').forEach(b=>b.onclick=async()=>{if(!await confirmBox("E'lonni o'chirasizmi?","O'chirish",true))return;const k=items.findIndex(x=>x.id===b.dataset.nd);if(k>=0)items.splice(k,1);if(await persist())draw()})};
  draw();
 }
@@ -2353,7 +2376,7 @@ async function tMsgThread(c,login,d,accs,gname,nameOf){const a=accs.find(x=>x.lo
    <div class="mbox in"><textarea id="mrt" maxlength="${MSGMAX}" rows="1" placeholder="Javob yozing…">${esc(draft)}</textarea><button class="btn" id="mrs">Yuborish</button></div>`;
   $('#mback').onclick=()=>{tmOpen=null;tMsg()};
   const tx=$('#mrt'),fit=()=>{tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,160)+'px'};tx.oninput=fit;fit();
-  $('#mrs').onclick=async()=>{const v=tx.value.trim();if(!v)return;const b=$('#mrs');b.disabled=true;try{d=await msgSend(login,'t',v,base());draft='';tx.value='';sfx.ok();toast('Yuborildi');draw()}catch(e){b.disabled=false;toast("Yuborib bo'lmadi: "+errMsg(e))}};
+  $('#mrs').onclick=async()=>{const v=tx.value.trim();if(!v)return;const b=$('#mrs');b.disabled=true;try{d=await msgSend(login,'t',v,base());draft='';tx.value='';sfx.ok();toast('Yuborildi');draw();tgSendLogins([login],`✉️ Ustozdan javob:\n\n${v}\n\n👉 ${TG_SITE}`)}catch(e){b.disabled=false;toast("Yuborib bo'lmadi: "+errMsg(e))}};
   const th=c.querySelector('.mth');if(th&&th.lastElementChild)th.lastElementChild.scrollIntoView({block:'end'})};
  if(d&&msgUnT(d)){d.tr=Date.now();try{await Store.B.set('msgs',login,d)}catch(e){}}
  draw();msgBadge();
@@ -2403,7 +2426,7 @@ let gtSel=null;
 async function viewGTable(){
  const a=S.acc,G=await loadGram(a.track),t=tp(S.prog,a.track);let q='';
  if(gtSel==null||!G.sections[gtSel])gtSel=gSel!=null?gSel:0;
- const row=c=>{const op=gOpen(t,G,c),dn=gPassed(t,c);return `<button class="gtrow g${c.X.si+1}" data-g="${c.id}"><span class="gtn">${gNum(c)}</span><span class="grow"><b class="ko">${esc(c.t)}</b><span class="gtm">${esc(gShort(c))}</span>${c.ex[0]?`<span class="gte ko">${esc(c.ex[0][0])}</span>`:''}</span><span class="gts" title="${dn?'Test o\'tilgan':op?'Test ochiq':'Test yopiq'}">${dn?IC.check:op?'':IC.lock}</span></button>`};
+ const row=c=>{const op=gOpen(t,G,c),dn=gPassed(t,c);return `<button class="gtrow g${c.X.si+1}" data-g="${c.id}"><span class="gtn">${gNum(c)}</span><span class="grow"><b class="ko">${esc(c.t)}</b><span class="gtm">${esc(gShort(c))}</span>${c.ex[0]?`<span class="gte ko">${esc(c.ex[0][0])}</span>`:''}</span></button>`};
  const draw=()=>{const f=q.trim().toLowerCase(),X=G.sections[gtSel];
   app.querySelectorAll('[data-gtf]').forEach(b=>b.classList.toggle('on',!f&&+b.dataset.gtf===gtSel));
   if(f){const it=G.all.filter(c=>(c.t+' '+c.mean.join(' ')+' '+c.ex.map(e=>e.join(' ')).join(' ')).toLowerCase().includes(f));
@@ -2411,7 +2434,7 @@ async function viewGTable(){
   else $('#gtl').innerHTML=`<div class="ghdr g${X.si+1}"><span class="gbig ko">${esc(X.ko)}</span><span class="grow"><b>${X.si+1}-bo'lim · ${esc(X.uz)}</b><span class="t-s">${X.items.length} ta grammatika · ${esc(X.read)}</span></span></div><div class="card gtab">${X.items.map(row).join('')}</div>`;
   app.querySelectorAll('.gtrow').forEach(b=>b.onclick=()=>{const c=G.all.find(x=>x.id===b.dataset.g);sfx.pop();gtSel=c.X.si;viewGCard(c.id,viewGTable)})};
  app.innerHTML=topBar('Umumiy jadval',true)+`<div class="wrap">
-  <div class="gjhero"><span class="gjcov"><b class="ko">문법</b><em>90</em></span><span class="grow"><span class="gjk">O'rganish uchun</span><b>Umumiy jadval</b><span class="gjs">Bo'limni tanlang, grammatikani bosib kartochkasini o'qing. Barchasi ochiq.</span></span></div>
+  <div class="gjhero"><span class="gjcov"><b class="ko">문법</b><em>90</em></span><span class="grow"><span class="gjk">O'rganish uchun</span><b>Umumiy jadval</b><span class="gjs">Bo'limni tanlang, grammatikani bosib kartochkasini o'qing. Bu yer faqat o'rganish uchun — test yo'q.</span></span></div>
   <div class="folds f3">${G.sections.map(X=>`<button class="fold g${X.si+1}" data-gtf="${X.si}"><span class="fbig ko">${esc(X.ko)}</span><b>${esc(['Bog\'lovchi','Yakunlovchi','O\'xshash'][X.si]||X.uz)}</b><span class="fs">${X.items.length} ta</span></button>`).join('')}</div>
   <input class="gsrch" id="gq" type="search" placeholder="Hamma bo'limdan qidirish: 다가 yoki «sabab»" autocomplete="off" autocapitalize="none" spellcheck="false"><div id="gtl"></div></div>`;
  bindSound();$('#bk').onclick=()=>viewGram();$('#gq').oninput=e=>{q=e.target.value;draw()};
@@ -2419,7 +2442,7 @@ async function viewGTable(){
  draw();scrollTo(0,0);
 }
 async function viewGCard(id,back){
- const a=S.acc,G=await loadGram(a.track),t=tp(S.prog,a.track),c=G.all.find(x=>x.id===id),X=c.X;back=back||viewGram;gSel=X.si;
+ const a=S.acc,G=await loadGram(a.track),t=tp(S.prog,a.track),c=G.all.find(x=>x.id===id),X=c.X,study=back===viewGTable;back=back||viewGram;if(!study)gSel=X.si;
  const prev=G.all[c.n-2],next=G.all[c.n],b=gBest(t,c.id),dn=gPassed(t,c),op=gOpen(t,G,c);
  const lockMsg=c.k?`Avval «${c.X.items[c.k-1].t}» testidan o'ting`:`Avval ${c.X.si}-bo'lim testidan o'ting`;
  const blk=(cls,h,body)=>`<div class="gblk ${cls}"><div class="gbh">${h}</div>${body}</div>`;
@@ -2432,11 +2455,11 @@ async function viewGCard(id,back){
  app.innerHTML=topBar('Grammatika',true)+`<div class="wrap gview">
   <div class="ghero g${X.si+1}"><span class="t-s">${esc(X.ko)} · ${X.si+1}-bo'lim · ${c.k+1}/${X.items.length}</span><div class="gtt ko">${esc(c.t)}</div><div class="gsub">${esc(gShort(c))}</div></div>
   ${blk('gr',"Ma'nosi",lines(c.mean)+notes)}${form}${c.blocks.map(B=>blk('gr',esc(B.h),lines(B.l))).join('')}${ex}${sim}${str}
-  <div class="card" style="margin-top:14px;text-align:center"><b>Test · ${c.q.length} ta savol</b><p class="mute t-s" style="margin:4px 0 12px">${dn?`Eng yaxshi natija: ${b}%`:!op?`${IC.lock} Test hali yopiq. ${esc(lockMsg)}. Kartochkani hozirdan o'qib, takrorlab turishingiz mumkin.`:`${S.settings.pass}% olsangiz ${next&&next.X===X?'keyingi grammatika testi':'bo\'lim testi'} ochiladi`}</p><button class="btn ${dn||!op?'line':'red'} full" id="gt" ${op?'':'disabled'}>${dn?'Qayta ishlash':op?'Testni boshlash':'Test yopiq'}</button></div>
+  ${study?'':`<div class="card" style="margin-top:14px;text-align:center"><b>Mashq · ${c.q.length} ta topshiriq</b><p class="mute t-s" style="margin:4px 0 12px">${dn?`Eng yaxshi natija: ${b}%`:!op?`${IC.lock} Mashq hali yopiq. ${esc(lockMsg)}. Kartochkani hozirdan o'qib, takrorlab turishingiz mumkin.`:`${S.settings.pass}% olsangiz ${next&&next.X===X?'keyingi grammatika testi':'bo\'lim testi'} ochiladi`}</p><button class="btn ${dn||!op?'line':'red'} full" id="gt" ${op?'':'disabled'}>${dn?'Qayta ishlash':op?'Mashqni boshlash':'Mashq yopiq'}</button></div>`}
   <div class="row" style="gap:10px;margin-top:12px">${prev?`<button class="btn line sm grow" id="gp">‹ <span class="ko">${esc(prev.t)}</span></button>`:''}${next?`<button class="btn line sm grow" id="gn"><span class="ko">${esc(next.t)}</span> ›</button>`:''}</div></div>`;
  bindSound();$('#bk').onclick=()=>back();
  app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speak(c.ex[+b.dataset.sp][0]));
- $('#gt').onclick=()=>{if(!gOpen(t,G,c))return toast(lockMsg);sfx.pop();runGTest(c,back)};
+ const gt=$('#gt');if(gt)gt.onclick=()=>{if(!gOpen(t,G,c))return toast(lockMsg);sfx.pop();runGTest(c,back)};
  const gp_=$('#gp');if(gp_)gp_.onclick=()=>viewGCard(prev.id,back);const gn=$('#gn');if(gn)gn.onclick=()=>viewGCard(next.id,back);
  scrollTo(0,0);
 }
@@ -2455,7 +2478,7 @@ function runGTest(c,back){
 }
 function runGSec(X){
  const a=S.acc,was=gsPassed(tp(S.prog,a.track),X);
- const pool=shuffle(X.items.flatMap(c=>c.q.filter(q=>!/qaysi grammatika\?$/.test(q.ask)))).slice(0,20),steps=pool.map(prepItem),n=steps.length;
+ const pool=shuffle(X.items.flatMap(c=>c.sq||[])).slice(0,20),steps=pool.map(prepItem),n=steps.length;
  runFlow({steps,pool:[],mode:'test',pts:was?CTX.testRe:CTX.test,onExit:()=>viewGram(),onDone:async r=>{
   const G=await loadGram(a.track),t=tp(S.prog,a.track),pct=Math.round(r.correct/n*100),pass=pct>=S.settings.pass;let g=r.pts||0;if(pass&&!was)g+=award(BONUS.unit);
   if(!S.preview){const k='S'+X.id,pr=gpr(t)[k]||{};gpr(t)[k]={best:Math.max(pct,pr.best||0),last:pct,n:(pr.n||0)+1,t:Date.now()};S.prog.xp+=10+Math.round(pct/10);bumpStreak();save()}
@@ -2467,15 +2490,102 @@ function runGSec(X){
  }});
 }
 
+/* ---------- Telegram bot: ulash, ustoz javoblari, e'lonlar, kundalik eslatmalar ---------- */
+const TG_W='https://ustoz-xabar.xusniddinganiyev18.workers.dev',TG_BOT='xusniddinsem_bot',TG_SITE='https://xusniddin-sem.github.io';
+let TGCFG=null;
+const TG_IC=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.6c.3-1.3-.5-1.9-1.5-1.4z" fill="currentColor"/></svg>`;
+const TG_DEF={on:false,hour:19,d1:true,d2:true,d3:true,
+ t1:"📚 {ism}, bugun hali dars qilmadingiz. 10 daqiqa ajrating — so'zlarni takrorlang!",
+ t2:"📝 Uyga vazifa: {vazifa}. Darsgacha tayyorlab qo'ying.",
+ t3:"🎬 Ustoz yangi video joyladi: {video}. Ko'rib chiqing!"};
+async function tgCall(path,body){
+ if(DEMO)return{ok:true,demo:true,sent:(body&&body.chats||[]).length};
+ const tk=Store.B.idToken?await Store.B.idToken():null;if(!tk)throw new Error('auth');
+ const r=await fetch(TG_W+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify(body||{})});
+ return r.json().catch(()=>({ok:false}))}
+async function tgLoadCfg(){try{TGCFG=(await Store.B.get('settings','tg'))||{}}catch(e){TGCFG=TGCFG||{}}return TGCFG}
+/* o'qituvchi: berilgan o'quvchilarning Telegram chat raqamlari */
+async function tgChatsFor(logins){const out=[];await Promise.all(logins.map(async l=>{try{const p=await Store.B.get('progress',l);if(p&&p.tg&&p.tg.chat)out.push(p.tg.chat)}catch(e){}}));return out}
+async function tgSendLogins(logins,text){try{const chats=await tgChatsFor(logins);if(!chats.length)return 0;const r=await tgCall('/send',{chats,text});return r&&r.ok?(r.sent||0):0}catch(e){return 0}}
+
+/* o'quvchi: bosh sahifada "Telegram'ni ulash" */
+function tgCard(box){if(!box||S.preview||!S.acc||S.acc.teacher)return;if(S.prog&&S.prog.tg&&S.prog.tg.chat){box.innerHTML='';return}
+ box.innerHTML=`<button class="card chatc tgc"><span class="mic tgi">${TG_IC}</span><span class="grow"><b>Telegram'ni ulash</b><span class="t-s mute">Ustoz javoblari, e'lonlar va eslatmalar Telegram'ingizga kelsin</span></span><span class="tbn">Ulash</span></button>`;
+ box.querySelector('button').onclick=()=>{sfx.pop();tgLink(()=>tgCard(box))}}
+function tgLink(done){
+ const code=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('');
+ const url=`https://t.me/${TG_BOT}?start=${code}`;let stop=false,t0=Date.now(),timer=null;
+ const m=modal(`<div class="t-h">Telegram'ni ulash</div>
+  <ol class="t-s tgsteps"><li><b>«Telegram'ni ochish»</b> tugmasini bosing.</li><li>Telegram'da botning pastidagi <b>START</b> (yoki <b>Boshlash</b>) tugmasini bosing.</li><li>Shu yerga qayting — ulanish o'zi tasdiqlanadi.</li></ol>
+  <a class="btn full tgbtn" id="tgo" href="${url}" target="_blank" rel="noopener">${TG_IC} Telegram'ni ochish</a>
+  <div class="t-s mute" id="tgst" style="text-align:center;margin:12px 0 4px">Kutilmoqda…</div>
+  <div class="row" style="gap:10px;margin-top:8px"><button class="btn line sm grow" id="tgck">Tekshirish</button><button class="btn line sm grow" id="tgx">Yopish</button></div>`);
+ const st=$('#tgst');
+ const finish=async r=>{stop=true;clearInterval(timer);S.prog.tg={chat:r.chat,at:Date.now(),n:r.tgname||''};if(!S.preview)save();m.close();sfx.ok();toast("Telegram ulandi ✓");if(done)done()};
+ const check=async manual=>{if(stop)return;if(Date.now()-t0>5*60e3){clearInterval(timer);st.textContent="Vaqt tugadi. «Telegram'ni ochish» ni qayta bosing.";return}
+  try{if(DEMO){if(Date.now()-t0>2500)return finish({chat:1,tgname:'Namuna'});if(manual)st.textContent='Hali START bosilmadi…';return}
+   const r=await tgCall('/link',{code,name:(S.acc.name||S.acc.login).split(' ')[0]});if(r&&r.ok&&r.chat)return finish(r);if(manual)st.textContent="Hali START bosilmadi. Telegram'da START ni bosib, qayta tekshiring."}catch(e){if(manual)st.textContent="Internetni tekshiring va qayta urinib ko'ring."}};
+ $('#tgo').onclick=()=>{t0=Date.now();st.textContent="Telegram'da START ni bosing, keyin shu yerga qayting…"};
+ $('#tgck').onclick=()=>check(true);$('#tgx').onclick=()=>{stop=true;clearInterval(timer);m.close()};
+ timer=setInterval(()=>{if(!document.body.contains(m.el)){clearInterval(timer);return}if(document.visibilityState==='visible')check(false)},3000);
+ const vis=()=>{if(stop){document.removeEventListener('visibilitychange',vis);return}if(document.visibilityState==='visible')check(false)};document.addEventListener('visibilitychange',vis);
+}
+
+/* o'qituvchi: Telegram yorlig'i */
+async function tTg(){
+ const c=$('#tc');c.innerHTML=`<div class="card mute">Yuklanmoqda…</div>`;
+ let accs={},progs={},rem={};
+ try{[accs,progs,rem]=await Promise.all([Store.B.list('students'),Store.B.list('progress').catch(()=>({})),Store.B.get('settings','tgrem').catch(()=>null),tgLoadCfg()])}catch(e){}
+ if(tTab!=='tg')return;
+ const R=Object.assign({},TG_DEF,rem||{});
+ const L=Object.entries(accs||{}).map(([l,a])=>({l,n:a.name||l,on:!!(progs[l]&&progs[l].tg&&progs[l].tg.chat)})).sort((a,b)=>(b.on-a.on)||a.n.localeCompare(b.n));
+ const on=L.filter(x=>x.on).length;
+ const hours=Array.from({length:17},(_,k)=>k+6);
+ c.innerHTML=`<div class="card"><div class="row"><span class="mic tgi">${TG_IC}</span><div class="grow"><div class="t-h">Telegram bot</div><div class="t-s mute">@${TG_BOT} · ${on} / ${L.length} o'quvchi ulangan</div></div></div>
+  <p class="t-s mute" style="margin:10px 0 0">O'quvchi bosh sahifadagi <b>«Telegram'ni ulash»</b> tugmasini bir marta bosadi. Shundan keyin sizning javoblaringiz, e'lonlar va eslatmalar unga Telegram'da ham boradi.</p>
+  <details style="margin-top:10px"><summary class="t-s"><b>Kim ulangan?</b></summary><div class="tglist">${L.map(x=>`<div class="row t-s"><span class="grow">${esc(x.n)}</span><span class="${x.on?'tgok':'mute'}">${x.on?'✓ ulangan':'—'}</span></div>`).join('')||'<div class="mute t-s">O\'quvchi yo\'q</div>'}</div></details></div>
+ <form class="card" id="trf" style="margin-top:14px"><div class="t-h">Kundalik eslatmalar</div><p class="t-s mute" style="margin:4px 0 10px">Har kuni belgilangan soatda bot tekshiradi va kerakli o'quvchilarga bitta xabar yuboradi. Matnda <b>{ism}</b>, <b>{vazifa}</b>, <b>{video}</b> o'z-o'zidan to'ldiriladi.</p>
+  <label class="row tgchk"><input type="checkbox" id="ron" ${R.on?'checked':''}><b class="grow">Eslatmalar yoqilgan</b></label>
+  <label class="t-s" style="display:block;margin:10px 0 4px">Yuborish vaqti (Toshkent)</label><select id="rh">${hours.map(h=>`<option value="${h}" ${+R.hour===h?'selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select>
+  ${[['d1','t1',"Bugun dars qilmaganlarga"],['d2','t2',"Uyga vazifa (oxirgi 7 kunda belgilangan oraliq) — bugun dars qilmaganlarga"],['d3','t3',"Yangi video ko'rmaganlarga (oxirgi 7 kun, Media bo'limi)"]].map(([d,t,lb])=>`<div class="tgrem"><label class="row tgchk"><input type="checkbox" id="r${d}" ${R[d]!==false?'checked':''}><span class="grow t-s"><b>${lb}</b></span></label><textarea id="r${t}" rows="2" maxlength="300">${esc(R[t]||TG_DEF[t])}</textarea></div>`).join('')}
+  <button class="btn full" style="margin-top:12px">Saqlash</button>
+  <button type="button" class="btn line full" id="rnow" style="margin-top:10px">Hozir yuborib ko'rish</button>
+  <p class="t-s mute" style="margin:8px 0 0">«Hozir yuborib ko'rish» vaqtga qaramay darhol yuboradi va sizga hisobot keladi.</p></form>
+ <div class="card" id="tgbot" style="margin-top:14px"></div>`;
+ const bot=$('#tgbot');
+ const drawBot=()=>{const has=TGCFG&&TGCFG.botUid;
+  bot.innerHTML=`<div class="t-h">Eslatmalar uchun bot hisobi</div>${has?`<p class="t-s" style="margin:6px 0 0">✓ Yaratilgan: <code>${esc(TGCFG.botEmail||'')}</code></p><p class="t-s mute" style="margin:6px 0 10px">Eslatmalar ishlashi uchun quyidagi Firebase qoidasini yangilagan bo'lishingiz kerak (bot faqat o'quvchilar ro'yxati va natijalarini o'qiy oladi, hech narsani o'zgartira olmaydi).</p>${rulesCard(false)}`
+   :`<p class="t-s mute" style="margin:6px 0 10px">Kundalik eslatmalar uchun bot o'quvchilar natijalarini o'qiy olishi kerak. Buning uchun unga alohida hisob yaratamiz — u faqat o'qiy oladi.</p><button class="btn full" id="bmk">Bot hisobini yaratish</button>`}`;
+  bindRules(bot);const mk=$('#bmk');if(mk)mk.onclick=makeBot};
+ const makeBot=async()=>{if(!await confirmBox("Eslatmalar uchun bot hisobi yaratilsinmi?","Yaratish"))return;
+  const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+  const email=`tgbot-${rnd(6)}@koreys-platforma.app`,pass=rnd(10)+'-'+rnd(10);
+  try{const uid=await Store.B.create(email,pass);TGCFG={botUid:uid,botEmail:email,at:Date.now()};await Store.B.set('settings','tg',TGCFG)}catch(e){toast("Yaratib bo'lmadi: "+((e&&e.code)||'xato'));return}
+  drawBot();
+  const m=modal(`<div class="t-h">Bot hisobi tayyor</div><p class="t-s mute" style="margin:6px 0 10px">Bu ikkisini Cloudflare'ga <b>Secret</b> qilib qo'ying. Parol faqat hozir ko'rinadi.</p>
+   <div class="cred"><div class="t-s mute">BOT_EMAIL</div><code id="be">${esc(email)}</code></div><button class="btn line sm" id="bec" style="margin:6px 0 12px">Emailni nusxalash</button>
+   <div class="cred"><div class="t-s mute">BOT_PASS</div><code id="bp">${esc(pass)}</code></div><button class="btn line sm" id="bpc" style="margin:6px 0 12px">Parolni nusxalash</button>
+   <ol class="t-s tgsteps"><li>Cloudflare → ustoz-xabar → <b>Settings</b> → <b>+ Add variable</b>: <b>BOT_EMAIL</b> va <b>BOT_PASS</b> (ikkalasi ham <b>Secret</b> ✓).</li><li>Shu sahifadagi <b>Firebase qoidasi</b>ni nusxalab, Firebase → Rules ga qo'yib <b>게시</b> ni bosing.</li><li>Cloudflare → Settings → <b>Trigger events</b> → <b>+ Add</b> → <b>Cron</b>: <code>0 * * * *</code></li></ol>
+   <button class="btn full" id="bok" style="margin-top:12px">Tushundim</button>`);
+  const cp=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Nusxalandi ✓'}catch(e){toast("Nusxalab bo'lmadi — qo'lda belgilang")}};
+  $('#bec').onclick=e=>cp(email,e.target);$('#bpc').onclick=e=>cp(pass,e.target);$('#bok').onclick=()=>m.close()};
+ drawBot();
+ const read=()=>({on:$('#ron').checked,hour:+$('#rh').value,d1:$('#rd1').checked,d2:$('#rd2').checked,d3:$('#rd3').checked,t1:$('#rt1').value.trim()||TG_DEF.t1,t2:$('#rt2').value.trim()||TG_DEF.t2,t3:$('#rt3').value.trim()||TG_DEF.t3,upd:Date.now()});
+ $('#trf').onsubmit=async e=>{e.preventDefault();try{await Store.B.set('settings','tgrem',read());sfx.ok();toast('Saqlandi')}catch(x){toast("Saqlab bo'lmadi")}};
+ $('#rnow').onclick=async()=>{const b=$('#rnow');b.disabled=true;b.textContent='Yuborilmoqda…';
+  try{await Store.B.set('settings','tgrem',read());const r=await tgCall('/remind',{});toast(r&&r.ok?(r.demo?"Namuna rejimida Telegram yuborilmaydi":`Yuborildi: ${r.sent||0} ta o'quvchiga`):"Bo'lmadi — bot hisobi va Firebase qoidasini tekshiring")}catch(x){toast("Internetni tekshiring")}
+  b.disabled=false;b.textContent="Hozir yuborib ko'rish"};
+}
+
 /* ---------- teacher ---------- */
 let tTab='list',vTrack='topik1';
 async function viewTeacher(){
  if(!S.teacher)return viewLogin();S.preview=false;S.acc=null;
  app.innerHTML=`<div class="top"><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
-  <div class="tabs"><button data-t="list" class="${tTab==='list'?'on':''}">O'quvchilar</button><button data-t="grp" class="${tTab==='grp'?'on':''}">Guruhlar</button><button data-t="hw" class="${tTab==='hw'?'on':''}">Vazifa</button><button data-t="mock" class="${tTab==='mock'?'on':''}">Mock test</button><button data-t="med" class="${tTab==='med'?'on':''}">Media</button><button data-t="video" class="${tTab==='video'?'on':''}">Video darslar</button><button data-t="add" class="${tTab==='add'?'on':''}">Yangi o'quvchi</button><button data-t="msg" class="${tTab==='msg'?'on':''}">Xabarlar</button><button data-t="news" class="${tTab==='news'?'on':''}">E'lonlar</button><button data-t="set" class="${tTab==='set'?'on':''}">Sozlamalar</button></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 01:45</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
- try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
+  <div class="tabs"><button data-t="list" class="${tTab==='list'?'on':''}">O'quvchilar</button><button data-t="grp" class="${tTab==='grp'?'on':''}">Guruhlar</button><button data-t="hw" class="${tTab==='hw'?'on':''}">Vazifa</button><button data-t="mock" class="${tTab==='mock'?'on':''}">Mock test</button><button data-t="med" class="${tTab==='med'?'on':''}">Media</button><button data-t="video" class="${tTab==='video'?'on':''}">Video darslar</button><button data-t="add" class="${tTab==='add'?'on':''}">Yangi o'quvchi</button><button data-t="msg" class="${tTab==='msg'?'on':''}">Xabarlar</button><button data-t="tg" class="${tTab==='tg'?'on':''}">Telegram</button><button data-t="news" class="${tTab==='news'?'on':''}">E'lonlar</button><button data-t="set" class="${tTab==='set'?'on':''}">Sozlamalar</button></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 05:07</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
+ try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
 async function loadGroupsSafe(){try{return{list:await Store.listGroups(),ok:true}}catch(e){return{list:[],ok:false}}}
@@ -2562,6 +2672,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
     function teacher() { return signed() && request.auth.uid == '${uid}'; }
+    function bot() { return signed() && request.auth.uid == '${(typeof TGCFG!=='undefined'&&TGCFG&&TGCFG.botUid)||'TELEGRAM_BOT_YOQ'}'; }
     function stu(login) { return get(/databases/$(database)/documents/students/$(login)).data; }
     function owns(login) { return signed() && exists(/databases/$(database)/documents/students/$(login)) && stu(login).uid == request.auth.uid; }
     function myGroup() { return stu(request.auth.token.email.split('@')[0].split('[+]')[0]).get('group', ''); }
@@ -2571,11 +2682,13 @@ service cloud.firestore {
       allow list, write: if teacher();
     }
     match /students/{login} {
-      allow get: if teacher() || (signed() && resource.data.uid == request.auth.uid);
-      allow list, write: if teacher();
+      allow get: if teacher() || bot() || (signed() && resource.data.uid == request.auth.uid);
+      allow list: if teacher() || bot();
+      allow write: if teacher();
     }
     match /progress/{login} {
-      allow read, write: if teacher() || owns(login);
+      allow read: if teacher() || owns(login) || bot();
+      allow write: if teacher() || owns(login);
     }
     match /settings/{id} {
       allow read: if signed();
