@@ -670,6 +670,7 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .ucard.lv56 .lvtag{background:#f8e5e7;color:#a3313f}
 .dlvtabs{display:flex;gap:10px;margin-bottom:12px}.dlvt{flex:1;border:2px solid var(--line);background:var(--card,#fff);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column}
 .dlvt b{font-size:24px;font-weight:900;line-height:1.1}.dlvt span{font-size:12.5px;color:var(--mute)}.dlvt.lv34.on{border-color:#463764;background:#f3effb}.dlvt.lv34 b{color:#463764}.dlvt.lv56.on{border-color:#a3313f;background:#fbf0f1}.dlvt.lv56 b{color:#a3313f}
+.wpart{display:block;margin-top:10px}.wpart b{display:inline-block;margin-bottom:4px;color:var(--gold,#b8860b)}.wta{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fff}.wta.long{min-height:220px;line-height:1.7}.wcnt{display:block;text-align:right;margin-top:4px}.wans{margin-top:6px;font-weight:600;line-height:1.6}
 </style>
 <style>
 /* grammatika */
@@ -1235,6 +1236,7 @@ function winScreen({ok,stamp,title,sub,stars,stats,primary,secondary,tertiary,wr
  if(ok){setTimeout(sfx.win,200);confetti()}window.scrollTo(0,0);
 }
 
+const exLb=e=>e.lb||`제${e.no}회`;const exLbN=(X,no)=>{const e=(X.exams||[]).find(z=>z.no==no);return e?exLb(e):`제${no}회`};
 /* ---------- course content: darsliklar va savol turlari ---------- */
 function annotate(K){let prev=null,gi=0;(K.books||[]).forEach(B=>B.lessons.forEach(L=>{L._b=B;L._i=gi++;L._prev=prev;if(prev)prev._next=L;prev=L}));(K.groups||[]).forEach(G=>G.items.forEach(X=>{X._g=G}));return K}
 async function loadKurs(track){const T=TRACKS[track];if(!T||!T.kurs)return null;if(S.kurs[track])return S.kurs[track];try{const r=await fetch(T.kurs,{cache:'no-cache'});if(!r.ok)throw 0;return S.kurs[track]=annotate(await r.json())}catch(e){return null}}
@@ -1527,7 +1529,7 @@ async function viewSection(id,tab,back){
    bindPdf(el);$('#gom').onclick=()=>app.querySelector('[data-tab="mashq"]').click()}
   else{el.innerHTML=`${X.warm?`<button class="card lrow" id="wm" style="margin-top:14px;border-radius:20px;border:1px solid var(--line)"><span class="dot" style="background:var(--gold);border-color:var(--gold);color:#fff">${IC.spark}</span><span class="grow"><b>Isinish: ${esc(X.warm.t)}</b><span class="w" style="font-family:inherit;white-space:normal">${esc(X.warm.d)}</span></span><span class="go" style="background:var(--gold)">${X.warm.items.length} ta</span></button>`:''}
    <div class="card" style="margin-top:14px;padding:0;overflow:hidden"><div style="padding:18px 18px 4px"><div class="sect-t"><i></i>Haqiqiy imtihonlar</div><p class="t-s mute" style="margin:0 0 10px">${X.sheet&&X.exams[0].q[0].o?(X.kind==='listen'?"Audioni yoqing, savollar shu yerda chiqadi. Javobni bir marta bosib belgilang va tekshiring.":"Matn va savollar shu yerda chiqadi. Javobni bir marta bosib belgilang va tekshiring."):X.sheet?(X.kind==='listen'?"Audioni yoqing, savollarni kitobchadan kuzating va javoblar varaqasida belgilang.":"Matnni kitobchadan o'qing va javoblar varaqasida belgilang."):X.kind==='listen'?"Audioni tinglang, ikkala savolga javob bering va tekshiring. Javobdan keyin intervyu matni ochiladi.":"Matnni o'qing, javobni belgilang va tekshiring. Har bir javobga izoh beriladi."}${qtLockOff()?'':` Har bir imtihondan ${PASSL}% olsangiz, keyingisi ochiladi.`}</p></div>
-   ${X.exams.map(e=>{const r=qp[e.no],op=exOpen(t,X,e),ps=exPass(qp,e);return `<button class="lrow ${ps?'done':''} ${op?'':'lk'}" data-ex="${e.no}"><span class="dot">${ps?IC.check:!op?LOCK:X.kind==='listen'?IC.play.replace('width="26" height="26"','width="15" height="15"'):IC.book}</span><span class="grow"><b>제${e.no}회</b><span class="w" style="font-family:inherit">${op?esc(e.guest||e.q.map(q=>q.n).join(', ')+'-savollar'):`Oldingi imtihondan ${PASSL}% olgach ochiladi`}</span></span>${r?`<span class="pill ${ps?'ok':'g'}">${r.best}/${max} ball</span>`:op?'<span class="go">Boshlash</span>':''}</button>`}).join('')}</div>`;
+   ${X.exams.map(e=>{const r=qp[e.no],op=exOpen(t,X,e),ps=exPass(qp,e);return `<button class="lrow ${ps?'done':''} ${op?'':'lk'}" data-ex="${e.no}"><span class="dot">${ps?IC.check:!op?LOCK:X.kind==='listen'?IC.play.replace('width="26" height="26"','width="15" height="15"'):IC.book}</span><span class="grow"><b>${exLb(e)}</b><span class="w" style="font-family:inherit">${op?esc(e.guest||e.q.map(q=>q.n).join(', ')+'-savollar'):`Oldingi imtihondan ${PASSL}% olgach ochiladi`}</span></span>${r?`<span class="pill ${ps?'ok':'g'}">${r.best}/${max} ball</span>`:op?'<span class="go">Boshlash</span>':''}</button>`}).join('')}</div>`;
    const wm=$('#wm');if(wm)wm.onclick=()=>runWarm(X);
    el.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const e=X.exams.find(x=>x.no===+b.dataset.ex);if(!exOpen(tp(S.prog,S.acc.track),X,e)){sfx.bad();toast(`Avval oldingi imtihondan ${PASSL}% oling`);return}sfx.pop();viewExam(id,+b.dataset.ex)})}
  };
@@ -1539,13 +1541,13 @@ function runWarm(X){
   winScreen({ok:pct>=50,title:pct===100?'Zo\'r tayyorgarlik!':'Isinish tugadi',sub:"Endi haqiqiy imtihon savollarini ishlang",stats:[[pct+'%','natija'],[r.correct+'/'+n,"to'g'ri"],[ptsTxt(r.pts||0),'ball']],primary:['Imtihonlarga o\'tish',()=>viewSection(X.id,'mashq')],secondary:['Qayta ishlash',()=>runWarm(X)]})}});
 }
 async function viewExam(id,no){
- const K=await loadKurs(S.acc.track),X=findQT(K,id),E0=X.exams.find(e=>e.no===no);if(E0&&!exOpen(tp(S.prog,S.acc.track),X,E0))return viewSection(id,'mashq');if(X.sheet&&!(E0&&E0.q[0]&&E0.q[0].o))return viewSheet(X,no);
+ const K=await loadKurs(S.acc.track),X=findQT(K,id),E0=X.exams.find(e=>e.no===no);if(X.kind==='write')return viewWrite(X,no);if(E0&&!exOpen(tp(S.prog,S.acc.track),X,E0))return viewSection(id,'mashq');if(X.sheet&&!(E0&&E0.q[0]&&E0.q[0].o))return viewSheet(X,no);
  const G=X._g,E=X.exams.find(e=>e.no===no),idx=X.exams.indexOf(E),nx=X.exams[idx+1],max=exMax(E),listen=X.kind==='listen';
  const ans={};let done=false;
- app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">제${no}회 · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
-  <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`제${no}회 · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
-  ${E.text||E.img?`<div class="card qpass"><div class="t-s mute" style="font-weight:700;margin-bottom:8px">${E.q.map(q=>q.n).join('–')}-savollar uchun matn</div>${E.img?`<img class="qimg" src="${esc(E.img)}" alt="Matn">`:''}${E.text?`<div class="passage">${passHtml(E.text)}</div>`:''}</div>`:''}
-  ${E.q.map(q=>`<div class="card qc" data-qn="${q.n}"><div class="qh"><span class="qn">${q.n}</span><span class="qt">${esc(q.q)}</span><span class="qp">${q.pt}점</span></div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="${q.n}-savol rasmi">`:''}${q.text?`<div class="passage" style="margin-bottom:6px">${passHtml(q.text)}</div>`:''}${(()=>{const pic=q.img&&q.o.every(o=>/^\d-rasm$/.test(o)),ml=Math.max(...q.o.map(o=>o.length)),g=pic||ml<=1?'g4':ml<=7?'g2':'';return `<div class="chs ${g}">${q.o.map((o,k)=>`<button class="ch" data-q="${q.n}" data-k="${k+1}" ${pic?`aria-label="${k+1}-rasm"`:''}><span class="cn">${k+1}</span><span class="grow">${pic?'':esc(o)}</span></button>`).join('')}</div>`})()}<div class="xs"></div></div>`).join('')}
+ app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exLbN(X,no)} · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
+  <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`${exLbN(X,no)} · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
+  ${E.text||E.img?`<div class="card qpass"><div class="t-s mute" style="font-weight:700;margin-bottom:8px">${E.q.map(q=>q.n).join('–')}-savollar uchun matn</div>${[].concat(E.img||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="Matn">`).join('')}${E.text?`<div class="passage">${passHtml(E.text)}</div>`:''}</div>`:''}
+  ${E.q.map(q=>`<div class="card qc" data-qn="${q.n}"><div class="qh"><span class="qn">${q.n}</span><span class="qt">${esc(q.q)}</span><span class="qp">${q.pt}점</span></div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="${q.n}-savol rasmi">`:''}${q.text?`<div class="passage" style="margin-bottom:6px">${passHtml(q.text)}</div>`:''}${(()=>{const pic=q.img&&q.o.every(o=>/^(\d-rasm|[①②③④])$/.test(o)),ml=Math.max(...q.o.map(o=>o.length)),g=pic||ml<=1?'g4':ml<=7?'g2':'';return `<div class="chs ${g}">${q.o.map((o,k)=>`<button class="ch" data-q="${q.n}" data-k="${k+1}" ${pic?`aria-label="${k+1}-rasm"`:''}><span class="cn">${k+1}</span><span class="grow">${pic?'':esc(o)}</span></button>`).join('')}</div>`})()}<div class="xs"></div></div>`).join('')}
   <div id="after"></div></div></div>
   <div class="foot"><div class="in" id="ft"><button class="btn full" id="ck" disabled>Tekshirish</button></div></div>`;
  bindAudio();window.scrollTo(0,0);app.querySelectorAll('.qimg').forEach(im=>{im.onclick=()=>zoomImg(im.getAttribute('src'));im.onerror=()=>{im.replaceWith(Object.assign(document.createElement('div'),{className:'t-s mute',textContent:"Rasmni yuklab bo'lmadi"}))}});
@@ -1563,7 +1565,7 @@ async function viewExam(id,no){
   if(used.size)after+=`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Tuzoq turlari</div><div class="legend">${[...used].map(k=>`<div><b>${esc(k)}</b> — ${esc(X.traps[k]||'')}</div>`).join('')}</div></div>`;
   if(listen&&E.script)after+=`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Intervyu matni</div><div class="t-s mute" style="margin-bottom:6px">${esc(E.guest||'')} · Q — savol beruvchi, A — mehmon</div><div class="script">${E.script.map(l=>`<div class="ln"><span class="who ${l[0]==='A'?'a':''}">${esc(l[0])}</span><span class="ko" style="font-weight:600">${esc(l[1])}</span></div>`).join('')}</div>${E.sum?`<p class="uzt" style="font-style:italic;color:var(--ink2);margin:12px 0 0">${esc(E.sum)}</p>`:''}${E.tl?`<div class="tl3">${['Oldin','Hozir','Keyin'].map((h,k)=>`<div><b>${h.toUpperCase()}</b><span class="ko" style="font-weight:600">${esc(E.tl[k]||'—')}</span></div>`).join('')}</div>`:''}</div>`;
   $('#after').innerHTML=after;const opx=$('#opx');if(opx)opx.onclick=()=>openPdf(X.pdf,`${G.ko} ${X.n} · ${X.ko}`);
-  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: 제${nx.no}회</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
+  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   $('#ag').onclick=()=>{stopAudio();viewExam(id,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewExam(id,nx.no)};else $('#bs').onclick=leave;
   let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),C=was?CTX.examRe:CTX.exam;E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wasDone&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;bumpStreak();save();
    if(eg)$('#res .res .grow').insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`)}
@@ -1575,13 +1577,42 @@ async function viewExam(id,no){
  };
 }
 
+/* yozish (쓰기) — o'zi yozadi, keyin namunaviy javob bilan solishtiradi */
+function viewWrite(X,no){
+ const id=X.id,G=X._g,E=X.exams.find(e=>e.no===no),idx=X.exams.indexOf(E),nx=X.exams[idx+1],max=exMax(E);
+ const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),rec=qp[no]||{},w=Object.assign({},rec.w||{});let done=false;
+ const cnt=v=>(v||'').replace(/\n/g,'').length;
+ app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exLbN(X,no)} · ${esc(G.ko)} ${esc(X.n)}</div></div>
+  <div class="exam"><div id="res"></div>
+  ${E.q.map(q=>`<div class="card qc" data-qn="${q.n}"><div class="qh"><span class="qn">${q.n}</span><span class="qt">${esc(q.q||'')}</span><span class="qp">${q.pt}점</span></div>
+   ${[].concat(q.img||E.img||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="${q.n}-savol">`).join('')}
+   ${(q.parts||['']).map((pt,k)=>`<label class="wpart">${pt?`<b>${esc(pt)}</b>`:''}<textarea class="wta${q.long?' long':''}" data-k="${q.n}-${k}" rows="${q.long?10:2}" placeholder="${q.long?'Javobingizni shu yerga yozing…':'Bir gap bilan yozing…'}">${esc(w[q.n+'-'+k]||'')}</textarea>${q.long?`<span class="t-s mute wcnt" data-c="${q.n}-${k}">${cnt(w[q.n+'-'+k])} ta belgi${q.min?` · kerak: ${q.min}–${q.max}`:''}</span>`:''}</label>`).join('')}
+   <div class="xs"></div></div>`).join('')}
+  <div id="after"></div></div></div>
+  <div class="foot"><div class="in" id="ft"><button class="btn full" id="ck">Namunaviy javobni ko'rish</button></div></div>`;
+ window.scrollTo(0,0);app.querySelectorAll('.qimg').forEach(im=>{im.onclick=()=>zoomImg(im.getAttribute('src'))});
+ const persist=()=>{if(S.preview)return;const r=qp[no]=Object.assign(qp[no]||{},{w});save()};
+ app.querySelectorAll('.wta').forEach(ta=>{ta.oninput=()=>{w[ta.dataset.k]=ta.value;const c=app.querySelector(`[data-c="${ta.dataset.k}"]`);if(c){const q=E.q.find(x=>String(x.n)===ta.dataset.k.split('-')[0]);c.textContent=`${cnt(ta.value)} ta belgi${q&&q.min?` · kerak: ${q.min}–${q.max}`:''}`}};ta.onchange=persist});
+ const leave=()=>{persist();viewSection(id,'mashq')};$('#xx').onclick=leave;
+ $('#ck').onclick=()=>{done=true;persist();
+  E.q.forEach(q=>{const box=app.querySelector(`.qc[data-qn="${q.n}"] .xs`);
+   box.innerHTML=`<div class="expl ok"><b>Namunaviy javob (모범 답안)</b>${(q.ans||[]).map((a,k)=>`<div class="ko wans">${q.parts&&q.parts[k]?`<b>${esc(q.parts[k])}</b> `:''}${esc(a)}</div>`).join('')}${[].concat(q.ansImg||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="Namunaviy javob">`).join('')}${q.tip?`<div class="t-s" style="margin-top:8px">${esc(q.tip)}</div>`:''}</div>`});
+  app.querySelectorAll('.expl .qimg').forEach(im=>{im.onclick=()=>zoomImg(im.getAttribute('src'))});
+  $('#res').innerHTML=`<div class="card res"><div class="grow"><div class="t-h">O'zingizni tekshiring</div><div class="mute t-s" style="margin-top:6px">Yozganingizni namunaviy javob bilan solishtiring: grammatika, so'z tanlash va uslub (-ㅂ니다/-다). Javob bir xil bo'lishi shart emas — ma'nosi va shakli to'g'ri bo'lsa yetarli.</div></div></div>`;
+  if(!S.preview){const pr=qp[no]||{},was=exPass(qp,E);qp[no]=Object.assign(pr,{best:max,last:max,n:(pr.n||0)+1,t:Date.now(),w});if(!was)award(BONUS.exam);bumpStreak();save()}
+  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta yozish</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
+  $('#ag').onclick=()=>{for(const k in w)delete w[k];persist();viewWrite(X,no)};if(nx)$('#nx').onclick=()=>viewWrite(X,nx.no);else $('#bs').onclick=leave;sfx.ok();
+  app.querySelector('.qc .xs').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+ };
+}
+
 /* answer sheet for sections whose questions live in the guide PDF */
 function viewSheet(X,no){
  const G=X._g,E=X.exams.find(e=>e.no===no),idx=X.exams.indexOf(E),nx=X.exams[idx+1],max=exMax(E),listen=X.kind==='listen',id=X.id;
  const ans={};let done=false;
- app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">제${no}회 · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
-  <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`제${no}회 · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
-  <div class="card shint"><div class="grow"><b>Savollar kitobchada</b><div class="t-s mute">${listen?'Audioni yoqing va':'Matnni o\'qing va'} «Mashqlar» bo'limidagi 제${no}회 savollarini kuzating.</div></div><button class="btn line sm" id="op">${IC.book} Kitobcha</button></div>
+ app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exLbN(X,no)} · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
+  <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`${exLbN(X,no)} · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
+  <div class="card shint"><div class="grow"><b>Savollar kitobchada</b><div class="t-s mute">${listen?'Audioni yoqing va':'Matnni o\'qing va'} «Mashqlar» bo'limidagi ${exLbN(X,no)} savollarini kuzating.</div></div><button class="btn line sm" id="op">${IC.book} Kitobcha</button></div>
   <div class="card osheet"><div class="sect-t"><i></i>Javoblar varaqasi</div>${E.q.map(q=>`<div class="orow" data-qn="${q.n}"><span class="qn">${q.n}</span><div class="obs">${[1,2,3,4].map(k=>`<button class="ob" data-q="${q.n}" data-k="${k}" aria-label="${q.n}-savol, ${k}-variant">${circ(k)}</button>`).join('')}</div><span class="qp">${q.pt}점</span></div>`).join('')}</div>
   <div id="after"></div></div></div>
   <div class="foot"><div class="in" id="ft"><button class="btn full" id="ck" disabled>Tekshirish</button></div></div>`;
@@ -1595,7 +1626,7 @@ function viewSheet(X,no){
   const full=score===max,pct=score/max;
   $('#scp').innerHTML=`<span class="pill ${full?'ok':'g'}">${score}/${max}</span>`;
   $('#res').innerHTML=`<div class="card res">${full?seal('참 잘했어요'):`<div class="sad">${IC.again.replace('class="ic"','style="width:30px;height:30px"')}</div>`}<div class="grow"><div class="sc">${score} / ${max} <span class="t-s mute" style="font-weight:700">ball</span></div><div class="mute t-s" style="margin-top:6px">${right} / ${E.q.length} to'g'ri. ${full?"Barakalla!":"Xato javoblarning izohini kitobchaning oxiridagi «Javoblar» bo'limidan o'qing."}</div></div></div>`;
-  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: 제${nx.no}회</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
+  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   $('#ag').onclick=()=>{stopAudio();viewSheet(X,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewSheet(X,nx.no)};else $('#bs').onclick=leave;
   let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),wd=qtDone(t,X),C=was?CTX.examRe:CTX.exam;E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wd&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;bumpStreak();save();
    if(eg)$('#res .res .grow').insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`)}
@@ -1620,20 +1651,20 @@ function guideHtml(X){const g=X.guide;let st=null;try{st=Array.isArray(X.stats)?
  const e=g.ex;
  return `<div class="card gd" style="margin-top:14px"><div class="sect-t"><i></i>Bu qanday savol turi?</div>${g.what.map(p=>`<p>${esc(p)}</p>`).join('')}
   ${st?`<div class="gfacts">${st.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}
-  <div class="typec">${g.types.map(y=>`<div><div class="tn">${esc(y.n)}</div><span class="ko">${esc(y.ko)}</span><p>${esc(y.t)}</p></div>`).join('')}</div></div>
- <div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Kalit iboralar</div><div class="gkey">${g.key.map(k=>`<button class="gk" data-say="${esc(k[0].split(' / ')[0].replace(/…/g,''))}"><span class="ko">${esc(k[0])}</span><em>${esc(k[1])}</em></button>`).join('')}</div></div>
- <div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Ishlash tartibi</div><div class="steps">${g.steps.map((s,k)=>`<div class="step"><i>0${k+1}</i><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('')}</div></div>
- <div class="card gex" style="margin-top:14px"><div class="sect-t"><i></i>Namuna: birga yechamiz</div><div class="t-s mute" style="margin:-6px 0 12px">${esc(e.src==='Misol'?"Tushuntirish uchun misol":e.src)} · javobni o'zingiz tanlab ko'ring</div>
+  ${g.types?`<div class="typec">${g.types.map(y=>`<div><div class="tn">${esc(y.n)}</div><span class="ko">${esc(y.ko)}</span><p>${esc(y.t)}</p></div>`).join('')}</div>`:''}</div>
+ ${(g.sets||(g.key?[{t:'Kalit iboralar',rows:g.key}]:[])).map(T=>`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>${esc(T.t)}</div><div class="gkey">${T.rows.map(k=>`<button class="gk" data-say="${esc(k[0].split(' / ')[0].replace(/…/g,''))}"><span class="ko">${esc(k[0])}</span><em>${esc(k[1])}</em></button>`).join('')}</div></div>`).join('')}
+ ${g.steps?`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Ishlash tartibi</div><div class="steps">${g.steps.map((s,k)=>`<div class="step"><i>0${k+1}</i><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('')}</div></div>`:''}
+ ${e?`<div class="card gex" style="margin-top:14px"><div class="sect-t"><i></i>Namuna: birga yechamiz</div><div class="t-s mute" style="margin:-6px 0 12px">${esc(e.src==='Misol'?"Tushuntirish uchun misol":e.src)} · javobni o'zingiz tanlab ko'ring</div>
   ${e.say?`<div class="gsay">${e.say.map(l=>`<div class="ko">${esc(l)}</div>`).join('')}<button class="btn line sm" id="gsa" style="margin-top:10px">${IC.say} Eshitish</button></div>`:''}
   ${e.text?`<div class="passage" style="white-space:pre-line">${passHtml(e.text)}</div>`:''}
   <div class="gopts">${e.o.map((o,k)=>`<button class="gop" data-k="${k+1}"><i>${circ(k+1)}</i><span class="${/[가-힣]/.test(o)?'ko':''}">${esc(o)}</span></button>`).join('')}</div>
-  <div class="gwhy" id="gwy" hidden><b>To'g'ri javob: ${circ(e.a)}</b><p>${esc(e.why)}</p></div></div>
- <div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Tuzoqlar — nimaga ehtiyot bo'lish kerak</div><div class="legend">${g.traps.map(([k,v])=>`<div><b>${esc(k)}</b> — ${esc(v)}</div>`).join('')}</div></div>
- <div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Bu turda ko'p uchraydigan so'zlar</div><div class="gwords">${g.words.map(w=>`<button class="gw" data-say="${esc(w[0])}"><span class="ko">${esc(w[0])}</span><span class="t-s mute">${esc(w[1])}</span></button>`).join('')}</div></div>
+  <div class="gwhy" id="gwy" hidden><b>To'g'ri javob: ${circ(e.a)}</b><p>${esc(e.why)}</p></div></div>`:''}
+ ${g.traps?`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Tuzoqlar — nimaga ehtiyot bo'lish kerak</div><div class="legend">${g.traps.map(([k,v])=>`<div><b>${esc(k)}</b> — ${esc(v)}</div>`).join('')}</div></div>`:''}
+ ${g.words?`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>${esc(g.wt||"Bu turda ko'p uchraydigan so'zlar")}</div><div class="gwords">${g.words.map(w=>`<button class="gw" data-say="${esc(w[0])}"><span class="ko">${esc(w[0])}</span><span class="t-s mute">${esc(w[1])}</span></button>`).join('')}</div></div>`:''}
  ${g.tip?`<div class="card gtip" style="margin-top:14px"><b>💡 Maslahat</b><p>${esc(g.tip)}</p></div>`:''}`}
 function bindGuide(el,g){
  el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
- const sa=el.querySelector('#gsa');if(sa)sa.onclick=()=>speak(g.ex.say.map(l=>l.replace(/^[^:]{1,6}:\s*/,'')).join(' '));
+ const sa=el.querySelector('#gsa');if(sa&&g.ex)sa.onclick=()=>speak(g.ex.say.map(l=>l.replace(/^[^:]{1,6}:\s*/,'')).join(' '));
  el.querySelectorAll('.gop').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===g.ex.a;el.querySelectorAll('.gop').forEach(x=>{x.disabled=true;if(+x.dataset.k===g.ex.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');ok?sfx.ok():sfx.bad();const w=el.querySelector('#gwy');w.hidden=false;w.classList.add(ok?'ok':'bad')});
 }
 
@@ -2211,15 +2242,15 @@ async function chatCard(box){if(!box||S.preview||!S.acc||!S.acc.group)return;
 const mockKey=gid=>'mock_'+(gid||'none');
 const mockLive=c=>!!(c&&c.active&&Date.now()-(c.at||0)<8*3600e3);
 const mockRecent=c=>!!(c&&!c.active&&c.ended&&Date.now()-c.ended<3*864e5);
-async function mockItems(track,no,from,to){const K=await loadKurs(track);if(!K||!K.groups)return[];const out=[];
- K.groups.forEach(G=>G.items.forEach(X=>{if(!X.exams)return;const E=X.exams.find(e=>e.no===no);if(!E)return;const qs=E.q.filter(q=>q.n>=from&&q.n<=to&&q.o&&q.o.length);if(qs.length)out.push({G,X,E,qs})}));
+async function mockItems(track,no,from,to,sec){const K=await loadKurs(track);if(!K||!K.groups)return[];const out=[];
+ K.groups.forEach(G=>{if(sec&&G.id!==sec)return;G.items.forEach(X=>{if(!X.exams)return;const E=X.exams.find(e=>e.no===no);if(!E)return;const qs=E.q.filter(q=>q.n>=from&&q.n<=to&&q.o&&q.o.length);if(qs.length)out.push({G,X,E,qs})})});
  return out.sort((a,b)=>a.qs[0].n-b.qs[0].n)}
-function mockExams(K){const s=new Set();((K&&K.groups)||[]).forEach(G=>G.items.forEach(X=>(X.exams||[]).forEach(e=>s.add(e.no))));return[...s].sort((a,b)=>a-b)}
+function mockExams(K){const s=new Set();((K&&K.groups)||[]).forEach(G=>G.items.forEach(X=>(X.exams||[]).forEach(e=>{if(!e.lb&&e.no>=50)s.add(e.no)})));return[...s].sort((a,b)=>a-b)}
 function mockScore(blocks,ans){let ok=0,pts=0,max=0,n=0;blocks.forEach(B=>B.qs.forEach(q=>{n++;max+=q.pt||0;if(ans[q.n]===q.a){ok++;pts+=q.pt||0}}));return{ok,n,pts,max}}
 function mockBlockHtml(B,ans,res){const {G,X,E,qs}=B;
  return `<div class="mkb"><div class="mkh"><b>${qs[0].n}${qs.length>1?'–'+qs[qs.length-1].n:''}</b><span>${esc(G.ko)} · ${esc(X.ko||'')}</span></div>
- ${E.text||E.img?`<div class="card qpass">${E.img?`<img class="qimg" src="${esc(E.img)}" alt="Matn">`:''}${E.text?`<div class="passage">${passHtml(E.text)}</div>`:''}</div>`:''}
- ${qs.map(q=>{const my=ans[q.n],pic=q.img&&q.o.every(o=>/^\d-rasm$/.test(o)),ml=Math.max(...q.o.map(o=>o.length)),g=pic||ml<=1?'g4':ml<=7?'g2':'';
+ ${E.text||E.img?`<div class="card qpass">${[].concat(E.img||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="Matn">`).join('')}${E.text?`<div class="passage">${passHtml(E.text)}</div>`:''}</div>`:''}
+ ${qs.map(q=>{const my=ans[q.n],pic=q.img&&q.o.every(o=>/^(\d-rasm|[①②③④])$/.test(o)),ml=Math.max(...q.o.map(o=>o.length)),g=pic||ml<=1?'g4':ml<=7?'g2':'';
   return `<div class="card qc ${res?(my===q.a?'mk-ok':'mk-no'):''}" data-qn="${q.n}"><div class="qh"><span class="qn">${q.n}</span><span class="qt">${esc(q.q)}</span><span class="qp">${q.pt}점</span></div>${q.img?`<img class="qimg" src="${esc(q.img)}" alt="${q.n}-savol rasmi">`:''}${q.text?`<div class="passage" style="margin-bottom:6px">${passHtml(q.text)}</div>`:''}
   <div class="chs ${g}">${q.o.map((o,k)=>`<button class="ch ${my===k+1?'sel':''} ${res&&k+1===q.a?'right':''} ${res&&my===k+1&&my!==q.a?'wrong':''}" data-q="${q.n}" data-k="${k+1}" ${res?'disabled':''}><span class="cn">${k+1}</span><span class="grow">${pic?'':esc(o)}</span></button>`).join('')}</div>${res&&!my?`<div class="t-s" style="color:var(--red);font-weight:700;margin-top:8px">Belgilanmagan</div>`:''}</div>`}).join('')}</div>`}
 
@@ -2233,14 +2264,14 @@ async function mockHome(box){
   const mine=c&&c.track===S.acc.track&&(!c.who||c.who.includes(S.acc.login)),rec=c&&((S.prog.mock||{})[c.id]),ns=mine?(c.id+(c.active?'a':'e')):'';if(ns===sig)return;sig=ns;
   if(!mine||!(mockLive(c)||(mockRecent(c)&&c.show&&rec))){box.innerHTML='';return}
   const cnt=rec?Object.keys(rec.ans||{}).length:0;
-  box.innerHTML=mockLive(c)?`<div class="card mkc"><div class="hwk ko">모의고사</div><div class="t-h" style="color:#fff">Mock test boshlandi</div><p class="t-s" style="margin:4px 0 0;opacity:.85">제${c.no}회 · ${c.from}–${c.to}-savollar${c.from<=30?' · audio ustozda (kolonkada)':''}${cnt?` · ${cnt} ta belgilangan`:''}</p><button class="btn gold full" id="mks" style="margin-top:14px">${cnt?'Davom etish':'Boshlash'}</button></div>`
+  box.innerHTML=mockLive(c)?`<div class="card mkc"><div class="hwk ko">모의고사</div><div class="t-h" style="color:#fff">Mock test boshlandi</div><p class="t-s" style="margin:4px 0 0;opacity:.85">제${c.no}회 · ${c.sec?(c.sec==='l'?'듣기 ':'읽기 '):''}${c.from}–${c.to}-savollar${(c.sec?c.sec==='l':c.from<=30)?' · audio ustozda (kolonkada)':''}${cnt?` · ${cnt} ta belgilangan`:''}</p><button class="btn gold full" id="mks" style="margin-top:14px">${cnt?'Davom etish':'Boshlash'}</button></div>`
    :`<button class="card hwdone" id="mks"><span class="hwic ok">${IC.check}</span><span class="grow"><b>Mock test natijasi</b><span class="t-s mute">제${c.no}회 · ${c.from}–${c.to} · bosib ko'ring</span></span><span class="pill g">Ko'rish</span></button>`;
   $('#mks').onclick=()=>{sfx.pop();clearInterval(mkPoll);viewMock(c)}};
  draw(await load());
  let n=0;mkPoll=setInterval(async()=>{if(++n>60||!document.body.contains(box)){clearInterval(mkPoll);return}if(document.visibilityState==='visible')draw(await load())},20000);
 }
 async function viewMock(c){
- const blocks=await mockItems(c.track,c.no,c.from,c.to),M=S.prog.mock=S.prog.mock||{},rec=M[c.id]=M[c.id]||{no:c.no,from:c.from,to:c.to,at:c.at,gid:c.gid||'',ans:{}};
+ const blocks=await mockItems(c.track,c.no,c.from,c.to,c.sec),M=S.prog.mock=S.prog.mock||{},rec=M[c.id]=M[c.id]||{no:c.no,from:c.from,to:c.to,at:c.at,gid:c.gid||'',ans:{}};
  const total=blocks.reduce((s,B)=>s+B.qs.length,0);let tmr=null,poll=null,live=mockLive(c);
  const res=()=>!live;
  const draw=()=>{const ans=rec.ans,cnt=Object.keys(ans).length;
@@ -2260,50 +2291,53 @@ async function viewMock(c){
 
 /* ---------- o'qituvchi: «Mock test» bo'limi ---------- */
 function mkPart(B){const all=B.E.q.filter(q=>q.o&&q.o.length).map(q=>q.n),a=B.qs[0].n,b=B.qs[B.qs.length-1].n,lo=Math.min(...all),hi=Math.max(...all);let t=[];if(lo<a)t.push(`audio ${lo}-savoldan boshlanadi — ${a}-savolgacha oldinga suring`);if(hi>b)t.push(`audioda ${b+1<hi?(b+1)+'–'+hi:hi}-savol${b+1<hi?'lar':''} ham bor — ${b}-savoldan keyin to'xtating`);return t.length?`<span class="mkwarn">⚠ ${t.join('; ')}</span>`:''}
-let mkG=null,mkNo=null,mkFrom=1,mkTo=70,mkShow=true,mkTimer=null,mkView=false;
+let mkTr='topik1',mkSec='l',mkG=null,mkNo=null,mkFrom=1,mkTo=70,mkShow=true,mkTimer=null,mkView=false;
 async function tMock(){
  clearInterval(mkTimer);const c=$('#tc');
- const [accs,G,K]=await Promise.all([Store.listAccounts(),loadGroupsSafe(),loadKurs('topik1')]);
- const gname=id=>(G.list.find(g=>g.id===id)||{}).name,exams=mockExams(K);if(!mkNo)mkNo=exams[exams.length-1];
- const opts=[...G.list.map(g=>[g.id,g.name,accs.filter(a=>a.group===g.id&&a.track==='topik1').length]),['none','Guruhsiz',accs.filter(a=>!gname(a.group)&&a.track==='topik1').length]].filter(o=>o[2]>0||o[0]!=='none');
+ const [accs,G,K]=await Promise.all([Store.listAccounts(),loadGroupsSafe(),loadKurs(mkTr)]);const T2=mkTr==='topik2',QMAX=T2?50:70;
+ const gname=id=>(G.list.find(g=>g.id===id)||{}).name,exams=mockExams(K);if(!mkNo||!exams.includes(mkNo))mkNo=exams[exams.length-1];if(mkTo>QMAX)mkTo=QMAX;
+ const opts=[...G.list.map(g=>[g.id,g.name,accs.filter(a=>a.group===g.id&&a.track===mkTr).length]),['none','Guruhsiz',accs.filter(a=>!gname(a.group)&&a.track===mkTr).length]].filter(o=>o[2]>0||o[0]!=='none');
  if(!mkG||!opts.find(o=>o[0]===mkG))mkG=(opts.find(o=>o[2]>0)||opts[0]||['none'])[0];
- const gid=mkG==='none'?'':mkG,studs=accs.filter(a=>a.track==='topik1'&&(mkG==='none'?!gname(a.group):a.group===mkG)).sort((x,y)=>(x.name||x.login).localeCompare(y.name||y.login));
+ const gid=mkG==='none'?'':mkG,studs=accs.filter(a=>a.track===mkTr&&(mkG==='none'?!gname(a.group):a.group===mkG)).sort((x,y)=>(x.name||x.login).localeCompare(y.name||y.login));
  let mk=null;try{mk=await Store.B.get('settings',mockKey(gid))}catch(e){}
  const live=mockLive(mk),showRes=mk&&!live&&mockRecent(mk);
+ if((live||showRes)&&mk.track&&mk.track!==mkTr){mkTr=mk.track;return tMock()}
  const progs=live||showRes?await Promise.all(studs.map(a=>Store.B.get('progress',a.login).then(p=>normProg(p)).catch(()=>normProg(null)))):[];
  if(tTab!=='mock'||!document.body.contains(c))return;
  const chips=`<div class="fchips">${opts.map(([k,l,n])=>`<button class="${mkG===k?'on':''}" data-g="${esc(k)}">${esc(l)} <em>${n}</em></button>`).join('')}</div>`;
  let body='';
  if(live||showRes){
-  const blocks=await mockItems('topik1',mk.no,mk.from,mk.to),total=blocks.reduce((s,B)=>s+B.qs.length,0);
+  const blocks=await mockItems(mk.track||'topik1',mk.no,mk.from,mk.to,mk.sec),total=blocks.reduce((s,B)=>s+B.qs.length,0);
   const rows=studs.map((a,k)=>{const r=((progs[k].mock||{})[mk.id])||null,ans=(r&&r.ans)||{};return{a,r,ans,cnt:Object.keys(ans).length,sc:mockScore(blocks,ans)}});
   const listen=blocks.filter(B=>B.X.kind==='listen'&&B.E.audio);
   if(live){const t=new Date(mk.at);
-   body=`<div class="card hwlive"><div class="row"><span class="hwdot"></span><div class="grow"><b>Mock test davom etmoqda</b><div class="t-s" style="opacity:.8">제${mk.no}회 · ${mk.from}–${mk.to}-savollar · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} da boshlandi</div></div><div class="hwcnt"><b>${rows.filter(x=>x.cnt>=total).length}</b>/${rows.length}<span>hammasini belgiladi</span></div></div>${rows.some(x=>x.cnt)?(()=>{const w=rows.filter(x=>x.cnt),av=Math.round(w.reduce((s,x)=>s+x.sc.pts,0)/w.length),mx=Math.max(...w.map(x=>x.sc.pts));return `<div class="t-s" style="margin-top:10px;opacity:.85">Hozircha: o'rtacha <b>${av}</b> ball · eng yuqori <b>${mx}</b> / ${rows[0].sc.max}</div>`})():''}
+   body=`<div class="card hwlive"><div class="row"><span class="hwdot"></span><div class="grow"><b>Mock test davom etmoqda</b><div class="t-s" style="opacity:.8">제${mk.no}회 · ${mk.sec?(mk.sec==='l'?'듣기 ':'읽기 '):''}${mk.from}–${mk.to}-savollar · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} da boshlandi</div></div><div class="hwcnt"><b>${rows.filter(x=>x.cnt>=total).length}</b>/${rows.length}<span>hammasini belgiladi</span></div></div>${rows.some(x=>x.cnt)?(()=>{const w=rows.filter(x=>x.cnt),av=Math.round(w.reduce((s,x)=>s+x.sc.pts,0)/w.length),mx=Math.max(...w.map(x=>x.sc.pts));return `<div class="t-s" style="margin-top:10px;opacity:.85">Hozircha: o'rtacha <b>${av}</b> ball · eng yuqori <b>${mx}</b> / ${rows[0].sc.max}</div>`})():''}
     <div class="row" style="margin-top:14px"><button class="btn line sm grow" id="mkrf">Yangilash</button><button class="btn line sm grow" id="mkqv">${mkView?'Savollarni yopish':"Savollarni ko'rish"}</button><button class="btn red sm grow" id="mkend">Yakunlash</button></div></div>
-    ${listen.length?`<div class="card" style="margin-bottom:12px"><div class="t-h" style="font-size:18px">🔊 Audio — kolonkada qo'ying</div><p class="t-s mute" style="margin:4px 0 10px">O'quvchilarda audio chiqmaydi. Bitta qism tugasa, keyingisi o'zi boshlanadi.</p>${listen.map(B=>`<div class="mkau"><b>${B.qs[0].n}–${B.qs[B.qs.length-1].n}</b><span class="t-s mute">${esc(B.X.ko||'')}${mkPart(B)}</span><audio class="mkaa" controls preload="none" src="${esc(B.E.audio)}"></audio></div>`).join('')}</div>`:''}
+    ${listen.length?`<div class="card" style="margin-bottom:12px"><div class="t-h" style="font-size:18px">🔊 Audio — kolonkada qo'ying</div><p class="t-s mute" style="margin:4px 0 10px">O'quvchilarda audio chiqmaydi. Bitta qism tugasa, keyingisi o'zi boshlanadi.</p>${listen.map(B=>`<div class="mkau"><b>${B.qs[0].n}${B.qs.length>1?'–'+B.qs[B.qs.length-1].n:''}</b><span class="t-s mute">${esc(B.X.ko||'')}${mkPart(B)}</span><audio class="mkaa" controls preload="none" src="${esc(B.E.audio)}"></audio></div>`).join('')}</div>`:''}
     <div class="slist">${rows.map(x=>`<div class="card hwrow ${x.cnt?'':'wait'}"><div class="hello"><div class="ava">${esc((x.a.name||x.a.login)[0])}</div><div class="grow"><b>${esc(x.a.name||x.a.login)}</b><div class="mbar" style="margin-top:6px"><i style="width:${total?x.cnt/total*100:0}%"></i></div></div><span class="pill ${x.cnt>=total?'ok':x.cnt?'g':'hwwait'}">${x.cnt}/${total}</span><span class="rks mkrs"><b>${x.sc.pts}</b><span>/ ${x.sc.max} ball</span></span></div></div>`).join('')}</div>
     ${mkView?`<div class="t-h" style="margin:20px 0 10px">Savollar</div><div class="exam">${blocks.map(B=>mockBlockHtml(B,{},false)).join('')}</div>`:''}`}
   else{const sorted=rows.slice().sort((x,y)=>y.sc.pts-x.sc.pts);
    const stat=[];blocks.forEach(B=>B.qs.forEach(q=>{const ok=rows.filter(x=>x.ans[q.n]===q.a).length;stat.push({n:q.n,ok,all:rows.length})}));const hard=stat.filter(s=>s.all).sort((a,b)=>a.ok/a.all-b.ok/b.all).slice(0,8);
-   body=`<div class="card" style="margin-bottom:12px"><div class="row"><div class="grow"><div class="t-h">Mock test natijasi</div><div class="t-s mute">제${mk.no}회 · ${mk.from}–${mk.to}-savollar · ${fmtDate(mk.ended)}</div></div><button class="btn sm" id="mknew">Yangi mock</button></div></div>
+   body=`<div class="card" style="margin-bottom:12px"><div class="row"><div class="grow"><div class="t-h">Mock test natijasi</div><div class="t-s mute">제${mk.no}회 · ${mk.sec?(mk.sec==='l'?'듣기 ':'읽기 '):''}${mk.from}–${mk.to}-savollar · ${fmtDate(mk.ended)}</div></div><button class="btn sm" id="mknew">Yangi mock</button></div></div>
     <div class="card" style="padding:0;overflow:hidden;margin-bottom:12px"><div class="rkl">${sorted.map((x,k)=>{const top=k<3&&x.sc.pts>0;return `<div class="rkr ${top?'t'+(k+1):''}"><span class="rkp ${top?'m'+(k+1):''}">${top?medalSvg(k,'mdl'):k+1}</span><span class="ava">${esc((x.a.name||x.a.login)[0])}</span><span class="grow" style="min-width:0"><b class="nm">${esc(x.a.name||x.a.login)}</b><span class="t-s mute">${x.sc.ok}/${x.sc.n} to'g'ri · ${x.cnt} ta belgilagan</span></span><span class="rks"><b>${x.sc.pts}</b><span>/ ${x.sc.max}</span></span></div>`}).join('')}</div></div>
     ${hard.length?`<div class="card"><div class="t-h" style="font-size:18px">Eng ko'p xato qilingan savollar</div><div class="mkhard">${hard.map(s=>`<div><b>${s.n}</b><div class="mbar"><i style="width:${s.ok/s.all*100}%"></i></div><span class="t-s">${s.ok}/${s.all}</span></div>`).join('')}</div><p class="t-s mute" style="margin:8px 0 0">Shu savollarni darsda birga tahlil qilish foydali.</p></div>`:''}`}
  }else{
   body=`<div class="card"><div class="t-h">Mock test</div><p class="t-s mute" style="margin:4px 0 0">O'quvchilar telefonda faqat javobni belgilaydi: «tekshirish» tugmasi yo'q, audio ularda chiqmaydi. Tinglash qismi audiosini o'zingiz shu yerdan kolonkada qo'yasiz. Yakunlaganingizda natijalar shu yerda chiqadi.</p>
-   <label>Yo'nalish</label><div class="hwseg" style="display:inline-flex"><button class="on">TOPIK I</button><button disabled title="TOPIK II savollari hali yuklanmagan">TOPIK II · tez orada</button></div>
-   <label for="mkno">Qaysi imtihon</label><select id="mkno">${exams.map(n=>`<option value="${n}" ${n===mkNo?'selected':''}>제${n}회 TOPIK I</option>`).join('')}</select>
-   <label>Qaysi savollar</label><div class="hwseg" style="display:flex;flex-wrap:wrap">${[[1,70,"To'liq 1–70"],[1,30,'Tinglash 1–30'],[31,70,"O'qish 31–70"]].map(([a,b,l])=>`<button class="${mkFrom===a&&mkTo===b?'on':''}" data-rg="${a}-${b}">${l}</button>`).join('')}</div>
-   <div class="hwft" style="margin-top:10px"><label>dan<input id="mkf" type="number" min="1" max="70" value="${mkFrom}"></label><span>–</span><label>gacha<input id="mkt" type="number" min="1" max="70" value="${mkTo}"></label></div>
+   <label>Yo'nalish</label><div class="hwseg" style="display:inline-flex"><button class="${T2?'':'on'}" data-tr="topik1">TOPIK I</button><button class="${T2?'on':''}" data-tr="topik2">TOPIK II</button></div>
+   <label for="mkno">Qaysi imtihon</label><select id="mkno">${exams.map(n=>`<option value="${n}" ${n===mkNo?'selected':''}>제${n}회 TOPIK ${T2?'II':'I'}</option>`).join('')}</select>
+   <label>Qaysi savollar</label><div class="hwseg" style="display:flex;flex-wrap:wrap">${T2?[['l','듣기 · Tinglash 1–50'],['r','읽기 · O\'qish 1–50']].map(([k,l])=>`<button class="${mkSec===k?'on':''}" data-sec="${k}">${l}</button>`).join(''):[[1,70,"To'liq 1–70"],[1,30,'Tinglash 1–30'],[31,70,"O'qish 31–70"]].map(([a,b,l])=>`<button class="${mkFrom===a&&mkTo===b?'on':''}" data-rg="${a}-${b}">${l}</button>`).join('')}</div>
+   <div class="hwft" style="margin-top:10px"><label>dan<input id="mkf" type="number" min="1" max="${QMAX}" value="${mkFrom}"></label><span>–</span><label>gacha<input id="mkt" type="number" min="1" max="${QMAX}" value="${mkTo}"></label></div>
    <label class="ck" style="margin-top:14px"><input type="checkbox" id="mksh" ${mkShow?'checked':''}> Yakunlagach o'quvchilar o'z natijasi va to'g'ri javoblarni ko'rsin</label></div>
-   <div class="t-s mute" style="margin:12px 2px">Bu guruhdagi TOPIK I o'quvchilari: ${studs.length}</div>
-   ${studs.length?`<button class="btn gold full" id="mkgo">Mock testni boshlash</button>`:`<div class="card mute">Bu guruhda TOPIK I o'quvchisi yo'q.</div>`}`}
+   <div class="t-s mute" style="margin:12px 2px">Bu guruhdagi TOPIK ${T2?'II':'I'} o'quvchilari: ${studs.length}</div>
+   ${studs.length?`<button class="btn gold full" id="mkgo">Mock testni boshlash</button>`:`<div class="card mute">Bu guruhda TOPIK ${T2?'II':'I'} o'quvchisi yo'q.</div>`}`}
  c.innerHTML=chips+body;
  c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{mkG=b.dataset.g;mkView=false;tMock()});
+ c.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{if(mkTr===b.dataset.tr)return;mkTr=b.dataset.tr;mkNo=null;mkG=null;mkFrom=1;mkTo=mkTr==='topik2'?50:70;tMock()});
+ c.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{mkSec=b.dataset.sec;mkFrom=1;mkTo=50;tMock()});
  c.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{[mkFrom,mkTo]=b.dataset.rg.split('-').map(Number);tMock()});
  const sel=$('#mkno');if(sel)sel.onchange=()=>{mkNo=+sel.value};
- const go=$('#mkgo');if(go)go.onclick=async()=>{const f=Math.max(1,Math.min(70,+$('#mkf').value||1)),t=Math.max(f,Math.min(70,+$('#mkt').value||70));mkFrom=f;mkTo=t;mkShow=$('#mksh').checked;mkNo=+$('#mkno').value;
-  const doc={id:'k'+Date.now().toString(36),gid,track:'topik1',no:mkNo,from:f,to:t,show:mkShow,at:Date.now(),active:true};
+ const go=$('#mkgo');if(go)go.onclick=async()=>{const f=Math.max(1,Math.min(QMAX,+$('#mkf').value||1)),t=Math.max(f,Math.min(QMAX,+$('#mkt').value||QMAX));mkFrom=f;mkTo=t;mkShow=$('#mksh').checked;mkNo=+$('#mkno').value;
+  const doc={id:'k'+Date.now().toString(36),gid,track:mkTr,...(T2?{sec:mkSec}:{}),no:mkNo,from:f,to:t,show:mkShow,at:Date.now(),active:true};
   try{await Store.B.set('settings',mockKey(gid),doc);sfx.ok();toast('Mock test boshlandi');tMock()}catch(e){toast("Boshlab bo'lmadi. Internetni tekshiring.")}};
  const aus=[...c.querySelectorAll('.mkaa')];aus.forEach((au,k)=>{au.onended=()=>{const n=aus[k+1];if(n){n.play().catch(()=>{});n.scrollIntoView({block:'center',behavior:'smooth'})}};au.onplay=()=>aus.forEach(x=>{if(x!==au)x.pause()})});
  const rf=$('#mkrf');if(rf)rf.onclick=()=>tMock();
@@ -2585,7 +2619,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tabs"><button data-t="list" class="${tTab==='list'?'on':''}">O'quvchilar</button><button data-t="grp" class="${tTab==='grp'?'on':''}">Guruhlar</button><button data-t="hw" class="${tTab==='hw'?'on':''}">Vazifa</button><button data-t="mock" class="${tTab==='mock'?'on':''}">Mock test</button><button data-t="med" class="${tTab==='med'?'on':''}">Media</button><button data-t="video" class="${tTab==='video'?'on':''}">Video darslar</button><button data-t="add" class="${tTab==='add'?'on':''}">Yangi o'quvchi</button><button data-t="msg" class="${tTab==='msg'?'on':''}">Xabarlar</button><button data-t="tg" class="${tTab==='tg'?'on':''}">Telegram</button><button data-t="news" class="${tTab==='news'?'on':''}">E'lonlar</button><button data-t="set" class="${tTab==='set'?'on':''}">Sozlamalar</button></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 06:16</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 10:03</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
