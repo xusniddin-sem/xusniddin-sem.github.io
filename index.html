@@ -715,6 +715,8 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .rupmv{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:8px;font-size:17px}.rupmv span{color:var(--mute);text-decoration:line-through}.rupmv i{font-style:normal;color:var(--gold,#b48a2c);font-weight:900}.rupmv b{font-size:20px}.rupmv em{font-style:normal;color:var(--mute);font-size:14px}
 .rup.g1::before{content:"";position:absolute;inset:-40% -20% auto;height:160%;background:radial-gradient(circle,rgba(245,200,76,.35),transparent 60%);animation:rglow 2s ease-in-out infinite;pointer-events:none}
 @keyframes rglow{0%,100%{opacity:.5}50%{opacity:1}}
+.ghl{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto;text-align:start}.ghr{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#f6f1e6}.ghr .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.ghr .grow b{color:var(--ink)}.ghr .grow span{font-size:13px}
+.ghs{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.ghs b{color:var(--gold,#b48a2c);font-size:17px}.ghs em{font-style:normal;font-size:12px;font-weight:700;color:#a66a00}.ghs em.ok{color:#1f6f5c}.ghc{border:0;background:none;color:var(--red,#b11f2c);font-weight:700;font-size:12px;padding:2px 0;cursor:pointer;text-decoration:underline}
 </style>
 <style>
 /* grammatika */
@@ -2830,6 +2832,24 @@ async function giveGift(a,n,note){
  // reyting darhol o'zgarsin (o'quvchi keyin kirganda ball uning hisobiga ham qo'shiladi)
  if(a.group){try{const b=await Store.B.get('board',a.login);if(b&&b.season===SEASON){const wk=weekId();await Store.B.set('board',a.login,Object.assign({},b,{score:(b.score||0)+n,week:(b.wk===wk?(b.week||0):0)+n,wk,upd:Date.now()}))}}catch(e){}}
 }
+/* o'qituvchi: berilgan sovg'alar tarixi */
+async function giftHistory(){
+ const m=modal(`<div class="t-h">🎁 Sovg'alar tarixi</div><div id="ghl" class="t-s mute" style="margin-top:10px">Yuklanmoqda…</div><button class="btn line full" id="ghx" style="margin-top:14px">Yopish</button>`);
+ m.el.querySelector('#ghx').onclick=m.close;const box=m.el.querySelector('#ghl');
+ const load=async()=>{let st={},accs=[],prog={};
+  try{[st,accs,prog]=await Promise.all([Store.B.list('settings'),Store.listAccounts(),Store.allProgress()])}catch(e){box.textContent="Yuklab bo'lmadi: "+errMsg(e);return}
+  const nm=l=>{const a=accs.find(x=>x.login===l);return a?(a.name||a.login):l},rows=[];
+  Object.entries(st).forEach(([id,d])=>{if(!id.startsWith('bonus_')||!d||!d.items)return;const l=id.slice(6),got=new Set(((prog[l]||{}).giftGot)||[]);d.items.forEach(x=>rows.push(Object.assign({l,got:got.has(x.id)},x)))});
+  rows.sort((a,b)=>(b.at||0)-(a.at||0));
+  if(!rows.length){box.innerHTML="Hali hech kimga ball berilmagan.";return}
+  box.innerHTML=`<div class="ghl">${rows.map((r,k)=>`<div class="ghr"><div class="grow"><b>${esc(nm(r.l))}</b><span>${esc(r.note||"Sababsiz")} · ${fmtDate(r.at)}</span></div><div class="ghs"><b>+${r.n}</b>${r.got?`<em class="ok">olindi ✓</em>`:`<em>kutilmoqda</em><button class="ghc" data-k="${k}">Bekor qilish</button>`}</div></div>`).join('')}</div>
+   <p class="t-s mute" style="margin:10px 0 0">«Kutilmoqda» — o'quvchi hali platformaga kirib, sovg'ani ochmagan. Bunday sovg'ani bekor qilish mumkin.</p>`;
+  box.querySelectorAll('.ghc').forEach(b=>b.onclick=async()=>{const r=rows[+b.dataset.k];if(!await confirmBox(`${nm(r.l)} uchun +${r.n} ball bekor qilinsinmi?`,"Bekor qilish",true))return;
+   try{const key=giftKey(r.l),d=await Store.B.get('settings',key);const items=((d&&d.items)||[]).filter(x=>x.id!==r.id);await Store.B.set('settings',key,{items});
+    try{const bd=await Store.B.get('board',r.l);if(bd&&bd.season===SEASON){const wk=weekId();await Store.B.set('board',r.l,Object.assign({},bd,{score:Math.max(0,(bd.score||0)-r.n),week:bd.wk===wk?Math.max(0,(bd.week||0)-r.n):0,wk,upd:Date.now()}))}}catch(e){}
+    toast('Bekor qilindi');load()}catch(e){toast("Bo'lmadi: "+errMsg(e))}})};
+ load();
+}
 
 /* ---------- teacher ---------- */
 let tTab='list',vTrack='topik1';
@@ -2838,7 +2858,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec"><span>${({list:"O'quvchilar",grp:'Guruhlar',hw:'Vazifa',mock:'Mock test',med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 19:33</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 19:50</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
@@ -2856,7 +2876,7 @@ async function tList(){
  const ago=x=>{if(!x)return 'hali kirmagan';const m=Math.round((Date.now()-x)/6e4);if(m<2)return 'hozir';if(m<60)return m+' daqiqa oldin';const h=Math.round(m/60);if(h<24&&new Date(x).toDateString()===new Date().toDateString())return h+' soat oldin';const d=Math.floor((Date.now()-x)/864e5);return d<=1?'kecha':d+' kun oldin'};
  const sumA={on:0,mid:0,off:0};shown.forEach(a=>sumA[actC(lastOf(a))]++);
  const chips=G.list.length?`<div class="fchips">${[['all','Hammasi',accs.length],...G.list.map(g=>[g.id,g.name,accs.filter(a=>a.group===g.id).length]),['none','Guruhsiz',accs.filter(a=>!gname(a.group)).length]].map(([k,l,n])=>`<button class="${tGrpF===k?'on':''}" data-f="${esc(k)}">${esc(l)} <em>${n}</em></button>`).join('')}</div>`:'';
- c.innerHTML=previewCard()+`<div class="row" style="margin-bottom:12px"><div class="t-h grow">O'quvchilar (${accs.length})</div><button class="btn sm" id="ad">+ Qo'shish</button></div>${chips}<div class="actsum"><span><i class="ad on"></i>Bugun faol: <b>${sumA.on}</b></span><span><i class="ad mid"></i>1–3 kun: <b>${sumA.mid}</b></span><span><i class="ad off"></i>4+ kun kirmagan: <b>${sumA.off}</b></span></div><div class="slist">${shown.map(a=>{const p=prog[a.login]||normProg(null),t=tp(p,a.track),V=S.vocab[a.track],st=calcStats(p,a.track),L=lvlOf(st.score);
+ c.innerHTML=previewCard()+`<div class="row" style="margin-bottom:12px"><div class="t-h grow">O'quvchilar (${accs.length})</div><button class="btn gold sm" id="ghb">🎁 Tarix</button><button class="btn sm" id="ad">+ Qo'shish</button></div>${chips}<div class="actsum"><span><i class="ad on"></i>Bugun faol: <b>${sumA.on}</b></span><span><i class="ad mid"></i>1–3 kun: <b>${sumA.mid}</b></span><span><i class="ad off"></i>4+ kun kirmagan: <b>${sumA.off}</b></span></div><div class="slist">${shown.map(a=>{const p=prog[a.login]||normProg(null),t=tp(p,a.track),V=S.vocab[a.track],st=calcStats(p,a.track),L=lvlOf(st.score);
   const tot=V?V.units.length:0,dun=V?V.units.filter(U=>unitPassed(t,U.n)).length:0,atts=Object.values(t.units).flatMap(x=>x.att||[]).sort((x,y)=>x.t-y.t),la=atts[atts.length-1],gn=gname(a.group);
   return `<div class="card"><div class="hello"><div class="ava" style="width:46px;height:46px;font-size:20px">${esc((a.name||a.login)[0])}</div><div class="grow"><b>${esc(a.name||a.login)}</b><div class="t-s mute">${esc(a.login)} · ${esc((TRACKS[a.track]||{}).name||a.track)}</div><div class="ago ${actC(p.last)}"><i class="ad ${actC(p.last)}"></i>${ago(p.last)}</div></div>${gn?`<span class="pill p">${esc(gn)}</span>`:''}</div>
    <div class="row" style="margin-top:12px">${lvChip(L.n)}<span class="pill">${esc(st.pos)}</span>${tot?`<span class="pill">Bo'lim ${dun}/${tot}</span>`:''}${la?`<span class="pill ${la.s>=S.settings.pass?'ok':'bad'}">Test ${la.s}%</span>`:''}<span class="pill g">${st.score} ball · hafta ${st.week||0}</span></div>${(()=>{const os=openSummary(a.track,(a.open||{})[a.track]);return os?`<div class="t-s" style="margin-top:10px"><b>Ochiq:</b> ${esc(os)}</div>`:''})()}
@@ -2864,6 +2884,7 @@ async function tList(){
  $('#ad').onclick=()=>{tTab='add';viewTeacher()};
  c.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tGrpF=b.dataset.f;tList()});
  c.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.e);tTab='add';app.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='add'));tForm(a,prog[a.login])});
+ $('#ghb').onclick=()=>{sfx.pop();giftHistory()};
  c.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{sfx.pop();const a=accs.find(x=>x.login===b.dataset.gift);giftDialog(a,()=>tList())});
  bindPreview(c);c.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const a=accs.find(x=>x.login===b.dataset.v);await loadVocab(a.track).catch(()=>{});enterStudent(a,true)});
 }
