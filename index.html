@@ -671,6 +671,7 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .dlvtabs{display:flex;gap:10px;margin-bottom:12px}.dlvt{flex:1;border:2px solid var(--line);background:var(--card,#fff);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column}
 .dlvt b{font-size:24px;font-weight:900;line-height:1.1}.dlvt span{font-size:12.5px;color:var(--mute)}.dlvt.lv34.on{border-color:#463764;background:#f3effb}.dlvt.lv34 b{color:#463764}.dlvt.lv56.on{border-color:#a3313f;background:#fbf0f1}.dlvt.lv56 b{color:#a3313f}
 .wpart{display:block;margin-top:10px}.wpart b{display:inline-block;margin-bottom:4px;color:var(--gold,#b8860b)}.wta{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fff}.wta.long{min-height:220px;line-height:1.7}.wcnt{display:block;text-align:right;margin-top:4px}.wans{margin-top:6px;font-weight:600;line-height:1.6}
+.hwles{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto;margin-top:4px}.hwlc{display:flex;gap:8px;align-items:baseline;text-align:left;border:1.5px solid var(--line,#ddd);background:#fff;border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;color:inherit;cursor:pointer}.hwlc b{flex:none}.hwlc em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink2,#777);flex:none}.hwlc.on{border-color:var(--gold,#b8860b);background:#fff8e6}.wchip .wn{font-style:normal;font-size:10px;color:var(--ink2,#999);margin-right:4px}
 </style>
 <style>
 /* grammatika */
@@ -1381,7 +1382,7 @@ async function viewKLesson(id,tab,back){
    <button class="btn full" id="gom" style="margin-top:16px">Mashqlarga o'tish</button>`;
    bindPdf(el);el.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.gx.split('-');speak(L.grammar[a].ex[c][0].split(' — ')[0])});$('#gom').onclick=()=>app.querySelector('[data-tab="mashq"]').click()}
   else if(tb==='soz'){el.innerHTML=`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Darsdagi so'zlar</div><p class="t-s mute" style="margin:0 0 6px">So'zni bossangiz, talaffuzini eshitasiz. Har bir guruhni alohida mashq qiling.</p>
-   ${L.vocab.map((g,gi)=>{const st=kp.vocab[g.id]||0;return `<div class="vg ${gi===0?'open':''}" data-g="${gi}"><div class="hd"><span class="grow"><b>${esc(g.t)}</b><span class="t-s mute"> · ${g.w.length} so'z</span></span>${st?`<span class="stars">${[1,2,3].map(s=>IC.star(s<=st)).join('')}</span>`:''}<button class="btn line sm" data-tg="${gi}" aria-label="Ko'rish">${IC.chev}</button><button class="btn sm ${st?'line':''}" data-vg="${gi}">Mashq</button></div><div class="chips wchips">${g.w.map((w,k)=>`<button class="wchip" data-w="${gi}-${k}"><span class="ko">${esc(w[0])}</span><span>${esc(w[1])}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
+   ${(()=>{let o=0;const B=L._b;if(B&&B.id!=='hangul'){for(const x of B.lessons){if(x===L)break;(x.vocab||[]).forEach(g=>o+=g.w.length)}}L._wn0=B&&B.id!=='hangul'?o:null;return ''})()}${L.vocab.map((g,gi)=>{const st=kp.vocab[g.id]||0,g0=L._wn0==null?null:L._wn0+L.vocab.slice(0,gi).reduce((t,h)=>t+h.w.length,0);return `<div class="vg ${gi===0?'open':''}" data-g="${gi}"><div class="hd"><span class="grow"><b>${esc(g.t)}</b><span class="t-s mute"> · ${g.w.length} so'z</span></span>${st?`<span class="stars">${[1,2,3].map(s=>IC.star(s<=st)).join('')}</span>`:''}<button class="btn line sm" data-tg="${gi}" aria-label="Ko'rish">${IC.chev}</button><button class="btn sm ${st?'line':''}" data-vg="${gi}">Mashq</button></div><div class="chips wchips">${g.w.map((w,k)=>`<button class="wchip" data-w="${gi}-${k}"><span class="ko">${g0!=null?`<i class="wn">${g0+k+1}</i>`:''}${esc(w[0])}</span><span>${esc(w[1])}</span></button>`).join('')}</div></div>`}).join('')}</div>`;
    el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>b.closest('.vg').classList.toggle('open'));
    el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.w.split('-');speak(L.vocab[a].w[c][0])});
    el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>runWords(L,+b.dataset.vg))}
@@ -1923,13 +1924,15 @@ const HW_V={};
 async function hwVocab(track){
  if(HW_V[track])return HW_V[track];const T=TRACKS[track];
  if(T&&T.vocab){const V=await loadVocab(track).catch(()=>null);if(!V)return{all:[],vocab:true,les:[]};return HW_V[track]={all:V.words,vocab:true,les:[]}}
- const K=await loadKurs(track),all=[],les=[];if(!K||!K.books)return{all:[],vocab:false,les:[]};
- K.books.forEach(B=>B.lessons.forEach(L=>{const f=all.length;(L.vocab||[]).forEach(g=>g.w.forEach(([ko,uz])=>all.push({i:all.length,ko,uz,exK:'',exU:''})));if(all.length>f){const bk=B.id==='hangul'?'Hangul':B.id.toUpperCase();les.push({id:L.id,bk,n:L.n,lb:`${bk} ${L.n}-dars`,ko:L.ko||'',from:f,to:all.length})}}));
- return HW_V[track]={all,vocab:false,les};
+ const K=await loadKurs(track),all=[],les=[],books=[];if(!K||!K.books)return{all:[],vocab:false,les:[],books:[]};
+ K.books.forEach(B=>{const bf=all.length;B.lessons.forEach(L=>{const f=all.length;(L.vocab||[]).forEach(g=>g.w.forEach(([ko,uz])=>all.push({i:all.length,ko,uz,exK:'',exU:''})));if(all.length>f){const bk=B.id==='hangul'?'Hangul':B.id.toUpperCase();les.push({id:L.id,bk,bid:B.id,n:L.n,lb:`${bk} ${L.n}-dars`,ko:L.ko||'',from:f,to:all.length})}});if(all.length>bf)books.push({id:B.id,bk:B.id==='hangul'?'Hangul':B.id.toUpperCase(),from:bf,to:all.length})});
+ return HW_V[track]={all,vocab:false,les,books};
 }
 const hwOk=r=>Array.isArray(r)&&r.length===2&&r[1]>r[0];
 function hwRT(r,V,short){if(!hwOk(r))return'—';const k=r[1]-r[0];
  if(V.vocab)return `${r[0]+1}–${r[1]}${short?'':`-so'zlar`} (${k} ta)`;
+ const A=(V.books||[]).find(x=>x.from<=r[0]&&r[0]<x.to),Bk=(V.books||[]).find(x=>x.from<r[1]&&r[1]<=x.to);
+ if(A&&Bk&&A.id!=='hangul'){if(A===Bk)return `${A.bk} ${r[0]-A.from+1}–${r[1]-A.from}${short?'':`-so'zlar`} (${k} ta)`;return `${A.bk} ${r[0]-A.from+1} – ${Bk.bk} ${r[1]-Bk.from} (${k} ta)`}
  const a=V.les.find(l=>l.from<=r[0]&&r[0]<l.to),b=V.les.find(l=>l.from<r[1]&&r[1]<=l.to);
  return (a&&b?(a===b?a.lb:a.bk===b.bk?`${a.bk} ${a.n}–${b.n}-dars`:`${a.lb} – ${b.lb}`):"So'zlar")+` (${k} ta)`}
 function hwSteps(list,from,to,n,share,mis){
@@ -2027,6 +2030,15 @@ async function tHw(){
  /* oraliq tanlash oynasi */
  const pick=(title,V,cur,onSave,onDel)=>{const N=V.all.length;let body;
   if(V.vocab)body=`<p class="t-s mute" style="margin:6px 0 12px">Lug'atda 1–${N} so'z bor. So'z raqamlarini «Umumiy lug'at»da ko'rishingiz mumkin.</p><div class="hwft"><label>dan<input id="hwa" type="number" inputmode="numeric" min="1" max="${N}" value="${cur?cur[0]+1:''}" placeholder="1"></label><span>–</span><label>gacha<input id="hwb" type="number" inputmode="numeric" min="1" max="${N}" value="${cur?cur[1]:''}" placeholder="${N}"></label></div>`;
+  else if(V.books&&V.books.some(b=>b.id!=='hangul')){const BK=V.books;let bi=Math.max(0,cur?BK.findIndex(b=>b.from<=cur[0]&&cur[0]<b.to):BK.findIndex(b=>b.id==='1a'));
+   const lesHtml=b=>V.les.filter(l=>l.from>=b.from&&l.to<=b.to).map(l=>`<button class="hwlc" data-lf="${l.from-b.from+1}" data-lt="${l.to-b.from}"><b>${l.n}-dars</b> ${esc(l.ko)}<em>${l.from-b.from+1}–${l.to-b.from}</em></button>`).join('');
+   body=`<p class="t-s mute" style="margin:6px 0 10px">So'z raqamlari kitobcha (lug'at) bilan bir xil. Raqamlarni yozing yoki pastdan darsni bosing.</p><div class="hwseg" id="hwbk" style="display:flex;margin-bottom:10px">${BK.map((b,k)=>`<button data-bk="${k}" class="${k===bi?'on':''}">${esc(b.bk)}</button>`).join('')}</div>
+    <div class="hwft"><label>dan<input id="hwa" type="number" inputmode="numeric" min="1" value="${cur&&BK[bi]?cur[0]-BK[bi].from+1:''}" placeholder="1"></label><span>–</span><label>gacha<input id="hwb" type="number" inputmode="numeric" min="1" value="${cur&&BK[bi]?Math.min(cur[1],BK[bi].to)-BK[bi].from:''}" placeholder=""></label></div>
+    <div class="t-s mute" id="hwmx" style="margin:6px 0 4px"></div><div class="hwles" id="hwls"></div>`;
+   setTimeout(()=>{const el=m.el,ls=el.querySelector('#hwls'),mx=el.querySelector('#hwmx'),ia=el.querySelector('#hwa'),ib=el.querySelector('#hwb');let pickA=null;
+    const show=()=>{const b=BK[bi];ls.innerHTML=lesHtml(b);mx.textContent=`${b.bk} lug'atida 1–${b.to-b.from} so'z bor.`;ia.max=ib.max=b.to-b.from;ib.placeholder=b.to-b.from;
+     ls.querySelectorAll('.hwlc').forEach(c=>c.onclick=()=>{const f=+c.dataset.lf,t=+c.dataset.lt;if(pickA&&f>pickA.f){ia.value=pickA.f;ib.value=t;pickA=null}else{ia.value=f;ib.value=t;pickA={f}}ls.querySelectorAll('.hwlc').forEach(x=>x.classList.toggle('on',+x.dataset.lf>=+ia.value&&+x.dataset.lt<=+ib.value))})};
+    el.querySelectorAll('[data-bk]').forEach(x=>x.onclick=()=>{bi=+x.dataset.bk;el.querySelectorAll('[data-bk]').forEach(y=>y.classList.toggle('on',y===x));ia.value='';ib.value='';pickA=null;show()});show();el.__bk=()=>BK[bi]},0)}
   else{const ol=V.les.map((l,k)=>`<option value="${k}">${esc(l.lb)}${l.ko?' · '+esc(l.ko):''}</option>`).join('');const ia=cur?Math.max(0,V.les.findIndex(l=>l.from<=cur[0]&&cur[0]<l.to)):0,ib=cur?Math.max(0,V.les.findIndex(l=>l.from<cur[1]&&cur[1]<=l.to)):0;
    body=`<p class="t-s mute" style="margin:6px 0 12px">Qaysi darslarning so'zlari tekshirilsin?</p><label>Qaysi darsdan</label><select id="hwa">${ol}</select><label>Qaysi darsgacha</label><select id="hwb">${ol}</select>`;
    setTimeout(()=>{const a=m.el.querySelector('#hwa'),b=m.el.querySelector('#hwb');if(a)a.value=ia;if(b)b.value=ib},0)}
@@ -2034,6 +2046,7 @@ async function tHw(){
   if(V.vocab)setTimeout(()=>{const a=m.el.querySelector('#hwa');a.focus();a.select&&a.select()},60);
   m.el.querySelectorAll('[data-a]').forEach(q=>q.onclick=async()=>{const k=q.dataset.a;if(k==='0'){m.close();return}if(k==='d'){m.close();onDel();return}
    let r;if(V.vocab){const a=Math.round(+m.el.querySelector('#hwa').value),b=Math.round(+m.el.querySelector('#hwb').value);if(!(a>=1&&b>=a&&b<=N)){m.el.querySelector('#hwe').textContent=`Ikkala raqamni kiriting: 1 dan ${N} gacha, «dan» «gacha»dan katta bo'lmasin.`;return}r=[a-1,b]}
+   else if(m.el.__bk){const B=m.el.__bk(),M=B.to-B.from,a=Math.round(+m.el.querySelector('#hwa').value),b=Math.round(+m.el.querySelector('#hwb').value);if(!(a>=1&&b>=a&&b<=M)){m.el.querySelector('#hwe').textContent=`Ikkala raqamni kiriting: 1 dan ${M} gacha, «dan» «gacha»dan katta bo'lmasin.`;return}r=[B.from+a-1,B.from+b]}
    else{const a=V.les[+m.el.querySelector('#hwa').value],b=V.les[+m.el.querySelector('#hwb').value];if(!a||!b||b.to<=a.from){m.el.querySelector('#hwe').textContent="«Qaysi darsgacha» oldingi darsdan keyin bo'lsin.";return}r=[a.from,b.to]}
    m.close();onSave(r)})};
  const draw=()=>{let body;
@@ -2619,7 +2632,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tabs"><button data-t="list" class="${tTab==='list'?'on':''}">O'quvchilar</button><button data-t="grp" class="${tTab==='grp'?'on':''}">Guruhlar</button><button data-t="hw" class="${tTab==='hw'?'on':''}">Vazifa</button><button data-t="mock" class="${tTab==='mock'?'on':''}">Mock test</button><button data-t="med" class="${tTab==='med'?'on':''}">Media</button><button data-t="video" class="${tTab==='video'?'on':''}">Video darslar</button><button data-t="add" class="${tTab==='add'?'on':''}">Yangi o'quvchi</button><button data-t="msg" class="${tTab==='msg'?'on':''}">Xabarlar</button><button data-t="tg" class="${tTab==='tg'?'on':''}">Telegram</button><button data-t="news" class="${tTab==='news'?'on':''}">E'lonlar</button><button data-t="set" class="${tTab==='set'?'on':''}">Sozlamalar</button></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 10:03</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 11.12.2026 · 11:06</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
