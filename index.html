@@ -935,6 +935,7 @@ button.scl{width:100%;font:inherit;color:inherit;text-align:start;cursor:pointer
 .mkna{display:flex;flex-wrap:wrap;gap:6px}.mkna span{background:#eee;border-radius:8px;padding:3px 8px;font-weight:700}
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px;margin-top:14px}.mkgrid span{border-radius:8px;padding:4px 2px;text-align:center;font-size:12px;border:1.5px solid}.mkgrid b{display:block;font-size:11px;opacity:.7}.mkgrid .ok{border-color:#bfe3d2;background:#f1faf5;color:#1f6f5c}.mkgrid .no{border-color:#e9b4b4;background:#fff3f3;color:#9b2c2c}.mkgrid .na{border-color:#ddd;color:#999}
 .updbar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;background:#151318;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px;max-width:560px;margin:0 auto}.updbar span{flex:1}.updbar button{background:#e9c25a;color:#151318;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}.updbar i{font-style:normal;opacity:.7;cursor:pointer;padding:4px}
+.rstp{background:#f6f2ea;border-radius:12px;padding:10px 12px}.rstp>div:not(.t-s){display:flex;gap:10px;font-size:14px;padding:3px 0}.rstp b{min-width:74px;text-align:end}
 </style>
 
 <script type="module">
@@ -1187,7 +1188,7 @@ async function viewHome(){
  bindSound();const bk=$('#bk');if(bk)bk.onclick=()=>viewTeacher();$('#lo').onclick=S.preview?()=>viewTeacher():logout;
  const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia,rev:viewRev};
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.pop();const v=b.dataset.s;if(v.startsWith('b:'))viewBook(v.slice(2),viewHome);else go[v]()});
- (async()=>{const rk=$('#rkc');await rankCard(rk,false);const g=await giftCheck();if(g>0){if(document.body.contains(rk))viewHome();return}if(document.body.contains(rk))await rankCard(rk,true)})();planCard($('#plc')).then(()=>badgeCheck());$('#stb').onclick=()=>{sfx.pop();viewStats()};gameHome($('#gmc'));gxHome($('#gxh'));lsnHome($('#lsh'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
+ (async()=>{const rk=$('#rkc');await rankCard(rk,false);const g=await giftCheck();if(g>0){if(document.body.contains(rk))viewHome();return}if(document.body.contains(rk))await rankCard(rk,true)})();rstCheck().then(ch=>{if(ch&&document.body.contains($('#plc')||document.body))viewHome()});planCard($('#plc')).then(()=>badgeCheck());$('#stb').onclick=()=>{sfx.pop();viewStats()};gameHome($('#gmc'));gxHome($('#gxh'));lsnHome($('#lsh'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
 }
 
 /* ---------- lessons list ---------- */
@@ -3715,6 +3716,44 @@ function selfDone(steps,res,r,vocab){
  $('#sa').onclick=()=>{sfx.pop();viewSelfTest()};$('#sp').onclick=()=>{sfx.pop();viewPath()};$('#sh').onclick=()=>{sfx.pop();viewHome()}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stgo');if(b){sfx.pop();viewSelfTest()}});
 
+/* ---------- ↩ O'quvchi progressini orqaga qaytarish (ustoz) ---------- */
+/* settings/rst = {login:{at, u (qoldiriladigan bo'limlar soni yoki null), qt (savol turlarini tozalash), score (yangi ball yoki null)}} */
+function rstApply(p,track,o){
+ if(!p||!o)return p;p=normProg(p);const t=tp(p,track);
+ if(o.u!=null&&o.u>=0){Object.keys(t.lessons||{}).forEach(k=>{if(+k.split('-')[0]>o.u)delete t.lessons[k]});Object.keys(t.units||{}).forEach(k=>{if(+k>o.u)delete t.units[k]})}
+ if(o.qt){t.qt={}}
+ if(o.score!=null&&o.score>=0){p.pts=p.pts||{};p.pts.total=o.score;if((p.pts.week||0)>o.score)p.pts.week=o.score}
+ if(o.week!=null&&o.week>=0){p.pts=p.pts||{};p.pts.week=o.week}
+ p.rstSeen=o.at;return p}
+async function tReset(a,p0,peers,done){
+ const p=normProg(p0?JSON.parse(JSON.stringify(p0)):null),t=tp(p,a.track),st=calcStats(p,a.track),T=TRACKS[a.track]||{};
+ const units=Object.keys(t.units||{}).filter(k=>t.units[k]&&t.units[k].passed).map(Number),maxU=units.length?Math.max(...units):0;
+ const qtN=Object.keys(t.qt||{}).length,ps=peers.map(x=>({a:x.a,st:calcStats(x.p,x.a.track),u:Object.keys((tp(normProg(x.p?JSON.parse(JSON.stringify(x.p)):null),x.a.track).units)||{}).length})).sort((x,y)=>y.st.score-x.st.score);
+ const med=arr=>{if(!arr.length)return 0;const s=arr.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+ const sugU=ps.length?Math.min(maxU,Math.max(...ps.map(x=>x.u))):maxU,sugS=ps.length?Math.min(st.score,ps[0].st.score):st.score;
+ const m=modal(`<div class="t-h">↩ ${esc(a.name||a.login)}: orqaga qaytarish</div>
+  <p class="t-s mute" style="margin:4px 0 10px">O'quvchi o'tgan bo'limlarni qaytadan ishlab, yana to'liq ball olishi uchun. Hozir: <b>${st.score}</b> ball, lug'atda <b>${maxU}</b> ta bo'lim o'tilgan${qtN?`, savol turlarida ${qtN} ta tur boshlangan`:''}.</p>
+  ${ps.length?`<div class="rstp"><div class="t-s" style="font-weight:800;margin-bottom:6px">Guruhdagilar</div>${ps.slice(0,6).map(x=>`<div><span class="grow">${esc(x.a.name||x.a.login)}</span><span>${x.u} bo'lim</span><b>${x.st.score} ball</b></div>`).join('')}</div>`:''}
+  ${T.vocab?`<label class="t-s" style="font-weight:700;display:block;margin-top:12px">Lug'atda nechta bo'lim o'tilgan bo'lib qolsin?<input type="number" id="rsu" min="0" max="${maxU}" value="${sugU}"></label><p class="t-s mute" style="margin:4px 0 0">Shundan keyingi bo'limlar va darslar yana ochiq emas bo'ladi — qayta ishlasa, yangidek to'liq ball oladi.</p>`:''}
+  ${qtN?`<label class="lschk" style="margin-top:12px"><input type="checkbox" id="rsq"><span><b>Savol turlari natijalarini ham tozalash</b><br><span class="t-s mute">Imtihonlarni qaytadan ishlab, to'liq ball oladi</span></span></label>`:''}
+  <label class="t-s" style="font-weight:700;display:block;margin-top:12px">Yangi ball<input type="number" id="rss" min="0" value="${sugS}"></label><p class="t-s mute" style="margin:4px 0 0">Guruhdagi eng yuqori balldan oshmaydigan qilib qo'yish tavsiya qilinadi.</p>
+  <div class="row" style="gap:10px;margin-top:16px"><button class="btn line grow" id="rs0">Bekor</button><button class="btn gold grow" id="rs1">Qaytarish</button></div>`);
+ m.el.querySelector('#rs0').onclick=m.close;
+ m.el.querySelector('#rs1').onclick=async()=>{const uE=m.el.querySelector('#rsu'),qE=m.el.querySelector('#rsq'),sc=+m.el.querySelector('#rss').value;
+  const o={at:Date.now(),u:uE?Math.max(0,Math.min(maxU,+uE.value||0)):null,qt:!!(qE&&qE.checked),score:isFinite(sc)&&sc>=0?Math.round(sc):null};
+  if(!await confirmBox(`${a.name||a.login}: ${o.u!=null?`${o.u}-bo'limdan keyingilar yopiladi, `:''}${o.qt?'savol turlari tozalanadi, ':''}ball ${o.score} bo'ladi. Davom etasizmi?`,'Qaytarish',true))return;
+  const b=m.el.querySelector('#rs1');b.disabled=true;
+  try{let R=await Store.B.get('settings','rst').catch(()=>null);R=R||{};R[a.login]=o;await Store.B.set('settings','rst',R);
+   const np=rstApply(p0?JSON.parse(JSON.stringify(p0)):null,a.track,o);await Store.saveProgress(a.login,np);
+   if(a.group){const s2=calcStats(np,a.track);try{const old=await Store.B.get('board',a.login).catch(()=>null);await Store.B.set('board',a.login,Object.assign({},old||{},boardDoc(a,s2)))}catch(e){}}
+   m.close();sfx.ok();toast("Qaytarildi. O'quvchi keyingi safar kirganda yangi holatni ko'radi");done&&done()}catch(e){toast("Saqlab bo'lmadi");b.disabled=false}};
+}
+/* o'quvchi tomonida: ustoz qaytargan bo'lsa, o'z qurilmasidagi nusxaga ham qo'llanadi */
+let RST_T=0;
+async function rstCheck(){if(S.preview||!S.acc||S.acc.teacher||Date.now()-RST_T<3*6e4)return false;RST_T=Date.now();
+ let R=null;try{R=await Store.B.get('settings','rst')}catch(e){return false}const o=R&&R[S.acc.login];if(!o||!o.at||(S.prog.rstSeen||0)>=o.at)return false;
+ S.prog=rstApply(S.prog,S.acc.track,o);save();return true}
+
 /* ---------- teacher ---------- */
 let tTab='list',vTrack='topik1';
 async function viewTeacher(){
@@ -3722,7 +3761,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec"><span>${({list:"O'quvchilar",grp:'Guruhlar',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",sched:'Jadval va oylik',med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 17:11</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 19:12</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
@@ -3746,11 +3785,12 @@ async function tList(){
   const tot=V?V.units.length:0,dun=V?V.units.filter(U=>unitPassed(t,U.n)).length:0,atts=Object.values(t.units).flatMap(x=>x.att||[]).sort((x,y)=>x.t-y.t),la=atts[atts.length-1],gn=gname(a.group);
   return `<div class="card"><div class="hello"><div class="ava" style="width:46px;height:46px;font-size:20px">${esc((a.name||a.login)[0])}</div><div class="grow"><b>${esc(a.name||a.login)}</b><div class="t-s mute">${esc(a.login)} · ${esc((TRACKS[a.track]||{}).name||a.track)}</div><div class="ago ${actC(p.last)}"><i class="ad ${actC(p.last)}"></i>${ago(p.last)}</div></div>${gn?`<span class="pill p">${esc(gn)}</span>`:''}</div>
    <div class="row" style="margin-top:12px">${lvChip(L.n)}<span class="pill">${esc(st.pos)}</span>${tot?`<span class="pill">Bo'lim ${dun}/${tot}</span>`:''}${la?`<span class="pill ${la.s>=S.settings.pass?'ok':'bad'}">Test ${la.s}%</span>`:''}<span class="pill g">${st.score} ball · hafta ${st.week||0}</span></div>${(()=>{const os=openSummary(a.track,(a.open||{})[a.track]);return os?`<div class="t-s" style="margin-top:10px"><b>Ochiq:</b> ${esc(os)}</div>`:''})()}
-   <div class="row t-s mute" style="margin-top:12px"><span class="grow">Oxirgi faollik: ${fmtDate(p.last)}</span>${tSuspect(a,st,BD[a.login])?`<button class="btn red sm" data-sus="${esc(a.login)}">⚠ Tekshirish</button>`:''}<button class="btn gold sm" data-gift="${esc(a.login)}">🎁 Ball</button><button class="btn line sm" data-e="${esc(a.login)}">Tahrirlash</button><button class="btn sm" data-v="${esc(a.login)}">Ko'rish</button></div></div>`}).join('')||`<div class="card mute">Bu guruhda hali o'quvchi yo'q.</div>`}</div>`;
+   <div class="row t-s mute" style="margin-top:12px"><span class="grow">Oxirgi faollik: ${fmtDate(p.last)}</span>${tSuspect(a,st,BD[a.login])?`<button class="btn red sm" data-sus="${esc(a.login)}">⚠ Tekshirish</button>`:''}<button class="btn gold sm" data-gift="${esc(a.login)}">🎁 Ball</button><button class="btn line sm" data-rst="${esc(a.login)}">↩ Qaytarish</button><button class="btn line sm" data-e="${esc(a.login)}">Tahrirlash</button><button class="btn sm" data-v="${esc(a.login)}">Ko'rish</button></div></div>`}).join('')||`<div class="card mute">Bu guruhda hali o'quvchi yo'q.</div>`}</div>`;
  $('#ad').onclick=()=>{tTab='add';viewTeacher()};
  c.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tGrpF=b.dataset.f;tList()});
  c.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.e);tTab='add';app.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='add'));tForm(a,prog[a.login])});
- $('#ghb').onclick=()=>{sfx.pop();giftHistory()};$('#anl').onclick=()=>{sfx.pop();tAnalysis()};
+ $('#ghb').onclick=()=>{sfx.pop();giftHistory()};
+ c.querySelectorAll('[data-rst]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.rst);sfx.pop();tReset(a,prog[a.login]||null,accs.filter(x=>x.login!==a.login&&a.group&&x.group===a.group).map(x=>({a:x,p:prog[x.login]||null})),()=>tList())});$('#anl').onclick=()=>{sfx.pop();tAnalysis()};
  {const ag=$('#attgx');if(ag)ag.onclick=()=>{tTab='gx';viewTeacher()};const AL=attList(accs,prog);c.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const x=AL.find(y=>y.a.login===b.dataset.att);if(x)attRemind(x.a,x.why)})}
  if(!rvOk){bindRules(c);$('#rvdone').onclick=async()=>{try{await Store.B.set('settings','rulesv',{v:2,at:Date.now()});toast('Rahmat! Himoya yoqildi');tList()}catch(e){toast("Saqlab bo'lmadi")}}}
  c.querySelectorAll('[data-sus]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.sus),p=prog[a.login]||normProg(null);tSuspectDialog(a,p,calcStats(p,a.track),BD[a.login],()=>tList())});
