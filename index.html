@@ -831,6 +831,27 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .xdl>div{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line,#eee);cursor:pointer}.xdl>div:last-child{border-bottom:0}
 .xdd{display:flex;gap:3px;flex-shrink:0}.xdd i{width:8px;height:8px;border-radius:50%;background:#ecd6d6}.xdd i.on{background:#2f8f74}
 .xdq{display:flex;align-items:center;gap:12px;text-align:start;width:100%;font:inherit;color:var(--ink);cursor:pointer}.xdq b{display:block}.xdq .t-s{display:block}.xdq.wait{opacity:.6}
+
+/* reyting qo'shimchalari */
+.rkgap{margin-top:8px;font-size:13px;background:#fff6e0;color:#8a6414;border-radius:10px;padding:5px 10px;display:inline-block}.rkgap.top{background:#eefaf4;color:#1f6f5c}
+.rknear{margin-top:14px}.rkn{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px}.rkn.me{background:#fff6e0;font-weight:700}.rkn .rkp{width:28px;text-align:center;font-weight:800;color:var(--mute)}.rkn .up{color:#b8892b}.rkn .dn{color:#2f8f74}
+.rkimp{display:flex;align-items:center;gap:12px;margin-top:12px;background:#f1faf5;border-color:#bfe3d2}
+.gvg{margin-top:12px}.gvr{display:flex;align-items:center;gap:10px;padding:8px 4px}.gvr.me{background:#fff6e0;border-radius:10px}.gvr .rkp{width:28px;text-align:center;font-weight:800}.gvr .grow b{display:block;margin-bottom:4px}
+/* natijalarim */
+.ssum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.ssum b{display:block;font-size:22px}.ssum span{font-size:12px;color:var(--mute)}
+.sgoal .rvseg button{flex:1}.sgcd{display:flex;align-items:baseline;gap:8px;margin-top:14px;background:#151318;color:#fff;border-radius:14px;padding:12px 16px}.sgcd b{font-size:34px;color:#e9c25a}.sgcd span{color:#ddd}
+.sgp{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1.5px solid var(--line,#e5dccb);border-radius:14px}.sgp>b{font-size:26px}.sgp>b em{font-size:14px;color:var(--mute);font-style:normal}
+.mkch{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:12px;padding-top:18px}.mkcb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}.mkcb i{width:100%;max-width:36px;border-radius:8px 8px 3px 3px;display:block}.mkcb em{font-style:normal;font-size:11px;font-weight:800}.mkcb span{font-size:10px;color:var(--mute)}
+i.ok{background:#2f8f74}i.mid{background:#d4a63a}i.lo{background:#c9504f}
+.tsr{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line,#eee);padding:10px 2px;font:inherit;color:var(--ink);cursor:pointer;text-align:start}.tsr:last-child{border-bottom:0}
+.tsn{width:118px;flex-shrink:0;min-width:0}.tsn b{display:block}.tsn .t-s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tsb .mbar{margin:0}.tsp{width:48px;text-align:end}.tsp.ok{color:#2f8f74}.tsp.mid{color:#b8892b}.tsp.lo{color:#c9504f}
+.sweak{border:1.5px solid #e9b4b4;background:#fffafa}
+.bdgw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.bdg{border:1.5px solid var(--line,#e5dccb);border-radius:14px;padding:10px 6px;text-align:center;opacity:.45;filter:grayscale(1)}.bdg.on{opacity:1;filter:none;background:#fffaf0;border-color:#e8d9b5}.bdg span{font-size:28px;display:block}.bdg b{display:block;font-size:13px;margin-top:4px}.bdg em{display:block;font-style:normal;font-size:11px;color:var(--mute);margin-top:2px;line-height:1.3}
+.plgd{background:#151318;color:#e9c25a;border-radius:20px;padding:3px 10px;font-weight:700}
+.rvnew{border:2px solid #2f8f74;background:#f4fbf8;margin-bottom:14px}.susc{border:2px solid #c9504f;background:#fff6f6;margin-bottom:14px}
+.stbig{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;cursor:pointer;margin:14px 0 0;padding:18px;background:linear-gradient(135deg,#2b1a3d,#4a2f6b);color:#fff;border:0;box-shadow:0 8px 22px rgba(43,26,61,.25)}
+.stbig b{display:block;font-size:21px;color:#fff}.stbig .grow>span{display:block;font-size:14px;color:#e2d6f0;margin-top:3px}
+.stbi{font-size:30px;width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.14)}.stba{font-size:34px;color:#e9c25a;line-height:1}
 </style>
 
 <script type="module">
@@ -1075,6 +1096,7 @@ async function viewHome(){
   <div id="hwc"></div><div id="mkc"></div><div id="plc"></div>
   <div class="card"><div class="hello"><div class="ava">${esc(nm[0]||'?')}</div><div class="grow"><div class="t-h">Salom, ${esc(nm)}</div><div class="mute t-s">${esc(T.name)} · ${esc(T.desc)}</div></div></div>
    ${V?meter("Lug'at",done,tot,"bo'lim"):''}${ks&&ks.tot?meter(ks.label,ks.dn,ks.tot,ks.unit||'imtihon'):''}${G?meter('Grammatika',gd,G.all.length,'ta'):''}</div>
+  <button class="card stbig" id="stb"><span class="stbi">📊</span><span class="grow"><b>Natijalarim</b><span>${(()=>{const gd=goalDays(),bn=Object.keys(S.prog.bdg||{}).length;return [gd!=null?`TOPIK'gacha ${gd} kun`:TLV[a.track]?'Maqsad va taxminiy daraja':'',`${bn} ta nishon`,TLV[a.track]?'zaif tomonlar':''].filter(Boolean).join(' · ')})()}</span></span><span class="stba">›</span></button>
   <div id="chc"></div><div id="msc"></div><div id="tgc"></div>
   <div id="rkc"></div>
   <div class="secs">${tiles.join('')}</div>
@@ -1082,7 +1104,7 @@ async function viewHome(){
  bindSound();const bk=$('#bk');if(bk)bk.onclick=()=>viewTeacher();$('#lo').onclick=S.preview?()=>viewTeacher():logout;
  const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia,rev:viewRev};
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.pop();const v=b.dataset.s;if(v.startsWith('b:'))viewBook(v.slice(2),viewHome);else go[v]()});
- (async()=>{const rk=$('#rkc');await rankCard(rk,false);const g=await giftCheck();if(g>0){if(document.body.contains(rk))viewHome();return}if(document.body.contains(rk))await rankCard(rk,true)})();planCard($('#plc'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
+ (async()=>{const rk=$('#rkc');await rankCard(rk,false);const g=await giftCheck();if(g>0){if(document.body.contains(rk))viewHome();return}if(document.body.contains(rk))await rankCard(rk,true)})();planCard($('#plc')).then(()=>badgeCheck());$('#stb').onclick=()=>{sfx.pop();viewStats()};hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
 }
 
 /* ---------- lessons list ---------- */
@@ -1775,7 +1797,7 @@ function weekId(t=Date.now()){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(
 function ptsOf(p){const o=p&&p.pts;if(!o||o.season!==SEASON)return{total:0,week:0};return{total:o.total||0,week:o.wk===weekId()?(o.week||0):0}}
 function ptsObj(){const p=S.prog;let o=p.pts;
  if(!o||o.season!==SEASON)o=p.pts={season:SEASON,total:0,wk:weekId(),week:0,day:dayKey(),low:0,start:Date.now()};
- if(o.wk!==weekId()){o.wk=weekId();o.week=0}if(o.day!==dayKey()){o.day=dayKey();o.low=0}return o}
+ if(o.wk!==weekId()){const h=o.hist=o.hist||{};if(o.week&&o.wk)h[o.wk]=o.week;Object.keys(h).sort().slice(0,-4).forEach(k=>delete h[k]);o.wk=weekId();o.week=0}if(o.day!==dayKey()){o.day=dayKey();o.low=0}return o}
 function award(n,low){
  if(S.preview||!S.prog||!n)return 0;const o=ptsObj();n=Math.round(n);
  if(n>0&&low){n=Math.min(n,Math.max(0,LOWCAP-(o.low||0)));o.low=(o.low||0)+n}
@@ -1816,10 +1838,11 @@ function calcStats(p,track){
   Object.values(t.qt||{}).forEach(q=>Object.values(q||{}).forEach(e=>{if(e&&e.best)know+=e.best}));
  }
  const P=ptsOf(p),score=P.total;
- return{score,week:P.week,words,done,lvl:lvlOf(score).n,pos:posOf(p,track)};
+ return{score,week:P.week,pw:pwOf(p,1),ppw:pwOf(p,2),words,done,lvl:lvlOf(score).n,pos:posOf(p,track)};
 }
-const boardDoc=(a,st)=>({name:a.name||a.login,group:a.group||'',score:st.score,week:st.week||0,wk:weekId(),season:SEASON,lvl:st.lvl,words:st.words,done:st.done,pos:st.pos,track:a.track,upd:Date.now()});
-const boardKey=d=>JSON.stringify([d.name,d.group,d.score,d.week,d.wk,d.lvl,d.words,d.done,d.pos,d.track]);
+const pwOf=(p,k)=>{const o=p&&p.pts;return o&&o.season===SEASON&&o.hist?(o.hist[weekId(Date.now()-k*7*864e5)]||0):0};
+const boardDoc=(a,st)=>({name:a.name||a.login,group:a.group||'',score:st.score,week:st.week||0,pw:st.pw||0,ppw:st.ppw||0,wk:weekId(),season:SEASON,lvl:st.lvl,words:st.words,done:st.done,pos:st.pos,track:a.track,upd:Date.now()});
+const boardKey=d=>JSON.stringify([d.name,d.group,d.score,d.week,d.wk,d.lvl,d.words,d.done,d.pos,d.track,d.pw,d.ppw]);
 /* eski mavsum yoki o'tgan hafta yozuvlari 0 deb olinadi */
 const bScore=x=>x&&x.season===SEASON?(x.score||0):0,bWeek=x=>x&&x.season===SEASON&&x.wk===weekId()?(x.week||0):0;
 let lastBoard='',lvNow=0;
@@ -1834,7 +1857,7 @@ Object.assign(Store,{
  delGroup(id){return this.B.del('groups',id)},
  async setOpen(a,open){const acc=Object.assign({},a);if(open&&Object.keys(open).length)acc.open=open;else delete acc.open;await this.B.set('students',a.login,JSON.parse(JSON.stringify(acc)));return acc},
  async setGroup(a,gid){const acc=Object.assign({},a,{group:gid||''});await this.B.set('students',a.login,JSON.parse(JSON.stringify(acc)));return acc},
- async groupBoard(gid){return this.B.query('board','group',gid)}
+ _gb:{},async groupBoard(gid,force){const c=this._gb[gid];if(!force&&c&&Date.now()-c.t<120000)return JSON.parse(JSON.stringify(c.v));const v=await this.B.query('board','group',gid);this._gb[gid]={t:Date.now(),v};return JSON.parse(JSON.stringify(v))}
 });
 
 /* mountain silhouette for level badges */
@@ -1848,10 +1871,11 @@ function levelUpPop(n){
 }
 
 /* home card */
+let rkGap=0;
 async function rankCard(el,anim){
- if(!el)return;let myR=0,myN=0;const st=calcStats(S.prog,S.acc.track),L=lvlOf(st.score);if(!lvNow&&!S.preview)lvNow=L.n;
- let rank='';if(S.acc.group){try{const b=await Store.groupBoard(S.acc.group);const me=boardDoc(S.acc,st);b[S.acc.login]=Object.assign({},b[S.acc.login]||{},me);const arr=Object.values(b).sort((x,y)=>bWeek(y)-bWeek(x)||bScore(y)-bScore(x));const r=arr.findIndex(x=>x===b[S.acc.login])+1;myR=r;myN=arr.length;rank=`<div class="rk-pl ${r<=3?'md':''}">${r<=3?medalSvg(r-1,'mdl sm'):''}<b>${r}</b><span>/ ${arr.length}</span><em>hafta o'rni</em></div>`}catch(e){}}
- el.innerHTML=`<button class="card rkc" id="rkb">${peakSvg(L.i,'pk lg')}<div class="grow"><div class="t-s mute">Darajangiz · ${L.n}-pog'ona</div><div class="rk-n"><span class="ko">${esc(L.peak[0])}</span><span class="t-s mute" style="font-weight:700"> ${esc(L.peak[1])}</span></div><div class="meter" style="margin-top:8px"><i style="width:${Math.round(L.pct*100)}%"></i></div><div class="t-s mute" style="margin-top:6px"><b style="color:var(--ink)">${st.score}</b> ball · bu hafta <b style="color:var(--ink)">${st.week||0}</b>${L.to?` · cho'qqigacha ${L.to-st.score}`:''}</div></div>${rank}</button>`;
+ if(!el)return;let myR=0,myN=0;rkGap=0;const st=calcStats(S.prog,S.acc.track),L=lvlOf(st.score);if(!lvNow&&!S.preview)lvNow=L.n;
+ let rank='';if(S.acc.group){try{const b=await Store.groupBoard(S.acc.group);const me=boardDoc(S.acc,st);b[S.acc.login]=Object.assign({},b[S.acc.login]||{},me);const arr=Object.values(b).sort((x,y)=>bWeek(y)-bWeek(x)||bScore(y)-bScore(x));const r=arr.findIndex(x=>x===b[S.acc.login])+1;myR=r;myN=arr.length;rkGap=r>1?bWeek(arr[r-2])-bWeek(arr[r-1]):0;rank=`<div class="rk-pl ${r<=3?'md':''}">${r<=3?medalSvg(r-1,'mdl sm'):''}<b>${r}</b><span>/ ${arr.length}</span><em>hafta o'rni</em></div>`}catch(e){}}
+ el.innerHTML=`<button class="card rkc" id="rkb">${peakSvg(L.i,'pk lg')}<div class="grow"><div class="t-s mute">Darajangiz · ${L.n}-pog'ona</div><div class="rk-n"><span class="ko">${esc(L.peak[0])}</span><span class="t-s mute" style="font-weight:700"> ${esc(L.peak[1])}</span></div><div class="meter" style="margin-top:8px"><i style="width:${Math.round(L.pct*100)}%"></i></div><div class="t-s mute" style="margin-top:6px"><b style="color:var(--ink)">${st.score}</b> ball · bu hafta <b style="color:var(--ink)">${st.week||0}</b>${L.to?` · cho'qqigacha ${L.to-st.score}`:''}</div>${myR>1?`<div class="rkgap">⬆ ${myR-1}-o'ringa chiqish uchun yana <b>${rkGap+1}</b> ball</div>`:myR===1&&myN>1?`<div class="rkgap top">👑 Siz bu hafta 1-o'rindasiz!</div>`:''}</div>${rank}</button>`;
  el.querySelector('#rkb').onclick=()=>{sfx.pop();viewRank()};
  if(anim&&myR&&!S.preview)await rankUpCheck(myR,myN);
 }
@@ -1879,8 +1903,10 @@ async function viewRank(){
  b[S.acc.login]=Object.assign({},b[S.acc.login]||{},boardDoc(S.acc,st));
  const base=Object.entries(b).map(([k,v])=>Object.assign({login:k},v));let mode=rkMode;
  const draw=()=>{const f=mode==='w'?bWeek:bScore,arr=base.slice().sort((x,y)=>f(y)-f(x)||bScore(y)-bScore(x)||(x.name||'').localeCompare(y.name||''));
-  el.innerHTML=`<div class="ghd" style="margin-top:18px"><b>${esc(gname||'Guruh')}</b><span class="t-s mute grow" style="text-align:end">${arr.length} o'quvchi</span></div><div class="rktab"><button class="${mode==='w'?'on':''}" data-m="w">Bu hafta</button><button class="${mode==='a'?'on':''}" data-m="a">Umumiy</button></div>${mode==='w'&&arr[0]&&bWeek(arr[0])>0?`<div class="card best"><span class="crown">👑</span><div class="grow"><div class="t-s" style="color:var(--gold2);font-weight:800;letter-spacing:1px">HAFTANING ENG ZO'R O'QUVCHISI</div><div class="t-h" style="color:#fff">${esc(arr[0].name||arr[0].login)}</div><div class="t-s" style="color:#cfc6b6">${bWeek(arr[0])} ball · ${weekLeft()}</div></div>${medalSvg(0,'mdl lg')}</div>`:''}${boardList(arr,S.acc.login,f)}`;
-  el.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{mode=rkMode=x.dataset.m;sfx.pop();draw()})};
+  const meI=arr.findIndex(x=>x.login===S.acc.login),near=mode==='w'&&meI>=0&&arr.length>3?arr.slice(Math.max(0,meI-2),meI+3):null;
+  const imp=base.filter(x=>x.season===SEASON&&(x.pw||0)>0&&(x.pw||0)>(x.ppw||0)&&x.wk===weekId()).map(x=>({x,d:(x.pw||0)-(x.ppw||0)})).sort((a,b2)=>b2.d-a.d)[0];
+  el.innerHTML=`${near?`<div class="card rknear"><div class="t-s" style="font-weight:800;margin-bottom:8px">Sizga yaqin raqiblar</div>${near.map(x=>{const me=x.login===S.acc.login,g=bWeek(x)-bWeek(arr[meI]);return `<div class="rkn ${me?'me':''}"><span class="rkp">${arr.indexOf(x)+1}</span><span class="grow"><b>${esc(x.name||x.login)}${me?' (siz)':''}</b></span><span class="t-s">${me?`${bWeek(x)} ball`:g>0?`<b class="up">${g} ball oldinda</b>`:g<0?`<span class="dn">${-g} ball orqada</span>`:'teng'}</span></div>`}).join('')}</div>`:''}${imp?`<div class="card rkimp"><span style="font-size:30px">📈</span><div class="grow"><div class="t-s" style="font-weight:800;color:#1f6f5c">O'TGAN HAFTANING ENG KO'P O'SGANI</div><b>${esc(imp.x.name||imp.x.login)}</b><div class="t-s mute">${imp.x.ppw||0} → ${imp.x.pw} ball (+${imp.d})</div></div></div>`:''}<div id="gvgc"></div><div class="ghd" style="margin-top:18px"><b>${esc(gname||'Guruh')}</b><span class="t-s mute grow" style="text-align:end">${arr.length} o'quvchi</span></div><div class="rktab"><button class="${mode==='w'?'on':''}" data-m="w">Bu hafta</button><button class="${mode==='a'?'on':''}" data-m="a">Umumiy</button></div>${mode==='w'&&arr[0]&&bWeek(arr[0])>0?`<div class="card best"><span class="crown">👑</span><div class="grow"><div class="t-s" style="color:var(--gold2);font-weight:800;letter-spacing:1px">HAFTANING ENG ZO'R O'QUVCHISI</div><div class="t-h" style="color:#fff">${esc(arr[0].name||arr[0].login)}</div><div class="t-s" style="color:#cfc6b6">${bWeek(arr[0])} ball · ${weekLeft()}</div></div>${medalSvg(0,'mdl lg')}</div>`:''}${boardList(arr,S.acc.login,f)}`;
+  el.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{mode=rkMode=x.dataset.m;sfx.pop();draw()});gvgCard($('#gvgc'))};
  draw();
 }
 let rkMode='w';
@@ -2377,7 +2403,7 @@ async function mockHome(box){
    :`<button class="card hwdone" id="mks"><span class="hwic ok">${IC.check}</span><span class="grow"><b>Mock test natijasi</b><span class="t-s mute">${mkTitle(c)} · ${c.from}–${c.to} · bosib ko'ring</span></span><span class="pill g">Ko'rish</span></button>`;
   $('#mks').onclick=()=>{sfx.pop();clearInterval(mkPoll);viewMock(c)}};
  draw(await load());
- let n=0;mkPoll=setInterval(async()=>{if(++n>60||!document.body.contains(box)){clearInterval(mkPoll);return}if(document.visibilityState==='visible')draw(await load())},20000);
+ let n=0;mkPoll=setInterval(async()=>{if(++n>40||!document.body.contains(box)){clearInterval(mkPoll);return}if(document.visibilityState==='visible')draw(await load())},30000);
 }
 async function viewMock(c){
  const blocks=await mockItems(c.track,c.no,c.from,c.to,c.sec,c.mix),M=S.prog.mock=S.prog.mock||{},rec=M[c.id]=M[c.id]||{no:c.no,from:c.from,to:c.to,at:c.at,gid:c.gid||'',ans:{}};
@@ -2392,7 +2418,7 @@ async function viewMock(c){
   bindSound();$('#bk').onclick=()=>{clearInterval(poll);clearTimeout(tmr);flush();viewHome()};
   if(live)app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const n=+b.dataset.q,k=+b.dataset.k;rec.ans[n]=k;b.closest('.chs').querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));sfx.pop();const e=$('#mkn');if(e)e.textContent=Object.keys(rec.ans).length;clearTimeout(tmr);tmr=setTimeout(flush,2500)})};
  const flush=()=>{if(!S.preview)save()};
- const award_=()=>{if(rec.pts!=null||S.preview)return;let g=0;blocks.forEach(B=>B.qs.forEach(q=>{const my=rec.ans[q.n];g+=my===q.a?award(QPTS.q):my?award(-1):0;if(my&&my!==q.a&&B.X&&B.X.id)xqAdd(c.track||S.acc.track,B.X.id,B.E.no,q.n)}));rec.pts=g;save()};
+ const award_=()=>{if(!rec.sc&&!S.preview){rec.sc=mockScore(blocks,rec.ans);rec.sec=c.sec||'';rec.tr=c.track;rec.ty={};blocks.forEach(B=>{const a=rec.ty[B.X.id]=rec.ty[B.X.id]||[0,0];B.qs.forEach(q=>{a[1]++;if(rec.ans[q.n]===q.a)a[0]++})});save()}if(rec.pts!=null||S.preview)return;let g=0;blocks.forEach(B=>B.qs.forEach(q=>{const my=rec.ans[q.n];g+=my===q.a?award(QPTS.q):my?award(-1):0;if(my&&my!==q.a&&B.X&&B.X.id)xqAdd(c.track||S.acc.track,B.X.id,B.E.no,q.n)}));rec.pts=g;save()};
  if(!live){if(c.show===false){app.innerHTML=topBar('Mock test',true)+`<div class="wrap"><div class="card">Mock test yakunlandi. Natijani ustozingiz aytadi.</div></div>`;bindSound();$('#bk').onclick=()=>viewHome();return}award_()}
  draw();
  if(live)poll=setInterval(async()=>{if(!document.body.contains(app.querySelector('.mkw'))){clearInterval(poll);return}let d=null;try{d=await Store.B.get('settings',mockKey(S.acc.group))}catch(e){return}if(d&&d.id===c.id&&!mockLive(d)){clearInterval(poll);flush();live=false;c=d;if(c.show===false){toast('Mock test yakunlandi');viewHome();return}award_();toast('Mock test yakunlandi — natija');draw();window.scrollTo(0,0)}},15000);
@@ -2822,6 +2848,7 @@ function revRun(words,dir,R){
 function revDone(W,dir,R,r){
  const mins=Math.floor(r.active/60);let pts=0;
  if(!S.preview&&mins>0){const p=S.prog.revDay&&S.prog.revDay.d===today()?S.prog.revDay:{d:today(),p:0};const give=Math.max(0,Math.min(mins,REV_CAP-p.p));if(give){pts=award(give);p.p+=give}S.prog.revDay=p}
+ if(!S.preview)S.prog.rc=(S.prog.rc||0)+r.shown;
  if(!S.preview&&r.shown>=5){bumpStreak();save()}
  const lbl=R.B&&R.B.bk?`${R.B.lv?R.B.lv+"-daraja":R.B.bk} ${R.a}–${R.b}`:`${R.a}–${R.b}`;
  app.innerHTML=`<div class="win"><div class="card"><div class="ko rvk" style="margin-bottom:6px;color:#2f8f74">복습</div>
@@ -2990,11 +3017,11 @@ async function planCard(box){
  box.innerHTML=`<div class="card plc ${all?'all':''}"><div class="plh"><div class="grow"><div class="ko plk">오늘</div><div class="t-h">Bugungi reja</div></div><div class="plr"><b>${dn}</b>/${it.length}</div></div>
   <div class="plbar"><i style="width:${dn/it.length*100}%"></i></div>
   <div class="pll">${it.map((x,k)=>`<button class="pli ${x.done?'ok':''}" data-pl="${k}"><span class="plic">${x.done?IC.check:PL_IC[x.k]}</span><span class="grow"><b>${esc(x.t)}</b><span class="t-s">${esc(x.s)}</span></span><span class="chev">${IC.chev}</span></button>`).join('')}</div>
-  <div class="plf t-s">${all?`<b>Barakalla! Bugungi reja bajarildi${p.b?` · +${PLAN_BONUS} ball`:''}</b>`:`Hammasini bajarsangiz: <b>+${PLAN_BONUS} ball</b>`}<span class="grow"></span><span title="Streak">🔥 ${sn}</span><span class="plsf" title="Haftasiga 1 marta: bir kun qolib ketsa ham streak uzilmaydi">🛡 ${sfOk()?'himoya bor':'ishlatildi'}</span></div>
+  <div class="plf t-s">${all?`<b>Barakalla! Bugungi reja bajarildi${p.b?` · +${PLAN_BONUS} ball`:''}</b>`:`Hammasini bajarsangiz: <b>+${PLAN_BONUS} ball</b>`}<span class="grow"></span>${goalDays()!=null?`<span class="plgd" title="TOPIK imtihonigacha">📅 ${goalDays()} kun</span>`:''}<span title="Streak">🔥 ${sn}</span><span class="plsf" title="Haftasiga 1 marta: bir kun qolib ketsa ham streak uzilmaydi">🛡 ${sfOk()?'himoya bor':'ishlatildi'}</span></div>
   ${xd?`<button class="plxd" id="plxd">📕 Xato daftari: <b>${xd}</b> ta savolni qayta ishlash mumkin</button>`:''}</div>`;
  box.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{sfx.pop();it[+b.dataset.pl].go()});
  const px=$('#plxd');if(px)px.onclick=()=>{sfx.pop();viewXD('q')};
- if(all&&!p.b){p.b=1;const g=award(PLAN_BONUS);bumpStreak();save();setTimeout(()=>{try{confetti(90)}catch(e){}sfx.ok&&sfx.ok();toast(`Bugungi reja bajarildi! ${ptsTxt(g)} ball`)},400);planCard(box)}
+ if(all&&!p.b){p.b=1;S.prog.pc=(S.prog.pc||0)+1;const g=award(PLAN_BONUS);bumpStreak();save();setTimeout(()=>{try{confetti(90)}catch(e){}sfx.ok&&sfx.ok();toast(`Bugungi reja bajarildi! ${ptsTxt(g)} ball`)},400);planCard(box)}
 }
 /* ---------- aqlli takrorlash sessiyasi ---------- */
 async function srsStart(list,title){
@@ -3029,7 +3056,7 @@ function srsRun(W,title,daily){
 function srsDone(W,title,daily,r){
  const tr=S.acc.track,mins=Math.floor(r.active/60);let pts=0;
  if(!S.preview&&mins>0){const p=S.prog.revDay&&S.prog.revDay.d===today()?S.prog.revDay:{d:today(),p:0};const give=Math.max(0,Math.min(mins,REV_CAP-p.p));if(give){pts=award(give);p.p+=give}S.prog.revDay=p}
- const left=srsDue(tr).length;
+ const left=srsDue(tr).length;if(!S.preview)S.prog.rc=(S.prog.rc||0)+r.shown;
  if(!S.preview&&r.shown>=3){bumpStreak();if(daily&&(r.all||!left))planMark('rev');save()}
  app.innerHTML=`<div class="win"><div class="card"><div class="ko rvk" style="margin-bottom:6px;color:#2f8f74">복습</div>
   <div class="t-x">${r.known}/${r.known+r.unk||0}</div><p class="mute" style="margin:8px 0 0">${r.all?"Barakalla! Bu so'zlar keyingi safar o'z vaqtida yana chiqadi.":"Takrorlash to'xtatildi. Qolgan so'zlar shu yerda kutib turadi."}</p>
@@ -3081,12 +3108,87 @@ async function viewXQ(key){
  $('#ck').onclick=()=>{done=true;const ok=my===q.a;let g=0;
   app.querySelectorAll('.ch').forEach(b=>{const k=+b.dataset.k;b.disabled=true;b.classList.remove('sel');if(k===q.a)b.classList.add('right');else if(k===my)b.classList.add('wrong')});
   app.querySelector('.xs').innerHTML=`<div class="expl ${ok?'ok':'bad'}"><b>${ok?"To'g'ri! Daftardan chiqdi":'Yana xato'} · javob ${circ(q.a)}</b>${q.uz?`<div class="uzt">${esc(q.uz)}</div>`:''}${q.why?`<div>${esc(q.why)}</div>`:''}${ok?'':`<div class="t-s" style="margin-top:6px">Bu savol ertaga yana chiqadi.</div>`}</div>`;
-  if(!S.preview){if(ok){xqDel(tr,key);g=award(QPTS.q)}else xqAdd(tr,p.x,p.no,p.n);bumpStreak();save()}
+  if(!S.preview){if(ok){xqDel(tr,key);g=award(QPTS.q);S.prog.xqf=(S.prog.xqf||0)+1}else xqAdd(tr,p.x,p.no,p.n);bumpStreak();save()}
   if(ok)sfx.ok();else sfx.bad();
   const nx=xqDue(tr).find(k=>k!==key);
   $('#ft').innerHTML=`<div class="row">${g?`<span class="ptp up" style="align-self:center">${ptsTxt(g)} ball</span>`:''}<button class="btn line grow" id="xb">Daftar</button>${nx?`<button class="btn grow" id="xn">Keyingi xato</button>`:''}</div>`;
   $('#xb').onclick=leave;const xn=$('#xn');if(xn)xn.onclick=()=>{stopAudio();viewXQ(nx)}};
 }
+
+/* ---------- «Natijalarim»: zaif tomonlar, mock tarixi, maqsad, nishonlar ---------- */
+const TLV={topik1:{tot:200,lv:[['1급',80],['2급',140]]},topik2:{tot:300,lv:[['3급',120],['4급',150],['5급',190],['6급',230]]}};
+const lvFor=(tr,sc)=>{const T=TLV[tr];if(!T)return null;let r=null;T.lv.forEach(([n,m])=>{if(sc>=m)r=n});return r};
+const goalDays=()=>{const g=S.prog&&S.prog.goal;if(!g||!g.date)return null;const d=Math.ceil((new Date(g.date+'T09:00:00')-Date.now())/864e5);return d>=0?d:null};
+async function typeStats(tr){
+ const K=await loadKurs(tr).catch(()=>null);if(!K||!K.groups)return null;const t=tp(S.prog,tr),M=S.prog.mock||{},out=[];
+ K.groups.forEach(G=>G.items.forEach(X=>{if(X.kind==='write'||!X.exams)return;const qp=(t.qt||{})[X.id]||{};let ok=0,n=0,ex=0;
+  X.exams.forEach(E=>{const r=qp[E.no];if(!r||r.last==null)return;const mx=exMax(E);if(!mx)return;const qn=E.q.length;ok+=r.last/mx*qn;n+=qn;ex++});
+  Object.values(M).forEach(R=>{if(R.tr&&R.tr!==tr)return;const a=R.ty&&R.ty[X.id];if(a&&a[1]){ok+=a[0];n+=a[1];ex++}});
+  out.push({X,G,ok,n,ex,pct:n?Math.round(ok/n*100):null})}));
+ return out}
+function mockHist(tr){return Object.entries(S.prog.mock||{}).map(([id,R])=>Object.assign({id},R)).filter(R=>R.sc&&R.sc.max&&(!R.tr||R.tr===tr)).sort((a,b)=>(a.at||0)-(b.at||0))}
+function predict(tr,TS){const T=TLV[tr];if(!T)return null;const H=mockHist(tr).slice(-3);let pct=null,src='';
+ if(H.length){pct=H.reduce((s,R)=>s+R.sc.pts/R.sc.max,0)/H.length;src=`oxirgi ${H.length} ta mock natijasidan`}
+ else if(TS){const a=TS.filter(x=>x.n);const ok=a.reduce((s,x)=>s+x.ok,0),n=a.reduce((s,x)=>s+x.n,0);if(n>=10){pct=ok/n;src="savol turlari mashqlaridan"}}
+ if(pct==null)return null;const sc=Math.round(pct*T.tot);return{sc,tot:T.tot,lv:lvFor(tr,sc),src}}
+/* ---------- nishonlar ---------- */
+const BADGES=[
+ ['st3','🔥','3 kun ketma-ket','Streak 3 kun',c=>c.sn>=3],['st7','🔥','7 kun ketma-ket','Streak 7 kun',c=>c.sn>=7],['st30','🌋','30 kun ketma-ket','Streak 30 kun',c=>c.sn>=30],
+ ['w100','📗',"100 ta so'z","100 ta so'z o'rganish",c=>c.st.words>=100],['w500','📘',"500 ta so'z","500 ta so'z o'rganish",c=>c.st.words>=500],['w1000','📚',"1000 ta so'z","1000 ta so'z o'rganish",c=>c.st.words>=1000],
+ ['pl1','✅','Birinchi reja','«Bugungi reja»ni birinchi marta bajarish',c=>c.pc>=1],['pl10','🗓','10 kunlik reja','Rejani 10 kun bajarish',c=>c.pc>=10],['pl30','🏅','30 kunlik reja','Rejani 30 kun bajarish',c=>c.pc>=30],
+ ['mk1','📝','Birinchi mock','Birinchi mock testni topshirish',c=>c.mk>=1],['mk5','🎯','5 ta mock','5 ta mock topshirish',c=>c.mk>=5],
+ ['xq10','📕','Xatolar ustasi',"Xato daftaridan 10 ta savolni to'g'ri ishlash",c=>c.xqf>=10],
+ ['rc500','🧠','500 karta','Takrorlashda 500 ta kartani ko\'rish',c=>c.rc>=500],
+ ['md10','🎬','Serial ishqibozi',"Media bo'limidan 10 ta qism ko'rish",c=>c.md>=10],
+ ['lv5','⛰','5-pog\'ona',"5-pog'onaga (Songnisan) ko'tarilish",c=>c.st.lvl>=5],['lv10','🏔','10-pog\'ona',"10-pog'onaga (Seoraksan) ko'tarilish",c=>c.st.lvl>=10]];
+function badgeCtx(){const p=S.prog;return{sn:streakNow(),st:calcStats(p,S.acc.track),pc:p.pc||0,mk:Object.values(p.mock||{}).filter(R=>R.pts!=null).length,xqf:p.xqf||0,rc:p.rc||0,md:Object.values(p.media||{}).filter(x=>x&&x.s).length}}
+function badgeCheck(){
+ if(S.preview||!S.acc||S.acc.teacher)return;const c=badgeCtx(),got=S.prog.bdg=S.prog.bdg||{},nw=BADGES.filter(b=>!got[b[0]]&&b[4](c));if(!nw.length)return;
+ nw.forEach(b=>got[b[0]]=Date.now());save();
+ setTimeout(()=>{if(document.querySelector('.overlay'))return;try{confetti(80)}catch(e){}sfx.win&&sfx.win();
+  const m=modal(`<div class="lvup"><div class="lvk">새 배지</div><div class="t-h" style="margin-top:6px">${nw.length>1?`${nw.length} ta yangi nishon!`:'Yangi nishon!'}</div><div class="bdgw">${nw.map(b=>`<div class="bdg on"><span>${b[1]}</span><b>${esc(b[2])}</b></div>`).join('')}</div><p class="t-s mute" style="margin:6px 0 14px">Hamma nishonlarni «Natijalarim» bo'limida ko'rasiz.</p><button class="btn gold full" id="bdok">Zo'r!</button></div>`);
+  m.el.querySelector('#bdok').onclick=m.close},1800)}
+/* ---------- guruhlar musobaqasi (ustoz panelida hisoblanadi) ---------- */
+async function gvgCard(box){if(!box)return;let g=null;try{g=await Store.B.get('settings','gvg')}catch(e){}if(!g||g.wk!==weekId()||!document.body.contains(box))return;
+ const L=Object.entries(g.g||{}).map(([id,x])=>Object.assign({id},x)).filter(x=>x.n>0);if(L.length<2)return;L.forEach(x=>x.avg=Math.round(x.s/x.n));L.sort((a,b)=>b.avg-a.avg);const mx=Math.max(1,L[0].avg);
+ box.innerHTML=`<div class="card gvg"><div class="t-s" style="font-weight:800;margin-bottom:4px">⚔️ Guruhlar musobaqasi · bu hafta</div><p class="t-s mute" style="margin:0 0 10px">Guruhdagi bir o'quvchiga to'g'ri keladigan o'rtacha ball.</p>${L.map((x,k)=>`<div class="gvr ${x.id===S.acc.group?'me':''}"><span class="rkp">${k===0?'🏆':k+1}</span><span class="grow"><b>${esc(x.nm||'Guruh')}</b><span class="mbar"><i style="width:${x.avg/mx*100}%"></i></span></span><span class="t-s"><b>${x.avg}</b> ball</span></div>`).join('')}</div>`}
+/* ---------- Natijalarim sahifasi ---------- */
+async function viewStats(){
+ const tr=S.acc.track,T=TLV[tr];
+ app.innerHTML=topBar('Natijalarim',true)+`<div class="wrap"><div class="card mute">Yuklanmoqda…</div></div>`;bindSound();$('#bk').onclick=()=>viewHome();
+ const TS=T?await typeStats(tr):null;if(!$('#bk'))return;
+ const st=calcStats(S.prog,tr),H=T?mockHist(tr):[],P=T?predict(tr,TS):null,g=S.prog.goal||{},gd=goalDays(),c=badgeCtx(),got=S.prog.bdg||{};
+ const lvls=T?T.lv.map(x=>x[0]):[];
+ const goalHtml=T?`<div class="card sgoal"><div class="ko rvk">목표</div><div class="t-h">Maqsadim</div>
+  <div class="t-s mute" style="margin:8px 0 6px">Qaysi darajani olmoqchisiz?</div><div class="rvseg">${lvls.map(l=>`<button class="${g.lv===l?'on':''}" data-glv="${l}">${l}</button>`).join('')}</div>
+  <label class="t-s" style="display:block;margin-top:12px;font-weight:700">Imtihon sanasi<input type="date" id="gdt" value="${esc(g.date||'')}" style="margin-top:6px"></label>
+  ${gd!=null?`<div class="sgcd"><b>${gd}</b><span>kun qoldi${g.lv?` · maqsad <b>${esc(g.lv)}</b>`:''}</span></div>`:''}
+  ${P?`<div class="sgp"><span class="grow">Hozirgi taxminiy natija<span class="t-s mute" style="display:block">${esc(P.src)}</span></span><b>${P.sc}<em>/${P.tot}</em></b><span class="pill ${P.lv?(g.lv&&lvls.indexOf(P.lv)>=lvls.indexOf(g.lv)?'ok':'g'):'bad'}">${P.lv||'daraja yo\'q'}</span></div>${g.lv&&P.lv!==g.lv?(()=>{const need=(T.lv.find(x=>x[0]===g.lv)||[])[1];return need&&P.sc<need?`<p class="t-s" style="margin:8px 0 0">${esc(g.lv)} uchun yana taxminan <b>${need-P.sc}</b> ball kerak. Pastdagi zaif savol turlaridan boshlang.</p>`:''})():''}`:`<p class="t-s mute" style="margin:10px 0 0">Mock test yoki savol turlarini ishlaganingizdan keyin taxminiy natijangiz shu yerda chiqadi.</p>`}</div>`:'';
+ const chart=H.length?`<div class="card"><div class="t-h" style="font-size:18px">Mock testlar tarixi</div><div class="mkch">${H.slice(-10).map(R=>{const pc=Math.round(R.sc.pts/R.sc.max*100);return `<div class="mkcb"><em>${pc}%</em><i style="height:${Math.max(4,pc)}%" class="${pc>=70?'ok':pc>=50?'mid':'lo'}"></i><span>${new Date(R.at||0).toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit'})}</span></div>`}).join('')}</div><p class="t-s mute" style="margin:8px 0 0">Har bir ustun — bitta mock testdagi natijangiz (foizda).</p></div>`:'';
+ let types='';
+ if(TS){const done=TS.filter(x=>x.pct!=null),weak=done.filter(x=>x.pct<80).sort((a,b)=>a.pct-b.pct).slice(0,3);
+  const row=x=>`<button class="tsr" data-ts="${esc(x.X.id)}"><span class="tsn"><b>${esc(x.X.n||'')}</b><span class="t-s mute">${esc(x.X.ko||'')}</span></span><span class="grow tsb">${x.pct==null?`<span class="t-s mute">hali ishlanmagan</span>`:`<span class="mbar"><i class="${x.pct>=80?'ok':x.pct>=50?'mid':'lo'}" style="width:${x.pct}%"></i></span>`}</span><b class="tsp ${x.pct==null?'':x.pct>=80?'ok':x.pct>=50?'mid':'lo'}">${x.pct==null?'—':x.pct+'%'}</b></button>`;
+  types=`${weak.length?`<div class="card sweak"><div class="t-h" style="font-size:18px">Eng zaif tomonlaringiz</div><p class="t-s mute" style="margin:4px 0 10px">Shu savol turlarini mashq qilsangiz, ball eng tez oshadi.</p>${weak.map(row).join('')}</div>`:''}
+   ${[...new Set(TS.map(x=>x.G))].map(G=>`<div class="card"><div class="t-h" style="font-size:18px">${esc(G.ko||'')} ${esc(G.uz||G.n||'')}</div><div class="tsl">${TS.filter(x=>x.G===G).map(row).join('')}</div></div>`).join('')}`}
+ const badges=`<div class="card"><div class="t-h" style="font-size:18px">Nishonlarim · ${BADGES.filter(b=>got[b[0]]).length}/${BADGES.length}</div><div class="bdgw">${BADGES.map(b=>`<div class="bdg ${got[b[0]]?'on':''}" title="${esc(b[3])}"><span>${b[1]}</span><b>${esc(b[2])}</b><em>${got[b[0]]?fmtDate(got[b[0]]).split(' ')[0]:esc(b[3])}</em></div>`).join('')}</div></div>`;
+ const sum=`<div class="card ssum"><div><b>${st.score}</b><span>ball</span></div><div><b>${st.words}</b><span>so'z</span></div><div><b>${c.sn}</b><span>kun streak</span></div><div><b>${c.pc}</b><span>reja bajarildi</span></div></div>`;
+ app.querySelector('.wrap').innerHTML=sum+goalHtml+chart+types+badges;
+ app.querySelectorAll('[data-glv]').forEach(b=>b.onclick=()=>{sfx.pop();const G2=S.prog.goal=S.prog.goal||{};G2.lv=b.dataset.glv;save();viewStats()});
+ const dt=$('#gdt');if(dt)dt.onchange=()=>{const G2=S.prog.goal=S.prog.goal||{};G2.date=dt.value||'';save();viewStats()};
+ app.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{sfx.pop();viewSection(b.dataset.ts,'mashq',viewStats)});
+}
+/* ---------- ustoz: ball mosligini tekshirish ---------- */
+const BOARD_JUMP=1500;
+function tSuspect(a,st,bd){return !!(bd&&bd.season===SEASON&&a.group&&st.score-(bd.score||0)>BOARD_JUMP)}
+function tSuspectDialog(a,p,st,bd,done){
+ const m=modal(`<div class="t-h">⚠ Ball mos emas</div><p class="t-s" style="margin:8px 0">${esc(a.name||a.login)}: o'quvchi qurilmasida <b>${st.score}</b> ball, reytingda esa <b>${bd.score||0}</b> ball. Farq <b>${st.score-(bd.score||0)}</b> ball.</p><p class="t-s mute" style="margin:0 0 12px">Mashqlar orqali bunday katta sakrash bir martada bo'lmaydi — ball qo'lda o'zgartirilgan bo'lishi mumkin. Server bu ballni reytingga qabul qilmadi.</p>
+  <button class="btn red full" id="sx1">Ballni reytingdagidek qaytarish (${bd.score||0})</button><button class="btn line full" id="sx2" style="margin-top:10px">Ball to'g'ri — reytingga yozish</button><button class="btn line full" id="sx3" style="margin-top:10px">Yopish</button>`);
+ m.el.querySelector('#sx3').onclick=m.close;
+ m.el.querySelector('#sx1').onclick=async()=>{try{const q=JSON.parse(JSON.stringify(p));q.pts=q.pts||{};q.pts.total=bd.score||0;if(q.pts.wk===bd.wk)q.pts.week=bd.week||0;await Store.saveProgress(a.login,q);m.close();toast('Ball qaytarildi');done&&done()}catch(e){toast("Saqlab bo'lmadi")}};
+ m.el.querySelector('#sx2').onclick=async()=>{try{await Store.B.set('board',a.login,boardDoc(a,st));m.close();toast('Reytingga yozildi');done&&done()}catch(e){toast("Saqlab bo'lmadi")}}}
+async function tGvgSave(accs,prog,G){try{const old=await Store.B.get('settings','gvg').catch(()=>null);if(old&&old.wk===weekId()&&Date.now()-(old.at||0)<10*6e4)return;
+ const g={};G.list.forEach(x=>g[x.id]={nm:x.name||'',s:0,n:0});accs.forEach(a=>{const x=g[a.group];if(!x)return;x.n++;x.s+=calcStats(prog[a.login]||null,a.track).week||0});
+ await Store.B.set('settings','gvg',{wk:weekId(),at:Date.now(),g})}catch(e){}}
 
 /* ---------- teacher ---------- */
 let tTab='list',vTrack='topik1';
@@ -3095,13 +3197,13 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec"><span>${({list:"O'quvchilar",grp:'Guruhlar',hw:'Vazifa',mock:'Mock test',med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 07:37</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 08:02</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
 async function loadGroupsSafe(){try{return{list:await Store.listGroups(),ok:true}}catch(e){return{list:[],ok:false}}}
 async function tList(){
- const [accs0,prog,G]=await Promise.all([Store.listAccounts(),Store.allProgress(),loadGroupsSafe()]);
+ const [accs0,prog,G,BD,RV]=await Promise.all([Store.listAccounts(),Store.allProgress(),loadGroupsSafe(),Store.B.list('board').catch(()=>({})),Store.B.get('settings','rulesv').catch(()=>null)]);
  const lastOf=a=>(prog[a.login]&&prog[a.login].last)||0;
  const accs=accs0.sort((a,b)=>lastOf(b)-lastOf(a)||(b.created||0)-(a.created||0));
  await loadAllContent();
@@ -3113,15 +3215,18 @@ async function tList(){
  const ago=x=>{if(!x)return 'hali kirmagan';const m=Math.round((Date.now()-x)/6e4);if(m<2)return 'hozir';if(m<60)return m+' daqiqa oldin';const h=Math.round(m/60);if(h<24&&new Date(x).toDateString()===new Date().toDateString())return h+' soat oldin';const d=Math.floor((Date.now()-x)/864e5);return d<=1?'kecha':d+' kun oldin'};
  const sumA={on:0,mid:0,off:0};shown.forEach(a=>sumA[actC(lastOf(a))]++);
  const chips=G.list.length?`<div class="fchips">${[['all','Hammasi',accs.length],...G.list.map(g=>[g.id,g.name,accs.filter(a=>a.group===g.id).length]),['none','Guruhsiz',accs.filter(a=>!gname(a.group)).length]].map(([k,l,n])=>`<button class="${tGrpF===k?'on':''}" data-f="${esc(k)}">${esc(l)} <em>${n}</em></button>`).join('')}</div>`:'';
- c.innerHTML=previewCard()+`<div class="row" style="margin-bottom:12px"><div class="t-h grow">O'quvchilar (${accs.length})</div><button class="btn gold sm" id="ghb">🎁 Tarix</button><button class="btn sm" id="ad">+ Qo'shish</button></div>${chips}<div class="actsum"><span><i class="ad on"></i>Bugun faol: <b>${sumA.on}</b></span><span><i class="ad mid"></i>1–3 kun: <b>${sumA.mid}</b></span><span><i class="ad off"></i>4+ kun kirmagan: <b>${sumA.off}</b></span></div><div class="slist">${shown.map(a=>{const p=prog[a.login]||normProg(null),t=tp(p,a.track),V=S.vocab[a.track],st=calcStats(p,a.track),L=lvlOf(st.score);
+ const rvOk=true||RV&&RV.v>=2,sus=accs.filter(a=>tSuspect(a,calcStats(prog[a.login]||null,a.track),BD[a.login]));if(G.ok&&G.list.length)tGvgSave(accs,prog,G);
+ c.innerHTML=(rvOk?'':`<div class="card rvnew"><div class="t-h" style="font-size:19px">🔒 Yangi himoya: ballni qo'lda o'zgartirib bo'lmaydi</div><p class="t-s" style="margin:6px 0 10px">O'quvchilar mashq qilib xohlagancha ball olaveradi — chegara yo'q. Faqat ballni qo'lda katta songa o'zgartirib qo'yishni server qabul qilmaydi. Buning uchun Firebase qoidasini bir marta yangilang (2 daqiqa):</p>${rulesCard(true)}<button class="btn jade full" id="rvdone" style="margin-top:10px">Qoidani yangiladim (Publish bosdim)</button></div>`)+(sus.length?`<div class="card susc"><b>⚠ Ballari mos kelmayotgan o'quvchilar: ${sus.length}</b><p class="t-s mute" style="margin:4px 0 0">Qurilmadagi ball reytingdagidan juda katta farq qiladi. Ism ostidagi «⚠ Tekshirish» tugmasini bosing.</p></div>`:'')+previewCard()+`<div class="row" style="margin-bottom:12px"><div class="t-h grow">O'quvchilar (${accs.length})</div><button class="btn gold sm" id="ghb">🎁 Tarix</button><button class="btn sm" id="ad">+ Qo'shish</button></div>${chips}<div class="actsum"><span><i class="ad on"></i>Bugun faol: <b>${sumA.on}</b></span><span><i class="ad mid"></i>1–3 kun: <b>${sumA.mid}</b></span><span><i class="ad off"></i>4+ kun kirmagan: <b>${sumA.off}</b></span></div><div class="slist">${shown.map(a=>{const p=prog[a.login]||normProg(null),t=tp(p,a.track),V=S.vocab[a.track],st=calcStats(p,a.track),L=lvlOf(st.score);
   const tot=V?V.units.length:0,dun=V?V.units.filter(U=>unitPassed(t,U.n)).length:0,atts=Object.values(t.units).flatMap(x=>x.att||[]).sort((x,y)=>x.t-y.t),la=atts[atts.length-1],gn=gname(a.group);
   return `<div class="card"><div class="hello"><div class="ava" style="width:46px;height:46px;font-size:20px">${esc((a.name||a.login)[0])}</div><div class="grow"><b>${esc(a.name||a.login)}</b><div class="t-s mute">${esc(a.login)} · ${esc((TRACKS[a.track]||{}).name||a.track)}</div><div class="ago ${actC(p.last)}"><i class="ad ${actC(p.last)}"></i>${ago(p.last)}</div></div>${gn?`<span class="pill p">${esc(gn)}</span>`:''}</div>
    <div class="row" style="margin-top:12px">${lvChip(L.n)}<span class="pill">${esc(st.pos)}</span>${tot?`<span class="pill">Bo'lim ${dun}/${tot}</span>`:''}${la?`<span class="pill ${la.s>=S.settings.pass?'ok':'bad'}">Test ${la.s}%</span>`:''}<span class="pill g">${st.score} ball · hafta ${st.week||0}</span></div>${(()=>{const os=openSummary(a.track,(a.open||{})[a.track]);return os?`<div class="t-s" style="margin-top:10px"><b>Ochiq:</b> ${esc(os)}</div>`:''})()}
-   <div class="row t-s mute" style="margin-top:12px"><span class="grow">Oxirgi faollik: ${fmtDate(p.last)}</span><button class="btn gold sm" data-gift="${esc(a.login)}">🎁 Ball</button><button class="btn line sm" data-e="${esc(a.login)}">Tahrirlash</button><button class="btn sm" data-v="${esc(a.login)}">Ko'rish</button></div></div>`}).join('')||`<div class="card mute">Bu guruhda hali o'quvchi yo'q.</div>`}</div>`;
+   <div class="row t-s mute" style="margin-top:12px"><span class="grow">Oxirgi faollik: ${fmtDate(p.last)}</span>${tSuspect(a,st,BD[a.login])?`<button class="btn red sm" data-sus="${esc(a.login)}">⚠ Tekshirish</button>`:''}<button class="btn gold sm" data-gift="${esc(a.login)}">🎁 Ball</button><button class="btn line sm" data-e="${esc(a.login)}">Tahrirlash</button><button class="btn sm" data-v="${esc(a.login)}">Ko'rish</button></div></div>`}).join('')||`<div class="card mute">Bu guruhda hali o'quvchi yo'q.</div>`}</div>`;
  $('#ad').onclick=()=>{tTab='add';viewTeacher()};
  c.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tGrpF=b.dataset.f;tList()});
  c.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.e);tTab='add';app.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='add'));tForm(a,prog[a.login])});
  $('#ghb').onclick=()=>{sfx.pop();giftHistory()};
+ if(!rvOk){bindRules(c);$('#rvdone').onclick=async()=>{try{await Store.B.set('settings','rulesv',{v:2,at:Date.now()});toast('Rahmat! Himoya yoqildi');tList()}catch(e){toast("Saqlab bo'lmadi")}}}
+ c.querySelectorAll('[data-sus]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.sus),p=prog[a.login]||normProg(null);tSuspectDialog(a,p,calcStats(p,a.track),BD[a.login],()=>tList())});
  c.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{sfx.pop();const a=accs.find(x=>x.login===b.dataset.gift);giftDialog(a,()=>tList())});
  bindPreview(c);c.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{const a=accs.find(x=>x.login===b.dataset.v);await loadVocab(a.track).catch(()=>{});enterStudent(a,true)});
 }
@@ -3188,6 +3293,7 @@ service cloud.firestore {
     function bot() { return signed() && request.auth.uid == '${(typeof TGCFG!=='undefined'&&TGCFG&&TGCFG.botUid)||'TELEGRAM_BOT_YOQ'}'; }
     function stu(login) { return get(/databases/$(database)/documents/students/$(login)).data; }
     function owns(login) { return signed() && exists(/databases/$(database)/documents/students/$(login)) && stu(login).uid == request.auth.uid; }
+    function boardOk(login) { return request.resource.data.group == stu(login).get('group', '') && request.resource.data.get('score', 0) is number && request.resource.data.get('week', 0) is number; }
     function myGroup() { return stu(request.auth.token.email.split('@')[0].split('[+]')[0]).get('group', ''); }
 
     match /logins/{login} {
@@ -3220,7 +3326,9 @@ service cloud.firestore {
     }
     match /board/{login} {
       allow read: if teacher() || (signed() && myGroup() != '' && resource.data.group == myGroup());
-      allow write: if teacher() || (owns(login) && request.resource.data.group == stu(login).get('group', ''));
+      allow create: if teacher() || (owns(login) && boardOk(login) && request.resource.data.get('score', 0) <= ${BOARD_JUMP} && request.resource.data.get('week', 0) <= ${BOARD_JUMP});
+      allow update: if teacher() || (owns(login) && boardOk(login) && request.resource.data.get('score', 0) - resource.data.get('score', 0) <= ${BOARD_JUMP} && (request.resource.data.get('wk', '') != resource.data.get('wk', '') ? request.resource.data.get('week', 0) <= ${BOARD_JUMP} : request.resource.data.get('week', 0) - resource.data.get('week', 0) <= ${BOARD_JUMP}));
+      allow delete: if teacher();
     }
   }
 }`}
@@ -3235,7 +3343,7 @@ async function tGroups(){
  const rows=accs.map(a=>({a,st:calcStats(prog[a.login]||null,a.track)}));
  let boardOk=G.ok;
  if(G.ok){try{const ex=await Store.B.list('board');const valid=new Set(G.list.map(g=>g.id));
-   for(const {a,st} of rows){const ingrp=a.group&&valid.has(a.group);if(ingrp){const d=boardDoc(a,st);if(!ex[a.login]||boardKey(ex[a.login])!==boardKey(d))await Store.B.set('board',a.login,d)}else if(ex[a.login])await Store.B.del('board',a.login)}
+   for(const {a,st} of rows){const ingrp=a.group&&valid.has(a.group);if(ingrp){const d=boardDoc(a,st);if(tSuspect(a,st,ex[a.login]))continue;if(!ex[a.login]||boardKey(ex[a.login])!==boardKey(d))await Store.B.set('board',a.login,d)}else if(ex[a.login])await Store.B.del('board',a.login)}
    for(const k of Object.keys(ex))if(!accs.find(a=>a.login===k))await Store.B.del('board',k)}catch(e){boardOk=false}}
  if(!G.ok||!boardOk){c.innerHTML=`<div class="card" style="margin-bottom:14px;border-color:var(--gold)"><div class="t-h">Guruhlar hali yoqilmagan</div><p class="t-s mute" style="margin:6px 0 0">Guruh va reyting ma'lumotlarini saqlash uchun Firebase qoidasini bir marta yangilash kerak. Bu 2 daqiqalik ish.</p></div>${rulesCard(true)}`;bindRules(c);return}
  const ing=g=>rows.filter(r=>r.a.group===g.id).sort((x,y)=>y.st.score-x.st.score);
