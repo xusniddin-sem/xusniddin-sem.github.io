@@ -895,6 +895,7 @@ i.ok{background:#2f8f74}i.mid{background:#d4a63a}i.lo{background:#c9504f}
 .fchips button em{font-style:normal;opacity:1!important;background:#f3eee4;color:var(--ink2,#555);border-radius:20px;padding:2px 9px;font-size:14px;font-weight:800}
 .fchips button.on{background:#151318!important;border-color:#151318!important;color:#fff!important;box-shadow:0 5px 14px rgba(21,19,24,.25)}
 .fchips button.on em{background:#e9c25a;color:#151318}
+.setd{display:block;font-size:13px;color:var(--ink2,#555);margin-top:6px;line-height:1.45;white-space:normal}
 </style>
 
 <script type="module">
@@ -1490,7 +1491,7 @@ const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
 async function viewBooks(){
  const K=await loadKurs(S.acc.track),t=tp(S.prog,S.acc.track);if(!K)return viewHome();
  app.innerHTML=topBar('Darsliklar',true)+`<div class="wrap">
-  <div class="card" style="margin-bottom:14px"><div class="t-h">Darslar tartibi</div><p class="t-s mute" style="margin:4px 0 0">Avval Hangul alifbosi, keyin 1A va 1B. Har bir dars: video, grammatika (qoida, misollar, izohlar), so'zlar va mashqlar. Darsning yakuniy testidan ${PASSL}% olsangiz, keyingi dars ochiladi.</p></div>
+  <div class="card" style="margin-bottom:14px"><div class="t-h">Darslar tartibi</div><p class="t-s mute" style="margin:4px 0 0">Avval Hangul alifbosi, keyin 1A va 1B. Hangulda harflar, bo'g'inlar va so'zlarni o'qish o'rganiladi (so'z yodlash yo'q). 1A va 1B darslarida: video, grammatika, so'zlar va mashqlar. Darsning yakuniy testidan ${PASSL}% olsangiz, keyingi dars ochiladi.</p></div>
   ${K.books.map(B=>{const n=B.lessons.length,dn=B.lessons.filter(L=>testOk(t,L)).length;return `<button class="card bookc" data-b="${esc(B.id)}"><div class="book"><div class="cover ${B.id==='1b'?'b':B.id==='hangul'?'h':''}">${B.id==='hangul'?'한글':esc(B.id.toUpperCase())}</div><div class="grow"><b class="ko" style="font-size:19px">${esc(B.ko)}</b><div class="t-s mute">${esc(B.uz)}</div><div class="t-s" style="margin-top:6px;font-weight:700">${n} ta dars · ${dn} tasi yakunlangan</div></div>${ringSvg(n?dn/n:0)}</div></button>`}).join('')}
  </div>`;
  bindSound();$('#bk').onclick=()=>viewHome();
@@ -1516,12 +1517,12 @@ async function viewKLesson(id,tab,back){
  const C=await loadContent(S.acc.track),B=L._b,vid=(C.videos||{})['k:'+id];back=back||(()=>viewBook(B.id));
  const t=tp(S.prog,S.acc.track),kp=kpGet(t,id),dn=L.sets.filter(s=>(kp.sets[s.id]||{}).best>=70).length,nw=L.vocab.reduce((s,g)=>s+g.w.length,0),tst=kp.test||null;
  if(!kLessonOpen(t,L)){app.innerHTML=topBar(lessonTag(L),true)+`<div class="wrap"><div class="card" style="text-align:center"><div class="sad">${LOCK.replace('width="16" height="16"','width="34" height="34"')}</div><div class="t-h">Bu dars hali yopiq</div><p class="mute">${kCapped(L)?CAPMSG+'. Ustoz ochganda shu yerda paydo bo\'ladi.':`Avval «${esc(L._prev.ko)}» darsining yakuniy testidan ${PASSL}% oling.`}</p>${kCapped(L)?'':`<button class="btn" id="pv">Oldingi darsga o'tish</button>`}</div></div>`;bindSound();$('#bk').onclick=()=>back();{const pv=$('#pv');if(pv)pv.onclick=()=>viewKLesson(L._prev.id,'test',back)}return}
- tab=tab||LTAB[id]||'dars';LTAB[id]=tab;
+ tab=tab||LTAB[id]||'dars';if(tab==='soz'&&!nw)tab='dars';LTAB[id]=tab;
  app.innerHTML=topBar(lessonTag(L),true)+`<div class="wrap" style="padding-bottom:60px">
   <div class="hero2"><span class="bigk">${esc(L.ko[0])}</span><div class="tag">${esc(B.ko)} · ${L.n}-dars</div><div class="kk">${esc(L.ko)}</div><div class="sub">${esc(L.uz)}</div>
    <div class="parts">${L.parts.map(p=>`<span><b>${esc(p[0])}</b><span class="ko" style="font-weight:600">${esc(p[1])}</span></span>`).join('')}</div>
-   <div class="hs"><span><b>${dn}/${L.sets.length}</b>mashq</span><span><b>${nw}</b>so'z</span><span><b>${tst?tst.best+'%':'—'}</b>test</span></div></div>
-  ${segHtml([['dars','Dars'],['soz',"So'zlar",nw],['mashq','Mashqlar',L.sets.length],['test','Test']],tab)}<div id="tb"></div></div>`;
+   <div class="hs"><span><b>${dn}/${L.sets.length}</b>mashq</span>${nw?`<span><b>${nw}</b>so'z</span>`:''}<span><b>${tst?tst.best+'%':'—'}</b>test</span></div></div>
+  ${segHtml([['dars','Dars'],...(nw?[['soz',"So'zlar",nw]]:[]),['mashq','Mashqlar',L.sets.length],['test','Test']],tab)}<div id="tb"></div></div>`;
  bindSound();$('#bk').onclick=()=>back();
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{LTAB[id]=b.dataset.tab;app.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));drawTab(b.dataset.tab)});
  const drawTab=tb=>{const el=$('#tb');
@@ -1535,12 +1536,12 @@ async function viewKLesson(id,tab,back){
    el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.w.split('-');speak(L.vocab[a].w[c][0])});
    el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>runWords(L,+b.dataset.vg))}
   else if(tb==='mashq'){el.innerHTML=`<div class="card" style="margin-top:14px;padding:0;overflow:hidden"><div style="padding:18px 18px 4px"><div class="sect-t"><i></i>${B.id==='hangul'?'Mashqlar':'Mashq daftaridan mashqlar'}</div><p class="t-s mute" style="margin:0 0 10px">Har bir mashqdan kamida 70% oling. Xato qilsangiz, to'g'ri javob va izoh chiqadi.</p></div>
-   ${L.sets.map((s,k)=>{const p=kp.sets[s.id],ok=p&&p.best>=70;return `<button class="lrow ${ok?'done':''}" data-set="${k}"><span class="dot">${ok?IC.check:k+1}</span><span class="grow"><b>${esc(s.t)}</b><span class="w" style="font-family:inherit">${esc(s.tag)} · ${s.items.length} ta savol${s.note?' · '+esc(s.note):''}</span></span>${p?`<span class="stars">${[1,2,3].map(x=>IC.star(x<=p.stars)).join('')}</span><span class="pill ${ok?'ok':'g'}">${p.best}%</span>`:'<span class="go">Boshlash</span>'}</button>`}).join('')}</div>
+   ${L.sets.map((s,k)=>{const p=kp.sets[s.id],ok=p&&p.best>=70;return `<button class="lrow ${ok?'done':''}" data-set="${k}"><span class="dot">${ok?IC.check:k+1}</span><span class="grow"><b>${esc(s.t)}</b><span class="w" style="font-family:inherit">${esc(s.tag)} · ${s.items.length} ta savol${s.note?' · '+esc(s.note):''}</span>${s.d?`<span class="setd">${esc(s.d)}</span>`:''}</span>${p?`<span class="stars">${[1,2,3].map(x=>IC.star(x<=p.stars)).join('')}</span><span class="pill ${ok?'ok':'g'}">${p.best}%</span>`:'<span class="go">Boshlash</span>'}</button>`}).join('')}</div>
    <button class="btn gold full" id="got" style="margin-top:16px">Yakuniy testga o'tish</button>`;
    el.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{sfx.pop();runSet(L,+b.dataset.set)});$('#got').onclick=()=>app.querySelector('[data-tab="test"]').click()}
   else{const nx=L._next,ok=tst&&tst.best>=PASSL;
    el.innerHTML=`<div class="card" style="margin-top:14px;text-align:center"><div class="sect-t" style="justify-content:center"><i></i>Darsning yakuniy testi</div>
-    <p class="mute" style="margin:6px 0 14px">So'zlar va grammatikadan aralash savollar. ${PASSL}% va undan yuqori natija keyingi darsni ochadi.</p>
+    <p class="mute" style="margin:6px 0 14px">${nw?"So'zlar va grammatikadan aralash savollar.":"Harflar, bo'g'inlar va so'z o'qishdan aralash savollar."} ${PASSL}% va undan yuqori natija keyingi darsni ochadi.</p>
     ${tst?`<div class="row" style="justify-content:center;gap:10px;margin-bottom:14px"><span class="pill ${ok?'ok':'g'}">Eng yaxshi natija: ${tst.best}%</span>${tst.n?`<span class="pill g">${tst.n} marta</span>`:''}</div>`:''}
     <button class="btn ${ok?'line':'gold'} full" id="rt">${tst?'Testni qayta topshirish':'Testni boshlash'}</button>
     ${ok&&nx?`<button class="btn full" id="nx" style="margin-top:10px">Keyingi dars: ${esc(nx.ko)}</button>`:''}
@@ -1552,7 +1553,7 @@ async function viewKLesson(id,tab,back){
 function runTest(L,back){
  const words=[];L.vocab.forEach(g=>g.w.forEach(w=>words.push({i:words.length,ko:w[0],uz:w[1],exK:'',exU:''})));
  const vw=shuffle(words.slice()).slice(0,Math.min(6,words.length));
- const gi=shuffle(L.sets.filter(s=>s.id!=='v').flatMap(s=>s.items)).slice(0,8).map(prepItem);
+ const gi=shuffle(L.sets.filter(s=>s.id!=='v').flatMap(s=>s.items)).slice(0,words.length?8:12).map(prepItem);
  const vs=vw.map((w,k)=>({type:k%2?'uk':'ku',w}));
  const steps=shuffle(vs.concat(gi)),n=steps.length;
  const was0=testOk(tp(S.prog,S.acc.track),L);
@@ -3016,8 +3017,10 @@ function srsHit(w,ok,tr){
 const SRS_LK={};
 async function srsLook(tr){if(SRS_LK[tr])return SRS_LK[tr];const V=await hwVocab(tr),m=new Map();V.all.forEach(w=>{if(w&&w.ko&&w.uz){const k=srsH(w.ko);if(!m.has(k))m.set(k,w)}});if(S.prog&&S.prog.myw&&S.acc&&!S.acc.teacher)(S.prog.myw[tr]||[]).forEach(w=>{const k=srsH(w.ko);if(!m.has(k))m.set(k,{ko:w.ko,uz:w.uz,exK:'',exU:w.s?'🎬 '+w.s:''})});return SRS_LK[tr]=m}
 /* birinchi marta: xato so'zlar va avval o'tilgan darslarning so'zlari kunlarga bo'lib qo'shiladi */
+const SRS_PR={};
+async function srsPrune(tr){if(SRS_PR[tr]||S.preview)return;SRS_PR[tr]=1;const M=((S.prog.srs||{})[tr]);if(!M)return;const L=await srsLook(tr).catch(()=>null);if(!L||L.size<50)return;let n=0;Object.keys(M).forEach(k=>{if(!L.has(k)){delete M[k];n++}});if(n)save()}
 async function srsInit(tr){
- tr=tr||S.acc.track;const r=S.prog.srs=S.prog.srs||{};if(r['_'+tr])return;
+ tr=tr||S.acc.track;const r=S.prog.srs=S.prog.srs||{};if(r['_'+tr]){await srsPrune(tr);return}
  const V=await hwVocab(tr);if(!V.all.length)return;const M=r[tr]=r[tr]||{},d=dayN(),t=tp(S.prog,tr);
  (S.prog.mistakes[tr]||[]).forEach(i=>{const w=V.all[i];if(w&&w.ko){const k=srsH(w.ko);if(!M[k])M[k]=[0,d,1,0]}});
  let learned=[];
@@ -3446,7 +3449,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button><div class="t">O'qituvchi paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec"><span>${({list:"O'quvchilar",grp:'Guruhlar',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 08:31</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 12.12.2026 · 11:03</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  try{if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
 let tGrpF='all';
