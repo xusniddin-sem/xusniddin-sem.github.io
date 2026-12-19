@@ -1467,7 +1467,7 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr,voice}){
  const judge=(ok,title,body,w,idk)=>{
   clearT();if(steps[i]){steps[i].ok=ok;if(idk)steps[i].idk=1}
   {const st=steps[i]||{},sw=w||st.w;if(sw&&sw.ko&&sw.uz&&!S.preview&&!['q','gsent','qpair','match','card'].includes(st.type))try{srsHit(sw,ok)}catch(e){}}
-  const ty=(steps[i]||{}).type;let PM=P;{const st=steps[i]||{},sw=w||st.w;if(P.wk&&sw&&sw.i!=null&&!S.preview&&S.prog){const W=wkDone();W.w=W.w||{};const k=P.wk+sw.i;if(W.w[k])PM=CTX.none;else if(!idk)W.w[k]=1}}
+  const ty=(steps[i]||{}).type;let PM=P;{const st=steps[i]||{},sw=w||st.w;if(P.wk&&sw&&sw.i!=null&&!S.preview&&S.prog){const W=wkDone();W.w=W.w||{};const k=P.wk+sw.i,BW=TK_BOOST?(TK_BOOST.ww=TK_BOOST.ww||{}):null;if(W.w[k]&&!(BW&&!BW[k]))PM=CTX.none;else if(!idk){W.w[k]=1;if(BW)BW[k]=1}}}
   lastG=ok?award(PM.mult?Math.max(1,(QPTS[ty]||2)*PM.mult):0,PM.low):idk?0:award(-(PM.minus||0));net+=lastG;
   if(ok){correct++;combo++;maxCombo=Math.max(maxCombo,combo);sfx.ok();if(combo===3||combo===5||combo%10===0)setTimeout(()=>{sfx.combo();comboPop(combo+' ta ketma-ket to\'g\'ri')},120)}
   else{mistakes++;combo=0;sfx.bad();if(w)wrongWords.set(w.i,w);if(mode==='lesson'){steps.push(Object.assign({},steps[i]))}}
@@ -2054,7 +2054,10 @@ const CTX={
 /* Har bir dars/test/mashq har hafta bir marta to'liq ball beradi. Shu hafta qayta ishlansa ball berilmaydi. */
 function wkDone(){const p=S.prog;let w=p.wkd;if(!w||w.wk!==weekId())w=p.wkd={wk:weekId(),k:{}};return w}
 function wkUsed(key){return !!(S.prog&&S.prog.wkd&&S.prog.wkd.wk===weekId()&&S.prog.wkd.k[key])}
-function wkCtx(key,C){if(S.preview||!S.prog)return C;const w=wkDone();if(w.k[key]){setTimeout(()=>toast("Buni bu hafta ishlagansiz — endi ball berilmaydi. Dushanba kuni yana ochiladi"),300);return CTX.none}w.k[key]=1;return C}
+function wkCtx(key,C){if(S.preview||!S.prog)return C;const w=wkDone();
+ /* ustoz topshirig'i: avval ishlangan bo'lsa ham bir marta to'liq (2x) ball */
+ if(TK_BOOST){const u=TK_BOOST.wk=TK_BOOST.wk||{};if(!u[key]){u[key]=1;w.k[key]=1;return C}}
+ if(w.k[key]){setTimeout(()=>toast("Buni bu hafta ishlagansiz — endi ball berilmaydi. Dushanba kuni yana ochiladi"),300);return CTX.none}w.k[key]=1;return C}
 const BONUS={lesson:5,unit:20,ktest:20,exam:15,type:30,hw:10};
 const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function weekId(t=Date.now()){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -2068,7 +2071,7 @@ function tkBoostStart(key){if(S.preview||!S.prog)return;const u=S.prog.tkb=S.pro
 function tkBoostEnd(){if(!TK_BOOST)return;const b=TK_BOOST;TK_BOOST=null;if(b.got>0&&S.prog){const u=S.prog.tkb=S.prog.tkb||{};u[b.key]=Date.now();const ks=Object.keys(u);if(ks.length>80)ks.sort((x,y)=>u[x]-u[y]).slice(0,ks.length-80).forEach(k=>delete u[k]);save()}}
 function award(n,low){
  if(S.preview||!S.prog||!n)return 0;const o=ptsObj();n=Math.round(n);
- if(n>0&&low){n=Math.min(n,Math.max(0,LOWCAP-(o.low||0)));o.low=(o.low||0)+n}
+ if(n>0&&low&&!TK_BOOST){n=Math.min(n,Math.max(0,LOWCAP-(o.low||0)));o.low=(o.low||0)+n}
  if(n>0&&TK_BOOST){n*=2;TK_BOOST.got=(TK_BOOST.got||0)+n/2}
  if(n<0)n=-Math.min(-n,o.total);
  o.total+=n;o.week=Math.max(0,(o.week||0)+n);return n}
@@ -3208,8 +3211,8 @@ function revRun(words,dir,R){
 }
 function revDone(W,dir,R,r){
  const mins=Math.floor(r.active/60);let pts=0;
- let nw=0;if(!S.preview&&S.prog){const Wd=wkDone();Wd.w=Wd.w||{};(r.seen||[]).forEach(i=>{const k='r'+S.acc.track+':'+i;if(!Wd.w[k]){Wd.w[k]=1;nw++}})}r.nw=nw;
- if(!S.preview&&nw>=3){const p=S.prog.revDay&&S.prog.revDay.d===today()?S.prog.revDay:{d:today(),p:0};const give=Math.max(0,Math.min(Math.floor(nw/3),REV_CAP-p.p));if(give){pts=award(give);p.p+=give}S.prog.revDay=p}
+ let nw=0;if(!S.preview&&S.prog){const Wd=wkDone();Wd.w=Wd.w||{};const BW=TK_BOOST?(TK_BOOST.ww=TK_BOOST.ww||{}):null;(r.seen||[]).forEach(i=>{const k='r'+S.acc.track+':'+i;if(!Wd.w[k]||(BW&&!BW[k])){Wd.w[k]=1;if(BW)BW[k]=1;nw++}})}r.nw=nw;
+ if(!S.preview&&nw>=3){const p=S.prog.revDay&&S.prog.revDay.d===today()?S.prog.revDay:{d:today(),p:0};const give=TK_BOOST?Math.floor(nw/3):Math.max(0,Math.min(Math.floor(nw/3),REV_CAP-p.p));if(give){pts=award(give);p.p+=give}S.prog.revDay=p}
  if(!S.preview)S.prog.rc=(S.prog.rc||0)+r.shown;if(r.shown>=3)tkHit('rev',r.shown);
  if(!S.preview&&r.shown>=5){bumpStreak();save()}
  const lbl=R.B&&R.B.bk?`${R.B.lv?R.B.lv+"-daraja":R.B.bk} ${R.a}–${R.b}`:`${R.a}–${R.b}`;
