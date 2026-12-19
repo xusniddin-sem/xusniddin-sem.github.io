@@ -851,6 +851,9 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .t6go b{display:block;font-size:22px;font-weight:900}.t6go span span,.t6ban span span{display:block;font-size:13px;opacity:.85;margin-top:3px;line-height:1.35}
 .t6k{flex:none;width:56px;height:56px;border-radius:16px;background:#d4a93c;color:#2a1d00;display:grid;place-items:center;font-weight:900;font-size:18px}.t6a{font-size:30px;font-weight:300;opacity:.8}
 .t6cp{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;cursor:pointer;margin:14px 0 0;padding:18px;border:0;border-radius:18px;color:#1b1f3a;background:linear-gradient(135deg,#f3d27a,#d9a640);box-shadow:0 8px 22px rgba(160,115,30,.3)}.t6cp b{display:block;font-size:20px;font-weight:900}.t6cp span span{display:block;font-size:13px;opacity:.85;margin-top:3px;line-height:1.35}.t6cp .t6ci{font-size:30px;line-height:1}.t6seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.t6seg button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.t6seg button.on{background:#1b1f3a;color:#fff;border-color:#1b1f3a}
+.sec.kmk{grid-column:1/-1;min-height:150px;background:linear-gradient(135deg,#1b1f3a,#3a2a6e);box-shadow:0 10px 26px rgba(40,30,90,.32)}.sec.kmk .big{color:#f3d27a;opacity:.95;font-size:64px}.sec.kmk b{font-size:24px}
+.smk .t6seg button{min-width:56px}.smkr{display:flex;gap:10px;align-items:center;margin-top:10px}.smkr input{width:5.5em;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.smkbar{position:sticky;top:0;z-index:5;margin:0 -16px 12px;padding:10px 16px;background:var(--bg,#fff);box-shadow:0 6px 14px rgba(0,0,0,.06)}.smkbar .aud{margin:0}.smkst{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px}.mkjump{margin-inline-start:auto;border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:#1b1f3a;color:#fff}
 .t6ban{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#1b1f3a,#3a2a6e)}.t6ban b{display:block;font-size:20px;font-weight:900}
 </style>
 <style>
@@ -1320,6 +1323,8 @@ async function viewHome(){try{tkBoostEnd()}catch(e){}
   tile('k3','문법','Grammatika',G?`${G.all.length} ta grammatika · ${gd} tasi o'tilgan`:'Tayyorlanmoqda',G?'gram':''),
   ];
  const SELF=!!a.self;if(SELF&&!S.prog.goal){S.prog.goal={date:'2027-03-20',lv:'6급'};save()}
+ if(SELF&&a.track!=='hangul'){const by=k=>tiles.find(x=>x.includes(`data-s="${k}"`))||'';const nmk=Object.keys(S.prog.mock||{}).filter(k=>k.startsWith('self_')).length;
+  tiles=[tile('kmk','모의고사','Mock test',`Imtihon va savollarni tanlang · ${nmk?nmk+' ta topshirilgan':'hali topshirilmagan'}`,'smock'),by('vocab'),by('qt'),by('gram'),by('media'),by('video')].filter(Boolean)}
  app.innerHTML=topBar(SELF?'토픽 6급 합격하기':T.name,S.preview||SELF)+`<div class="wrap">
   ${SELF?`<div class="t6ban"><span class="t6k">6급</span><span class="grow"><b class="ko">토픽 6급 합격하기</b><span>Shaxsiy tayyorgarlik oynasi · natijalaringiz saqlanadi · o'quvchilarga ko'rinmaydi</span></span></div>`:''}
   ${S.preview?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Ko'rish rejimi: o'quvchi ekrani. Natijalar saqlanmaydi.</div>`:''}
@@ -1332,7 +1337,7 @@ async function viewHome(){try{tkBoostEnd()}catch(e){}
   <div class="secs">${tiles.join('')}</div>
   <div style="text-align:center;margin-top:24px">${S.preview||SELF?'':installBtn()} <button class="btn line sm" id="lo">${IC.out} ${S.preview||SELF?"O'qituvchi paneliga qaytish":'Chiqish'}</button></div></div>`;
  bindSound();const bk=$('#bk');if(bk)bk.onclick=()=>viewTeacher();$('#lo').onclick=S.preview||SELF?()=>viewTeacher():logout;
- const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia,rev:viewRev,hvoc:viewHVocab};
+ const go={gram:viewGram,vocab:viewPath,video:viewVideos,books:viewBooks,qt:viewQT,media:viewMedia,rev:viewRev,hvoc:viewHVocab,smock:()=>viewSelfMock()};
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sfx.pop();scrollTo(0,0);const v=b.dataset.s;if(v.startsWith('b:'))viewBook(v.slice(2),viewHome);else go[v]()});
  if(SELF){Promise.resolve().then(()=>badgeCheck());$('#stb').onclick=()=>{sfx.pop();viewStats()};return}
  (async()=>{const rk=$('#rkc');await rankCard(rk,false);const g=await giftCheck();if(g>0){if(document.body.contains(rk))viewHome();return}if(document.body.contains(rk))await rankCard(rk,true)})();Promise.resolve().then(()=>badgeCheck());$('#stb').onclick=()=>{sfx.pop();viewStats()};pvGroups($('#pvg'));taskHome($('#tkc'));gameHome($('#gmc'));gxHome($('#gxh'));lsnHome($('#lsh'));hwHome($('#hwc'));mockHome($('#mkc'));chatCard($('#chc'));msgCard($('#msc'));tgCard($('#tgc'));bellInit();seasonNotice();const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()};
@@ -2704,6 +2709,62 @@ async function viewMock(c){
  if(live)poll=setInterval(async()=>{if(!document.body.contains(app.querySelector('.mkw'))){clearInterval(poll);return}let d=null;try{d=await Store.B.get('settings',mockKey(S.acc.group))}catch(e){return}if(d&&d.id===c.id&&!mockLive(d)){clearInterval(poll);flush();live=false;c=d;if(c.show===false){toast('Mock test yakunlandi');viewHome();return}award_();toast('Mock test yakunlandi — natija');draw();window.scrollTo(0,0)}},15000);
 }
 
+/* ---------- 토픽 6급: o'zi uchun mock test (imtihon va savollarni tanlaydi) ---------- */
+async function viewSelfMock(){
+ const tr=S.acc.track,K=await loadKurs(tr),EX=mockExams(K),pr=LS.get('kp_smk',null)||{};let no=EX.includes(pr.no)?pr.no:(EX[0]||60),sec=pr.sec||'l',from=pr.from||1,to=pr.to||20;
+ const H=Object.entries(S.prog.mock||{}).filter(([k])=>k.startsWith('self_')).map(([k,R])=>Object.assign({id:k},R)).sort((a,b)=>(b.at||0)-(a.at||0));
+ const draw=()=>{app.innerHTML=topBar('Mock test',true)+`<div class="wrap">
+  <div class="card smk"><div class="ko rvk">모의고사</div><div class="t-h">Mock test</div><p class="t-s mute" style="margin:4px 0 0">Imtihonni va savol oralig'ini tanlang. Haqiqiy imtihondagidek bir o'tirishda ishlang.</p>
+   <div class="t-s" style="font-weight:800;margin-top:14px">Imtihon</div><div class="t6seg">${EX.map(n=>`<button data-no="${n}" class="${n===no?'on':''}">${n}회</button>`).join('')}</div>
+   <div class="t-s" style="font-weight:800;margin-top:14px">Bo'lim</div><div class="t6seg"><button data-sec="l" class="${sec==='l'?'on':''}">듣기 Tinglash</button><button data-sec="r" class="${sec==='r'?'on':''}">읽기 O'qish</button></div>
+   <div class="t-s" style="font-weight:800;margin-top:14px">Savollar</div><div class="t6seg">${[[1,20],[21,50],[1,50]].map(([a,b])=>`<button data-rg="${a}-${b}" class="${from===a&&to===b?'on':''}">${a}–${b}</button>`).join('')}</div>
+   <div class="smkr"><input type="number" id="smf" min="1" max="50" value="${from}" aria-label="Qaysi savoldan"><span>–</span><input type="number" id="smt" min="1" max="50" value="${to}" aria-label="Qaysi savolgacha"><span class="t-s mute">yoki o'zingiz yozing</span></div>
+   <button class="btn gold full" id="smgo" style="margin-top:16px">Boshlash: ${no}회 · ${sec==='l'?'듣기':'읽기'} ${from}–${to}</button></div>
+  ${H.length?`<div class="card"><div class="t-h" style="font-size:18px">Topshirilgan mock testlar</div>${H.slice(0,15).map(R=>`<div class="row t-s" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow"><b>${R.no}회 · ${R.sec==='r'?'읽기':'듣기'} ${R.from}–${R.to}</b><span class="mute" style="display:block">${fmtDate(R.at)}</span></span><b>${R.sc?R.sc.pts+' / '+R.sc.max:'—'}</b></div>`).join('')}</div>`:''}</div>`;
+  bindSound();$('#bk').onclick=()=>viewHome();
+  const keep=()=>LS.set('kp_smk',{no,sec,from,to});
+  app.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{no=+b.dataset.no;keep();draw()});
+  app.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{sec=b.dataset.sec;keep();draw()});
+  app.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{[from,to]=b.dataset.rg.split('-').map(Number);keep();draw()});
+  const rd=()=>{const a=Math.max(1,Math.min(50,+$('#smf').value||1)),b=Math.max(a,Math.min(50,+$('#smt').value||a));from=a;to=b;keep();draw()};$('#smf').onchange=rd;$('#smt').onchange=rd;
+  $('#smgo').onclick=async()=>{const blocks=await mockItems(tr,no,from,to,sec);if(!blocks.length){toast("Bu oraliqda savol topilmadi");return}sfx.pop();runSelfMock({no,sec,from,to},blocks)}};
+ draw()}
+function runSelfMock(c,blocks){
+ const ans={},t0=Date.now(),listen=c.sec==='l',total=blocks.reduce((x,B)=>x+B.qs.length,0);let ai=0,done=false,tick=null,curEnt=null;
+ const lab=i=>{const B=blocks[i];return `${c.no}회 · ${B.qs[0].n}${B.qs.length>1?'–'+B.qs[B.qs.length-1].n:''}-savollar`};
+ app.innerHTML=topBar(`Mock · ${c.no}회 · ${listen?'듣기':'읽기'} ${c.from}–${c.to}`,true)+`<div class="wrap exam mkw">
+  <div class="smkbar">${listen?audioHtml(blocks[0].E.audio,lab(0)):''}<div class="smkst"><span>Belgilangan: <span id="smn">0</span> / ${total}</span><span id="smtm">0:00</span></div></div>
+  <div id="res"></div>
+  ${blocks.map((B,i)=>mockBlockHtml(B,ans,false).replace('<div class="mkh">',`<div class="mkh" data-bi="${i}">`).replace(/(<div class="mkh"[^>]*>.*?<\/span>)/s,listen?`$1<button class="mkjump" data-jb="${i}">▶ Audio</button>`:'$1')).join('')}
+  <div id="after"></div></div><div class="foot"><div class="in" id="ft"><button class="btn gold full" id="ck">Tekshirish</button></div></div>`;
+ bindSound();
+ const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');tick=setInterval(()=>{const e=$('#smtm');if(!e){clearInterval(tick);return}if(!done)e.textContent=mm(Math.round((Date.now()-t0)/1000))},1000);
+ const quit=()=>{clearInterval(tick);stopAudio();viewSelfMock()};
+ $('#bk').onclick=async()=>{if(!done&&Object.keys(ans).length&&!await confirmBox("Mock testdan chiqasizmi? Belgilaganlaringiz saqlanmaydi."))return;quit()};
+ app.querySelectorAll('.qimg').forEach(im=>{im.onclick=()=>zoomImg(im.getAttribute('src'))});
+ if(listen){bindAudio();const au=$('#au');
+  const load=(i,play)=>{ai=i;au.src=blocks[i].E.audio;const l=app.querySelector('.smkbar .lbl');if(l)l.textContent=lab(i);if(play)au.play().catch(()=>{});const h=app.querySelector(`[data-bi="${i}"]`);if(h)h.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
+  au.addEventListener('ended',()=>{if(!done&&ai+1<blocks.length)load(ai+1,true)});
+  app.querySelectorAll('[data-jb]').forEach(b=>b.onclick=()=>{sfx.pop();load(+b.dataset.jb,true)})}
+ app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(done)return;const n=+b.dataset.q;ans[n]=+b.dataset.k;b.closest('.chs').querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));sfx.pop();$('#smn').textContent=Object.keys(ans).length});
+ $('#ck').onclick=async()=>{const left=total-Object.keys(ans).length;if(left&&!await confirmBox(`${left} ta savol belgilanmagan. Baribir tekshiraymi?`))return;
+  done=true;clearInterval(tick);stopAudio();const d=Math.round((Date.now()-t0)/1000),sc=mockScore(blocks,ans);
+  const rows=[];blocks.forEach(B=>B.qs.forEach(q=>rows.push([q.n,ans[q.n]||0,q.a,q.pt||0,B.X.id])));
+  const id='self_'+Date.now(),rec={no:c.no,sec:c.sec,from:c.from,to:c.to,at:Date.now(),tr:S.acc.track,ans:Object.assign({},ans),sc,d,ty:{}};
+  blocks.forEach(B=>{const a=rec.ty[B.X.id]=rec.ty[B.X.id]||[0,0];B.qs.forEach(q=>{a[1]++;if(ans[q.n]===q.a)a[0]++});B.qs.forEach(q=>{if(ans[q.n]&&ans[q.n]!==q.a)xqAdd(S.acc.track,B.X.id,B.E.no,q.n)})});
+  let eg=0;if(!S.preview){S.prog.mock=S.prog.mock||{};S.prog.mock[id]=rec;blocks.forEach(B=>B.qs.forEach(q=>{const my=ans[q.n];eg+=my===q.a?award(QPTS.q):my?award(-1):0}));rec.pts=eg;
+   const L=S.prog.t6=Array.isArray(S.prog.t6)?S.prog.t6:[];const ent={t:Date.now(),mk:1,x:'mock',no:c.no,sec:c.sec,from:c.from,to:c.to,d,a:rows};L.push(ent);if(L.length>T6_MAX)L.splice(0,L.length-T6_MAX);bumpStreak();save();
+   curEnt=ent}
+  app.querySelectorAll('.mkb').forEach((el,i)=>{el.outerHTML=mockBlockHtml(blocks[i],ans,true)});
+  const pct=sc.max?sc.pts/sc.max:0;
+  $('#res').innerHTML=`<div class="card res">${pct===1?seal('참 잘했어요'):''}<div class="grow"><div class="sc">${sc.pts} / ${sc.max} <span class="t-s mute" style="font-weight:700">ball</span></div><div class="t-s mute" style="margin-top:6px">${sc.ok} / ${sc.n} ta to'g'ri · ${mm(d)} daqiqa. Yashil — to'g'ri javob, qizil — sizning xato javobingiz.</div>${eg?`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`:''}</div></div>${t6Btn("Mock natijasini Claude'ga tashlash uchun")}`;
+  $('#t6cp').onclick=async()=>{sfx.pop();t6Copy(await t6Text([curEnt||{t:Date.now(),mk:1,x:'mock',no:c.no,sec:c.sec,from:c.from,to:c.to,d,a:rows}],`Mock ${c.no}회 · ${listen?'듣기':'읽기'} ${c.from}–${c.to}`))};
+  $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button><button class="btn grow" id="bs">Mock test</button></div>`;
+  $('#ag').onclick=()=>runSelfMock(c,blocks);$('#bs').onclick=()=>viewSelfMock();
+  if(pct===1){setTimeout(sfx.win,150);confetti()}else if(pct>=.5)sfx.ok();else sfx.bad();
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})};
+}
+
 /* ---------- o'qituvchi: «Mock test» bo'limi ---------- */
 function mkPart(B){const all=B.E.q.filter(q=>q.o&&q.o.length).map(q=>q.n),a=B.qs[0].n,b=B.qs[B.qs.length-1].n,lo=Math.min(...all),hi=Math.max(...all);let t=[];if(lo<a)t.push(`audio ${lo}-savoldan boshlanadi — ${a}-savolgacha oldinga suring`);if(hi>b)t.push(`audioda ${b+1<hi?(b+1)+'–'+hi:hi}-savol${b+1<hi?'lar':''} ham bor — ${b}-savoldan keyin to'xtating`);return t.length?`<span class="mkwarn">⚠ ${t.join('; ')}</span>`:''}
 let mkMix=true,mkTr='topik1',mkSec='l',mkG=null,mkNo=null,mkFrom=1,mkTo=70,mkShow=true,mkTimer=null,mkView=false;
@@ -3301,6 +3362,9 @@ const t6On=()=>!!(S.acc&&S.acc.self&&!S.preview);
 function t6Log(X,E,rec){if(!t6On())return;const L=S.prog.t6=Array.isArray(S.prog.t6)?S.prog.t6:[];L.push(Object.assign({t:Date.now(),x:X.id,no:E.no},rec));if(L.length>T6_MAX)L.splice(0,L.length-T6_MAX)}
 function t6Fmt(e,K){const X=findQT(K,e.x),G=X&&X._g,E=X&&(X.exams||[]).find(z=>z.no===e.no);const nm=X?`${G&&G.ko?G.ko+' ':''}${X.n||''}`:e.x;
  const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;const dt=new Date(e.t),p2=v=>String(v).padStart(2,'0');let o=`■ 제${e.no}회 · ${nm} · ${p2(dt.getDate())}.${p2(dt.getMonth()+1)} ${p2(dt.getHours())}:${p2(dt.getMinutes())}`;
+ if(e.mk){const R=e.a||[],sc=R.reduce((x,r)=>x+(r[1]===r[2]?r[3]:0),0),mx=R.reduce((x,r)=>x+r[3],0),ok=R.filter(r=>r[1]===r[2]).length;
+  o=`■ 제${e.no}회 · MOCK ${e.sec==='r'?'읽기':'듣기'} ${e.from}–${e.to} · ${p2(dt.getDate())}.${p2(dt.getMonth()+1)} ${p2(dt.getHours())}:${p2(dt.getMinutes())} · ${sc}/${mx} ball (${ok}/${R.length})${e.d?' · '+mm(e.d):''}\n`;
+  R.forEach(([n,my,a,pt,xid])=>{const X2=findQT(K,xid),E2=X2&&(X2.exams||[]).find(z=>z.no===e.no),q=E2&&E2.q.find(z=>z.n===n),ty=q&&q.type?((X2.typeNames||{})[q.type]||q.type):'';o+=`  ${n}: ${my?circ(my):'—'} ${my===a?'✓':'✗ (to\'g\'ri '+circ(a)+')'}${X2?' · '+(X2.ko||X2.n||''):''}${my!==a&&ty?' · '+ty:''}\n`});return o}
  if(e.w){o+=' · yozish\n';Object.keys(e.w).sort().forEach(k=>{const v=(e.w[k]||'').trim();if(!v)return;const [n,pi]=k.split('-'),q=E&&E.q.find(z=>String(z.n)===n),pl=q&&q.parts&&q.parts[+pi]?' '+q.parts[+pi]:'';o+=`  ${n}${pl}: ${v.replace(/\s*\n\s*/g,' / ')}\n`});return o}
  const A=e.a||[],sc=A.reduce((x,r)=>x+(r[1]===r[2]?r[3]:0),0),mx=A.reduce((x,r)=>x+r[3],0),ok=A.filter(r=>r[1]===r[2]).length;
  o+=` · ${sc}/${mx} ball (${ok}/${A.length})${e.d?' · '+mm(e.d):''}\n`;
