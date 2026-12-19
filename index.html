@@ -850,6 +850,7 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .t6go{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;text-align:left;border:0;border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(135deg,#1b1f3a,#3a2a6e);box-shadow:0 8px 22px rgba(40,30,90,.3)}
 .t6go b{display:block;font-size:22px;font-weight:900}.t6go span span,.t6ban span span{display:block;font-size:13px;opacity:.85;margin-top:3px;line-height:1.35}
 .t6k{flex:none;width:56px;height:56px;border-radius:16px;background:#d4a93c;color:#2a1d00;display:grid;place-items:center;font-weight:900;font-size:18px}.t6a{font-size:30px;font-weight:300;opacity:.8}
+.t6cp{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;cursor:pointer;margin:14px 0 0;padding:18px;border:0;border-radius:18px;color:#1b1f3a;background:linear-gradient(135deg,#f3d27a,#d9a640);box-shadow:0 8px 22px rgba(160,115,30,.3)}.t6cp b{display:block;font-size:20px;font-weight:900}.t6cp span span{display:block;font-size:13px;opacity:.85;margin-top:3px;line-height:1.35}.t6cp .t6ci{font-size:30px;line-height:1}.t6seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.t6seg button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.t6seg button.on{background:#1b1f3a;color:#fff;border-color:#1b1f3a}
 .t6ban{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 16px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#1b1f3a,#3a2a6e)}.t6ban b{display:block;font-size:20px;font-weight:900}
 </style>
 <style>
@@ -1899,7 +1900,7 @@ function runWarm(X){
 async function viewExam(id,no){
  const K=await loadKurs(S.acc.track),X=findQT(K,id),E0=X.exams.find(e=>e.no===no);if(X.kind==='write')return viewWrite(X,no);if(E0&&!exOpen(tp(S.prog,S.acc.track),X,E0))return viewSection(id,'mashq');if(X.sheet&&!(E0&&E0.q[0]&&E0.q[0].o))return viewSheet(X,no);
  const G=X._g,E=X.exams.find(e=>e.no===no),idx=X.exams.indexOf(E),nx=X.exams[idx+1],max=exMax(E),listen=X.kind==='listen';
- const ans={};let done=false;
+ const ans={};let done=false;const t0=Date.now();
  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exLbN(X,no)} · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
   <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`${exLbN(X,no)} · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
   ${E.text||E.img?`<div class="card qpass"><div class="t-s mute" style="font-weight:700;margin-bottom:8px">${E.q.map(q=>q.n).join('–')}-savollar uchun matn</div>${[].concat(E.img||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="Matn">`).join('')}${E.text?`<div class="passage">${passHtml(E.text)}</div>`:''}</div>`:''}
@@ -1920,6 +1921,7 @@ async function viewExam(id,no){
   if(X.sheet&&X.pdf)after+=`<div class="card shint" style="margin-top:14px"><div class="grow"><b>Izoh${listen?' va suhbat matni':''}</b><div class="t-s mute">Har bir savolning izohi kitobchaning oxirida, «Javoblar» bo'limida.</div></div><button class="btn line sm" id="opx">${IC.book} Kitobcha</button></div>`;
   if(used.size)after+=`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Tuzoq turlari</div><div class="legend">${[...used].map(k=>`<div><b>${esc(k)}</b> — ${esc(X.traps[k]||'')}</div>`).join('')}</div></div>`;
   if(listen&&E.script)after+=`<div class="card" style="margin-top:14px"><div class="sect-t"><i></i>Intervyu matni</div><div class="t-s mute" style="margin-bottom:6px">${esc(E.guest||'')} · Q — savol beruvchi, A — mehmon</div><div class="script">${E.script.map(l=>`<div class="ln"><span class="who ${l[0]==='A'?'a':''}">${esc(l[0])}</span><span class="ko" style="font-weight:600">${esc(l[1])}</span></div>`).join('')}</div>${E.sum?`<p class="uzt" style="font-style:italic;color:var(--ink2);margin:12px 0 0">${esc(E.sum)}</p>`:''}${E.tl?`<div class="tl3">${['Oldin','Hozir','Keyin'].map((h,k)=>`<div><b>${h.toUpperCase()}</b><span class="ko" style="font-weight:600">${esc(E.tl[k]||'—')}</span></div>`).join('')}</div>`:''}</div>`;
+  if(t6On()){const rec={d:Math.round((Date.now()-t0)/1000),a:E.q.map(q=>[q.n,ans[q.n]||0,q.a,q.pt])};t6Log(X,E,rec);$('#res').insertAdjacentHTML('beforeend',t6Btn("Shu natijani Claude'ga tashlash uchun"));$('#t6cp').onclick=async()=>{sfx.pop();t6Copy(await t6Text([Object.assign({t:Date.now(),x:X.id,no:E.no},rec)],exLbN(X,no)+' · '+G.ko+' '+X.n))}}
   $('#after').innerHTML=after;const opx=$('#opx');if(opx)opx.onclick=()=>openPdf(X.pdf,`${G.ko} ${X.n} · ${X.ko}`);
   $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   $('#ag').onclick=()=>{stopAudio();viewExam(id,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewExam(id,nx.no)};else $('#bs').onclick=leave;
@@ -1955,6 +1957,7 @@ function viewWrite(X,no){
    box.innerHTML=`<div class="expl ok"><b>Namunaviy javob (모범 답안)</b>${(q.ans||[]).map((a,k)=>`<div class="ko wans">${q.parts&&q.parts[k]?`<b>${esc(q.parts[k])}</b> `:''}${esc(a)}</div>`).join('')}${[].concat(q.ansImg||[]).map(u=>`<img class="qimg" src="${esc(u)}" alt="Namunaviy javob">`).join('')}${q.tip?`<div class="t-s" style="margin-top:8px">${esc(q.tip)}</div>`:''}</div>`});
   app.querySelectorAll('.expl .qimg').forEach(im=>{im.onclick=()=>zoomImg(im.getAttribute('src'))});
   $('#res').innerHTML=`<div class="card res"><div class="grow"><div class="t-h">O'zingizni tekshiring</div><div class="mute t-s" style="margin-top:6px">Yozganingizni namunaviy javob bilan solishtiring: grammatika, so'z tanlash va uslub (-ㅂ니다/-다). Javob bir xil bo'lishi shart emas — ma'nosi va shakli to'g'ri bo'lsa yetarli.</div></div></div>`;
+  if(t6On()){const rec={w:Object.assign({},w)};t6Log(X,E,rec);$('#res').insertAdjacentHTML('beforeend',t6Btn("Yozganingizni Claude'ga tekshirtirish uchun"));$('#t6cp').onclick=async()=>{sfx.pop();t6Copy(await t6Text([Object.assign({t:Date.now(),x:X.id,no:E.no},rec)],exLbN(X,no)+' · '+G.ko+' '+X.n))}}
   if(!S.preview){const pr=qp[no]||{},was=exPass(qp,E);qp[no]=Object.assign(pr,{best:max,last:max,n:(pr.n||0)+1,t:Date.now(),w});if(!was)award(BONUS.exam);bumpStreak();save()}
   $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta yozish</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   $('#ag').onclick=()=>{for(const k in w)delete w[k];persist();viewWrite(X,no)};if(nx)$('#nx').onclick=()=>viewWrite(X,nx.no);else $('#bs').onclick=leave;sfx.ok();
@@ -1965,7 +1968,7 @@ function viewWrite(X,no){
 /* answer sheet for sections whose questions live in the guide PDF */
 function viewSheet(X,no){
  const G=X._g,E=X.exams.find(e=>e.no===no),idx=X.exams.indexOf(E),nx=X.exams[idx+1],max=exMax(E),listen=X.kind==='listen',id=X.id;
- const ans={};let done=false;
+ const ans={};let done=false;const t0=Date.now();
  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Orqaga">${IC.back}</button><div class="grow" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${exLbN(X,no)} · ${esc(G.ko)} ${esc(X.n)}</div><span id="scp"></span></div>
   <div class="exam">${listen?`<div class="stk">${audioHtml(E.audio,`${exLbN(X,no)} · ${G.ko} ${X.n}`)}</div>`:''}<div id="res"></div>
   <div class="card shint"><div class="grow"><b>Savollar kitobchada</b><div class="t-s mute">${listen?'Audioni yoqing va':'Matnni o\'qing va'} «Mashqlar» bo'limidagi ${exLbN(X,no)} savollarini kuzating.</div></div><button class="btn line sm" id="op">${IC.book} Kitobcha</button></div>
@@ -1983,6 +1986,7 @@ function viewSheet(X,no){
   $('#scp').innerHTML=`<span class="pill ${full?'ok':'g'}">${score}/${max}</span>`;
   $('#res').innerHTML=`<div class="card res">${full?seal('참 잘했어요'):`<div class="sad">${IC.again.replace('class="ic"','style="width:30px;height:30px"')}</div>`}<div class="grow"><div class="sc">${score} / ${max} <span class="t-s mute" style="font-weight:700">ball</span></div><div class="mute t-s" style="margin-top:6px">${right} / ${E.q.length} to'g'ri. ${full?"Barakalla!":"Xato javoblarning izohini kitobchaning oxiridagi «Javoblar» bo'limidan o'qing."}</div></div></div>`;
   $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
+  if(t6On()){const rec={d:Math.round((Date.now()-t0)/1000),a:E.q.map(q=>[q.n,ans[q.n]||0,q.a,q.pt])};t6Log(X,E,rec);$('#res').insertAdjacentHTML('beforeend',t6Btn("Shu natijani Claude'ga tashlash uchun"));$('#t6cp').onclick=async()=>{sfx.pop();t6Copy(await t6Text([Object.assign({t:Date.now(),x:X.id,no:E.no},rec)],exLbN(X,no)+' · '+G.ko+' '+X.n))}}
   $('#ag').onclick=()=>{stopAudio();viewSheet(X,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewSheet(X,nx.no)};else $('#bs').onclick=leave;
   let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),wd=qtDone(t,X),C=wkCtx('ex:'+S.acc.track+':'+id+':'+no,CTX.exam);E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wd&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;xqExam(X,E,ans);planMark('qt');bumpStreak();save();
    if(eg)$('#res .res .grow').insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`)}
@@ -3290,6 +3294,23 @@ function xqAdd(tr,x,no,n){if(S.preview||!S.acc)return;const T=xqT(tr),k=xqKey(x,
 function xqDel(tr,k){const T=xqT(tr);delete T[k]}
 const xqDue=tr=>{const T=xqT(tr||S.acc.track),d=dayN();return Object.keys(T).filter(k=>T[k][0]<=d).sort((a,b)=>T[a][2]-T[b][2])};
 function xqExam(X,E,ans){if(S.preview)return;const tr=S.acc.track;E.q.forEach(q=>{if(!q.o)return;const k=xqKey(X.id,E.no,q.n);if(ans[q.n]!==q.a)xqAdd(tr,X.id,E.no,q.n);else xqDel(tr,k)})}
+
+/* ---------- 토픽 6급: Claude uchun hisobot (faqat ustozning shaxsiy oynasi) ---------- */
+const T6_MAX=400;
+const t6On=()=>!!(S.acc&&S.acc.self&&!S.preview);
+function t6Log(X,E,rec){if(!t6On())return;const L=S.prog.t6=Array.isArray(S.prog.t6)?S.prog.t6:[];L.push(Object.assign({t:Date.now(),x:X.id,no:E.no},rec));if(L.length>T6_MAX)L.splice(0,L.length-T6_MAX)}
+function t6Fmt(e,K){const X=findQT(K,e.x),G=X&&X._g,E=X&&(X.exams||[]).find(z=>z.no===e.no);const nm=X?`${G&&G.ko?G.ko+' ':''}${X.n||''}`:e.x;
+ const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;const dt=new Date(e.t),p2=v=>String(v).padStart(2,'0');let o=`■ 제${e.no}회 · ${nm} · ${p2(dt.getDate())}.${p2(dt.getMonth()+1)} ${p2(dt.getHours())}:${p2(dt.getMinutes())}`;
+ if(e.w){o+=' · yozish\n';Object.keys(e.w).sort().forEach(k=>{const v=(e.w[k]||'').trim();if(!v)return;const [n,pi]=k.split('-'),q=E&&E.q.find(z=>String(z.n)===n),pl=q&&q.parts&&q.parts[+pi]?' '+q.parts[+pi]:'';o+=`  ${n}${pl}: ${v.replace(/\s*\n\s*/g,' / ')}\n`});return o}
+ const A=e.a||[],sc=A.reduce((x,r)=>x+(r[1]===r[2]?r[3]:0),0),mx=A.reduce((x,r)=>x+r[3],0),ok=A.filter(r=>r[1]===r[2]).length;
+ o+=` · ${sc}/${mx} ball (${ok}/${A.length})${e.d?' · '+mm(e.d):''}\n`;
+ A.forEach(([n,my,a])=>{const q=E&&E.q.find(z=>z.n===n),ty=q&&q.type?((X.typeNames||{})[q.type]||q.type):'';o+=`  ${n}: ${my?circ(my):'—'} ${my===a?'✓':'✗ (to\'g\'ri '+circ(a)+')'}${my!==a&&ty?' · '+ty:''}\n`});return o}
+async function t6Text(list,title){const K=await loadKurs(S.acc.track);const g=S.prog.goal||{},gd=goalDays();
+ let o=`TOPIK 6 hisobot · ${title}\n${g.lv?'Maqsad: '+g.lv:''}${gd!=null?` · imtihongacha ${gd} kun`:''}\n\n`;o+=list.map(e=>t6Fmt(e,K)).join('\n');return o.trim()+'\n'}
+async function t6Copy(text){try{await navigator.clipboard.writeText(text);toast("Nusxalandi — endi Claude'ga tashlang");return true}catch(e){}
+ const m=modal(`<div class="t-h" style="font-size:18px">Hisobot</div><p class="t-s mute" style="margin:6px 0 10px">Avtomatik nusxalab bo'lmadi. Matnni belgilab nusxalang.</p><textarea readonly style="width:100%;min-height:240px;font-size:13px">${esc(text)}</textarea><button class="btn full" id="t6x" style="margin-top:10px">Yopish</button>`);
+ const ta=m.el.querySelector('textarea');ta.focus();ta.select();m.el.querySelector('#t6x').onclick=m.close;return false}
+function t6Btn(sub){return `<button class="t6cp" id="t6cp"><span class="t6ci">📋</span><span class="grow"><b>Natijani nusxalash</b><span>${esc(sub)}</span></span></button>`}
 /* ---------- reja ---------- */
 function planGet(){const d=today();let p=S.prog.plan;if(!p||p.d!==d)p=S.prog.plan={d,f:{}};p.f=p.f||{};return p}
 function planMark(k){if(S.preview||!S.acc||S.acc.teacher)return;planGet().f[k]=1}
@@ -3471,7 +3492,12 @@ async function viewStats(){
    ${[...new Set(TS.map(x=>x.G))].map(G=>`<div class="card"><div class="t-h" style="font-size:18px">${esc(G.ko||'')} ${esc(G.uz||G.n||'')}</div><div class="tsl">${TS.filter(x=>x.G===G).map(row).join('')}</div></div>`).join('')}`}
  const badges=`<div class="card"><div class="t-h" style="font-size:18px">Nishonlarim · ${BADGES.filter(b=>got[b[0]]).length}/${BADGES.length}</div><div class="bdgw">${BADGES.map(b=>`<div class="bdg ${got[b[0]]?'on':''}" title="${esc(b[3])}"><span>${b[1]}</span><b>${esc(b[2])}</b><em>${got[b[0]]?fmtDate(got[b[0]]).split(' ')[0]:esc(b[3])}</em></div>`).join('')}</div></div>`;
  const sum=`<div class="card ssum"><div><b>${st.score}</b><span>ball</span></div><div><b>${st.words}</b><span>so'z</span></div><div><b>${c.sn}</b><span>kun streak</span></div><div><b>${c.pc}</b><span>reja bajarildi</span></div></div>`;
- app.querySelector('.wrap').innerHTML=sum+goalHtml+chart+types+badges;
+ const t6c=t6On()?`<div class="card"><div class="t-h" style="font-size:18px">Claude uchun hisobot</div><p class="t-s mute" style="margin:4px 0 0">Har bir savolga bergan javobingiz, to'g'ri javob, vaqt va yozganlaringiz nusxalanadi.</p><div class="t6seg">${[['d','Bugun'],['w','7 kun'],['a','Hammasi']].map(([k,l],i)=>`<button data-t6r="${k}" class="${i?'':'on'}">${l}</button>`).join('')}</div>${t6Btn('')}</div>`:'';
+ app.querySelector('.wrap').innerHTML=t6c+sum+goalHtml+chart+types+badges;
+ if(t6On()){let rg='d';const L=()=>{const all=Array.isArray(S.prog.t6)?S.prog.t6:[],d0=new Date();d0.setHours(0,0,0,0);const from=rg==='d'?d0.getTime():rg==='w'?Date.now()-7*864e5:0;return all.filter(e=>e.t>=from)};
+  const upd=()=>{const n=L().length;app.querySelector('#t6cp .grow span').textContent=n?`${n} ta natija · bosing va Claude'ga tashlang`:"Bu davrda hali natija yo'q";app.querySelectorAll('[data-t6r]').forEach(b=>b.classList.toggle('on',b.dataset.t6r===rg))};
+  app.querySelectorAll('[data-t6r]').forEach(b=>b.onclick=()=>{rg=b.dataset.t6r;upd()});upd();
+  $('#t6cp').onclick=async()=>{const l=L();if(!l.length){toast("Bu davrda hali natija yo'q");return}sfx.pop();t6Copy(await t6Text(l,{d:'bugun',w:'oxirgi 7 kun',a:'hammasi'}[rg]))}}
  app.querySelectorAll('[data-glv]').forEach(b=>b.onclick=()=>{sfx.pop();const G2=S.prog.goal=S.prog.goal||{};G2.lv=b.dataset.glv;save();viewStats()});
  const dt=$('#gdt');if(dt)dt.onchange=()=>{const G2=S.prog.goal=S.prog.goal||{};G2.date=dt.value||'';save();viewStats()};
  app.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{sfx.pop();viewSection(b.dataset.ts,'mashq',viewStats)});
