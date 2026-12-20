@@ -1,5 +1,5 @@
 /* Koreys tili platformasi — service worker v2: bir marta ochilgan narsa telefonda saqlanadi, keyingi safar internetsiz ham tez ochiladi */
-const V='kp-v2',AU='kp-media-v1';
+const V='kp-v3',AU='kp-media-v1';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==AU).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const put=(name,req,res)=>caches.open(name).then(c=>c.put(req,res)).catch(()=>{});
