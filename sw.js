@@ -5,8 +5,12 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 const put=(name,req,res)=>caches.open(name).then(c=>c.put(req,res)).catch(()=>{});
 async function notify(){await new Promise(r=>setTimeout(r,2500));const cs=await self.clients.matchAll({type:'window'});cs.forEach(c=>c.postMessage({t:'upd'}))}
 /* sahifa va ma'lumot fayllari: avval telefondagi nusxa (tez), orqada internetdan yangilanadi */
+/* versiya: index.html ichidagi <meta name="app-ver" content="YYYYMMDDhhmm">. O'quvchi qancha vaqt kirmagan bo'lsa ham, faqat ENG OXIRGI versiya bir marta yuklanadi;
+   eski nusxa (serverning boshqa nuqtasidan kelgan) hech qachon yangisining ustiga yozilmaydi va qayta-qayta «yangilanish» chiqmaydi */
+const verOf=t=>{const m=/name="app-ver" content="(\d+)"/.exec(t);return m?+m[1]:0};
 function swr(e,r){e.respondWith((async()=>{const c=await caches.open(V),hit=await c.match(r,{ignoreSearch:r.mode==='navigate'}),old=hit&&r.mode==='navigate'?hit.clone():null;
- const net=fetch(r,{cache:'no-cache'}).then(async res=>{if(res&&res.ok){if(old){try{const [a,b]=await Promise.all([old.text(),res.clone().text()]);if(a!==b)await notify()}catch(x){}}await c.put(r,res.clone())}return res}).catch(()=>null);
+ const net=fetch(r,{cache:'no-cache'}).then(async res=>{if(res&&res.ok){if(old){try{const [a,b]=await Promise.all([old.text(),res.clone().text()]);const va=verOf(a),vb=verOf(b);
+    if(va&&vb){if(vb<va)return res;if(vb>va){await c.put(r,res.clone());await notify();return res}}else if(a!==b){await c.put(r,res.clone());await notify();return res}}catch(x){}}await c.put(r,res.clone())}return res}).catch(()=>null);
  if(hit){e.waitUntil(net);return hit}
  const res=await net;if(res)return res;return (await c.match('./'))||(await c.match('index.html'))||Response.error()})())}
 /* audio va PDF: birinchi marta internetdan, keyin telefondan (audio uchun «Range» so'rovlari ham qo'llanadi) */
