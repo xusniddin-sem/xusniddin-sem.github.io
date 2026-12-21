@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="202612211755">
+<meta name="app-ver" content="202612211817">
 <meta name="theme-color" content="#151318">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -884,6 +884,17 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 #nbar .npill em{font-style:normal}#nbar.slow .npill{background:#a3324a}
 .nspin{width:14px;height:14px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:nspin .7s linear infinite}@keyframes nspin{to{transform:rotate(360deg)}}
 .tapd{opacity:.55!important;transform:scale(.97);transition:opacity .1s,transform .1s}
+.tkh2{background:linear-gradient(125deg,#7d2533,#c9504f,#d9785a,#a8364a);color:#fff;border:0;padding:16px 18px}.tkh2 .tkbar{margin-bottom:0}
+.tkc{background:#fff;border:2px solid #f1c9c2;border-left:6px solid #c9504f;padding:14px 16px;overflow:hidden;transition:height .5s ease,opacity .5s ease,margin .5s ease,padding .5s ease}
+.tkc.late{border-color:#f0b3b3;border-left-color:#8c1f2b;background:#fff7f6}.tkc.fresh{border-color:#9fd3b9;border-left-color:#1f8f6a;background:#f1faf5}
+.tkc.gone{height:0!important;opacity:0;margin-top:0!important;margin-bottom:0!important;padding-top:0;padding-bottom:0;border-width:0}
+.tkc-h{display:flex;align-items:center;gap:12px}.tkc-i{width:44px;height:44px;border-radius:13px;background:#fbe4df;display:grid;place-items:center;font-size:22px;flex:none}.tkc.fresh .tkc-i{background:#1f8f6a;color:#fff;font-weight:900}
+.tkc-h b{display:block;font-size:17px;line-height:1.25}.tkc-h .grow>span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.tkc-h .grow>.tkc-d{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:#a3324a;background:#fdecea;border-radius:99px;padding:3px 9px}.tkc.late .tkc-d{background:#8c1f2b;color:#fff}.tkc.fresh .tkc-d{background:#1f8f6a;color:#fff}
+.tkc-bar{height:10px;border-radius:6px;background:#f3e3df;margin:12px 0 6px;overflow:hidden}.tkc-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4a93c,#e9c25a);border-radius:6px;transition:width 1s ease}.tkc.fresh .tkc-bar i{background:linear-gradient(90deg,#1f8f6a,#3cb38a)}
+.tkc-s{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2)}.tkc-s b{color:#a3324a;font-size:14px}.tkc.fresh .tkc-s b{color:#1f8f6a}
+.tkc-b{display:flex;gap:8px;margin-top:12px}.tkc-b .btn{flex:1;min-height:46px;font-size:16px}.tkc .tkvbs{margin-top:12px;padding:0;grid-template-columns:repeat(3,1fr)}.tkc+.tkc,.tkh2+.tkc{margin-top:10px}
+.tkall{display:flex;align-items:center;gap:14px;background:linear-gradient(125deg,#1a5c4c,#2f8f74);color:#fff;border:0;padding:16px 18px}.tkall>span{font-size:30px}.tkall b{font-size:17px}
 .srkb{margin-bottom:10px;background:linear-gradient(135deg,#1c7c60,#145c47);color:#fff;font-size:16px;font-weight:800;min-height:50px}
 .srk-tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}.srk-th,.srk-td{display:flex;align-items:center;gap:6px;padding:9px 12px}.srk-th{background:var(--goldbg);font-size:12px;font-weight:800;color:var(--ink2);line-height:1.15}.srk-td{border-top:1px solid var(--line);font-size:14px}
 .srk-th>span:not(.grow),.srk-td>span:not(.grow){width:42px;text-align:center;flex:none;font-weight:800}.srk-td .grow b{display:block}.srk-td em{display:block;font-style:normal;font-size:11.5px;color:var(--red);font-weight:700}.srk-td span.g{color:#b0741c;font-size:16px}
@@ -4285,7 +4296,7 @@ const tkKey=gid=>'task_'+(gid||'none');let TK_CUR=null,tkG=null,tkDraft=null;
 async function tkLoad(gid){try{return (await Store.B.get('settings',tkKey(gid)))||{L:[]}}catch(e){return{L:[]}}}
 const tkActive=T=>{const d=pD(T.due);d.setDate(d.getDate()+3);return d>=new Date(new Date().toDateString())};
 function tkLabel(it){const n=it.n||0;if(it.per){const k=Object.keys(it.per).length;return `${{voc:"Lug'at: so'zlarni yodlash",self:"O'zini tekshirish",rev:"So'z yodlash",learn:"Lug'at yodlash"}[it.t]||''} · har bir o'quvchiga alohida (${k} kishi)`}switch(it.t){
- case'voc':return `${it.f}–${it.to}-so'zlarni yodlang: darslar, o'zini tekshirish va takrorlash`;
+ case'voc':return `${it.f}–${it.to}-so'zlarni yodlang: darslar, o'zini tekshirish va so'z yodlash`;
  case'self':return `${it.f}–${it.to}-so'zlar bo'yicha o'zingizni tekshiring`;
  case'rev':return `${it.f}–${it.to}-so'zlarni yodlang (kartochkalar)`;
  case'learn':return it.u1===it.u2?`${it.u1}-bo'lim so'zlarini yodlang (bo'lim testidan o'ting)`:`${it.u1}–${it.u2}-bo'limlar so'zlarini yodlang (bo'lim testlaridan o'ting)`;
@@ -4320,17 +4331,45 @@ async function tkGo(T,it,i,sub){sfx.pop();const tr=S.acc.track;
  tkMark(T,i)}
 function tkMark(T,i){if(S.preview){toast("Ko'rish rejimida belgilanmaydi");return}const k=S.prog.tk=S.prog.tk||{},e=k[T.id]=k[T.id]||{};if(e[i])delete e[i];else e[i]={at:Date.now(),s:1};save();sfx.ok();viewHome()}
 async function taskHome(box){if(!box||!S.acc||!S.acc.group||S.acc.teacher)return;const D=await tkLoad(S.acc.group);if(!document.body.contains(box))return;
- const L=(D.L||[]).filter(T=>tkActive(T)&&(!T.track||T.track===S.acc.track)&&tkFor(T,S.acc.login).length).sort((a,b)=>b.at-a.at);if(!L.length){box.innerHTML=`<div class="card tkempty"><span>📋</span><div><b>Keyingi darsgacha qiladigan ishlar</b><div class="t-s mute">Ustoz hali topshiriq bermadi. Topshiriq berilganda shu yerda chiqadi — uni bajarsangiz ball 2 barobar.</div></div></div>`;return}
- const ms=S.preview?null:await msgLoad(S.acc.login).catch(()=>null);const rows=[];
- for(const T of L){const F=tkFor(T,S.acc.login),st=[];for(const x of F)st.push(await tkStatus(T,x.it,x.i,S.prog,ms));rows.push({T,F,st})}
+ /* faqat muddati o'tmagan topshiriqlar: muddat kunidagi dars tugashi bilan (vaqt bo'lmasa — kun oxirida) topshiriq o'quvchidan olib tashlanadi */
+ const nowT=Date.now();
+ const L0=(D.L||[]).filter(T=>(!T.track||T.track===S.acc.track)&&tkFor(T,S.acc.login).length&&tkEnd(T)>nowT);
+ const empty=()=>{box.innerHTML=`<div class="card tkempty"><span>📋</span><div><b>Keyingi darsgacha qiladigan ishlar</b><div class="t-s mute">Ustoz hali topshiriq bermadi. Topshiriq berilganda shu yerda chiqadi — uni bajarsangiz ball 2 barobar.</div></div></div>`};
+ if(!L0.length)return empty();
+ const ms=S.preview?null:await msgLoad(S.acc.login).catch(()=>null);const I=[];const today0=new Date(new Date().toDateString());
+ for(const T of L0){const F=tkFor(T,S.acc.login);for(const x of F){const st=await tkStatus(T,x.it,x.i,S.prog,ms);I.push({T,it:x.it,i:x.i,s:st,pct:tkPct(x.it,st),key:T.id+':'+x.i,late:pD(T.due)<today0&&!st.done,act:tkActive(T)})}}
  if(!document.body.contains(box))return;
- box.innerHTML=rows.map(({T,F,st})=>{const dn=st.filter(x=>x.done).length,all=F.length,due=pD(T.due),late=due<new Date(new Date().toDateString())&&dn<all;
-  return `<div class="card tkh ${dn===all?'done':''}"><div class="tkh-h"><span class="tkh-i">📋</span><div class="grow"><div class="tkh-t">${dn===all?'Topshiriqlar bajarildi! 🎉':'Keyingi darsgacha qiladigan ishlaringiz'}</div><div class="tkh-s">${late?'⚠ Muddat o\'tdi · ':''}${dLab(due)} gacha · ${dn}/${all} bajarildi · <b>ball 2 barobar</b></div></div></div><div class="tkbar"><i style="width:${dn/all*100}%"></i></div>
-  ${F.map(({it,i},j)=>{const s=st[j];if(it.t==='voc')return tkVocRow(T,it,i,s);const man=it.t==='media'||it.t==='mock'||it.t==='text';return `<div class="tki ${s.done?'ok':''}"><span class="tki-c">${s.done?'✓':TK_T[it.t][0]}</span><span class="grow"><b>${TK_T[it.t][1]}</b><span class="tki-l">${tkLabel(it)}${s.txt?` · <em>${esc(s.txt)}</em>`:''}</span></span>${man?`<button class="btn ${s.done?'line':'jade'} sm" data-tkm="${T.id}|${i}">${s.done?'Bekor':'Bajardim'}</button>${it.t==='media'?`<button class="btn sm" data-tkg="${T.id}|${i}">Ochish</button>`:''}`:s.done&&it.t!=='self'&&it.t!=='rev'?'':`<button class="btn ${s.done?'line':'gold'} sm" data-tkg="${T.id}|${i}">${s.done?'Yana':'Boshlash'}</button>`}</div>`}).join('')}</div>`}).join('');
- const find=v=>{const [id,i]=v.split('|');const T=L.find(x=>x.id===id);return[T,+i]};
+ const sk='tkdn_'+S.acc.login,seen=S.preview?{}:LS.get(sk,{});
+ const pend=I.filter(x=>!x.s.done).sort((a,b)=>pD(a.T.due)-pD(b.T.due)||a.T.at-b.T.at||a.i-b.i);
+ const fresh=I.filter(x=>x.s.done&&!seen[x.key]&&x.act);
+ const cur=I.filter(x=>x.act),cd=cur.filter(x=>x.s.done).length;
+ if(!pend.length&&!fresh.length){if(!cur.length)return empty();
+  box.innerHTML=`<div class="card tkall"><span>🎉</span><div class="grow"><b>Hamma topshiriqlar bajarildi!</b><div class="t-s">${cd} ta ish bajarildi · keyingi topshiriqni ustoz darsda beradi</div></div></div>`;return}
+ const tot=cur.length+pend.filter(x=>!x.act).length,dn=cd;
+ const card=(x,fr)=>{const {T,it,i,s}=x,due=pD(T.due),man=it.t==='media'||it.t==='mock'||it.t==='text',pc=fr?100:x.pct;
+  const head=it.t==='voc'?`Lug'at: ${it.f}–${it.to}-so'zlar`:TK_T[it.t][1],sub=it.t==='voc'?"Uchala qismini bajaring: darslar, test, yodlash":tkLabel(it);
+  let act='';
+  if(!fr){if(it.t==='voc')act=tkVocRow(T,it,i,s).replace(/^[\s\S]*?<div class="tkvbs">/,'<div class="tkvbs">');
+   else if(man)act=`<div class="tkc-b">${it.t==='media'?`<button class="btn gold" data-tkg="${T.id}|${i}">Ochish</button>`:''}<button class="btn jade" data-tkm="${T.id}|${i}">✓ Bajardim</button></div>`;
+   else act=`<div class="tkc-b"><button class="btn gold full" data-tkg="${T.id}|${i}">${pc>0?'Davom ettirish':'Boshlash'} ›</button></div>`}
+  return `<div class="card tkc ${x.late?'late':''} ${fr?'fresh':''}" data-tkk="${esc(x.key)}"><div class="tkc-h"><span class="tkc-i">${fr?'✓':TK_T[it.t][0]}</span><div class="grow"><b>${esc(head)}</b><span>${sub}</span><span class="tkc-d">${fr?'✓ Bajarildi!':x.late?'⚠ Muddati o\'tgan ('+dLab(due)+' edi)':'📅 '+dLab(due)+(T.end?' · '+T.end:'')+' gacha'}</span></div></div>
+   <div class="tkc-bar"><i style="width:${fr?Math.max(0,x.prev||0):pc}%"></i></div><div class="tkc-s"><span>${fr?'Zo\'r! Bu ish yopildi 🎉':esc(s.txt||(pc?'':'Hali boshlanmagan'))}</span><b>${pc}%</b></div>${act}</div>`};
+ box.innerHTML=`<div class="card tkh2"><div class="tkh-h"><span class="tkh-i">📋</span><div class="grow"><div class="tkh-t">Keyingi darsgacha qiladigan ishlaringiz</div><div class="tkh-s">${pend.length?`<b>${pend.length} ta ish qoldi</b>`:'Hammasi bajarildi'} · ${dn}/${tot} bajarildi · <b>ball 2 barobar</b></div></div></div><div class="tkbar"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>
+  ${fresh.map(x=>card(x,true)).join('')}${pend.map(x=>card(x,false)).join('')}`;
+ /* bajarilgan ish: chiziq to'ladi → "Bajarildi" → kartochka yopilib yo'qoladi */
+ if(fresh.length){requestAnimationFrame(()=>setTimeout(()=>{box.querySelectorAll('.tkc.fresh .tkc-bar i').forEach(e=>e.style.width='100%');try{sfx.win&&sfx.win()}catch(e){}},120));
+  setTimeout(()=>{box.querySelectorAll('.tkc.fresh').forEach(e=>{e.style.height=e.offsetHeight+'px';requestAnimationFrame(()=>e.classList.add('gone'))});if(!S.preview){fresh.forEach(x=>seen[x.key]=Date.now());const ks=Object.keys(seen);if(ks.length>120)ks.sort((p,q)=>seen[p]-seen[q]).slice(0,ks.length-120).forEach(k=>delete seen[k]);LS.set(sk,seen)}
+   setTimeout(()=>{box.querySelectorAll('.tkc.gone').forEach(e=>e.remove());if(!pend.length)taskHome(box)},700)},2200)}
+ const L=L0,find=v=>{const [id,i]=v.split('|');const T=L.find(x=>x.id===id);return[T,+i]};
  box.querySelectorAll('[data-tkg]').forEach(b=>b.onclick=()=>{const [T,i]=find(b.dataset.tkg);const x=tkFor(T,S.acc.login).find(q=>q.i===i);if(x)tkGo(T,x.it,i)});
  tkVocBind(box,L);
  box.querySelectorAll('[data-tkm]').forEach(b=>b.onclick=()=>{const [T,i]=find(b.dataset.tkm);tkMark(T,i)})}
+/* topshiriq tugash vaqti: muddat kuni + dars tugash vaqti (T.end 'HH:MM'), bo'lmasa kun oxiri */
+function tkEnd(T){const d=pD(T.due),m=/^(\d{1,2}):(\d{2})$/.exec(T.end||'');if(m)d.setHours(+m[1],+m[2],0,0);else d.setHours(23,59,59,999);return d.getTime()}
+/* topshiriq bandining bajarilish foizi (kartochka chizig'i uchun) */
+function tkPct(it,s){if(s.done)return 100;const m=/(\d+)\s*\/\s*(\d+)/.exec(s.txt||'');
+ if(it.t==='voc'){const P=s.P||{},U=s.U||[];const parts=[U.length?(s.up||0)/U.length:1,P.t!=null?1:0,P.r!=null?1:0];return Math.round(parts.reduce((a,b)=>a+b,0)/3*100)}
+ if(m&&+m[2])return Math.min(99,Math.round(+m[1]/+m[2]*100));return 0}
 /* ---------- ustoz: topshiriq berish ---------- */
 async function tTask(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yuklanmoqda…</div>`;
  const [accs,G]=await Promise.all([Store.listAccounts(),loadGroupsSafe()]);if(tTab!=='task')return;
@@ -4363,7 +4402,7 @@ async function tTask(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yukl
  c.querySelectorAll('[data-tkx]').forEach(b=>b.onclick=()=>{tkDraft.items.splice(+b.dataset.tkx,1);tTask()});
  $('#tkdue').onchange=e=>{tkDraft.due=e.target.value};c.querySelectorAll('[data-who]').forEach(x=>x.onchange=()=>{const l=x.dataset.who;tkDraft.who=x.checked?[...new Set(tkDraft.who.concat([l]))]:tkDraft.who.filter(q=>q!==l)});
  c.querySelectorAll('[data-tkd]').forEach(b=>b.onclick=async()=>{if(!await confirmBox("Bu topshiriqni o'chirasizmi? O'quvchilarda ham yo'qoladi.","O'chirish",true))return;const D2=await tkLoad(tkG);D2.L=(D2.L||[]).filter(x=>x.id!==b.dataset.tkd);try{await Store.B.set('settings',tkKey(tkG),D2);tTask()}catch(e){toast("O'chirib bo'lmadi")}});
- $('#tksave').onclick=async()=>{if(!tkDraft.items.length)return;if(!tkDraft.who.length){toast("Kamida bitta o'quvchini belgilang");return}const D2=await tkLoad(tkG);D2.L=(D2.L||[]).concat([{id:'t'+Date.now().toString(36),at:Date.now(),due:tkDraft.due||ymdD(new Date()),track,items:tkDraft.items,who:tkDraft.who.length===studs.length?null:tkDraft.who}]).slice(-40);
+ $('#tksave').onclick=async()=>{if(!tkDraft.items.length)return;if(!tkDraft.who.length){toast("Kamida bitta o'quvchini belgilang");return}const D2=await tkLoad(tkG);D2.L=(D2.L||[]).concat([{id:'t'+Date.now().toString(36),at:Date.now(),due:tkDraft.due||ymdD(new Date()),end:(((SC&&SC.g)||{})[tkG]||{}).e||null,track,items:tkDraft.items,who:tkDraft.who.length===studs.length?null:tkDraft.who}]).slice(-40);
   try{await Store.B.set('settings',tkKey(tkG),D2);sfx.ok();toast("Topshiriq berildi");tkDraft=null;tTask()}catch(e){toast("Saqlab bo'lmadi")}};
  const mx=V.all.length,units=VV?VV.units.length:0;
  const add=it=>{tkDraft.items.push(it);tTask()};
@@ -4395,7 +4434,7 @@ async function tTask(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yukl
   m.el.querySelector('#r0').onclick=m.close;m.el.querySelector('#r1').onclick=()=>{const x=m.el.querySelector('#tx').value.trim();if(!x){toast('Yozing');return}m.close();add({t,x})}})}
 /* lug'at sahifasida: ustoz bergan lug'at vazifasi */
 async function taskVocab(box){if(!box||!S.acc||!S.acc.group||S.acc.teacher)return;const D=await tkLoad(S.acc.group);if(!document.body.contains(box))return;
- const L=(D.L||[]).filter(T=>tkActive(T)&&(!T.track||T.track===S.acc.track)),R=[];L.forEach(T=>tkFor(T,S.acc.login).forEach(x=>{if(['voc','learn','self','rev'].includes(x.it.t))R.push({T,...x})}));if(!R.length)return;
+ const nowT=Date.now(),L=(D.L||[]).filter(T=>tkEnd(T)>nowT&&(!T.track||T.track===S.acc.track)),R=[];L.forEach(T=>tkFor(T,S.acc.login).forEach(x=>{if(['voc','learn','self','rev'].includes(x.it.t))R.push({T,...x})}));if(!R.length)return;
  const st=[];for(const r of R)st.push(await tkStatus(r.T,r.it,r.i,S.prog,null));if(!document.body.contains(box))return;
  box.innerHTML=`<div class="card tkv"><div class="tkv-t">📋 Ustoz bergan lug'at vazifasi</div><div class="t-s mute" style="margin-bottom:6px">${dLab(pD(R[0].T.due))} gacha · ustoz vazifasi orqali ishlasangiz ball <b>2 barobar</b> (bir marta)</div>${R.map((r,k)=>r.it.t==='voc'?tkVocRow(r.T,r.it,r.i,st[k]):`<div class="tki ${st[k].done?'ok':''}"><span class="tki-c">${st[k].done?'✓':TK_T[r.it.t][0]}</span><span class="grow"><b>${tkLabel(r.it)}</b><span class="tki-l">${dLab(pD(r.T.due))} gacha${st[k].txt?' · '+esc(st[k].txt):''}</span></span>${st[k].done&&r.it.t==='learn'?'':`<button class="btn ${st[k].done?'line':'gold'} sm" data-tvg="${k}">${st[k].done?'Yana':'Boshlash'}</button>`}</div>`).join('')}</div>`;
  tkVocBind(box,L);box.querySelectorAll('[data-tvg]').forEach(b=>b.onclick=()=>{const r=R[+b.dataset.tvg];tkGo(r.T,r.it,r.i)})}
@@ -4477,7 +4516,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top">${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">⌂</button>':''}<div class="t">Ustoz paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec" ${tTab==='home'?'hidden':''}><span>${({home:'',list:"O'quvchilar",task:'Topshiriqlar',grp:'Guruhlar',sched:'Jadval va oylik',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",draw:"Qur'a tashlash",med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',att:"E'tibor kerak",gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Topshiriqlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 21.12.2026 · 17:55</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 21.12.2026 · 18:17</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  {const pv=()=>{sfx.pop();const d=$('#tdrw');if(d)d.classList.remove('on');pvPick()};$('#tdpv').onclick=pv;const h=$('#thm');if(h)h.onclick=()=>{tTab='home';viewTeacher()}}
  try{if(tTab==='home')await tHome();else if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='task')await tTask();else if(tTab==='att')await tAttention();else if(tTab==='draw')await tDraw();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
