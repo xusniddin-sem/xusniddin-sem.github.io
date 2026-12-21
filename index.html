@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="202612211200">
+<meta name="app-ver" content="202612211755">
 <meta name="theme-color" content="#151318">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -878,6 +878,12 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .grh2o{font-size:13px;margin-top:8px;color:var(--ink2)}
 .grh2b{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.gbb{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gbb.on{border-color:#7fb3e6;color:#1f5fa8;background:#eef5fd}.gbb.del{flex:0 0 auto;color:var(--red)}
+#nbar{position:fixed;left:0;right:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}#nbar.on{opacity:1}
+#nbar>i{display:block;height:4px;width:0;background:linear-gradient(90deg,#d4a93c,#f0c75e,#1c7c60);box-shadow:0 0 10px rgba(212,169,60,.7);transition:width .25s ease}
+#nbar .npill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(20,19,24,.92);color:#fff;font-size:13.5px;font-weight:700;border-radius:99px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+#nbar .npill em{font-style:normal}#nbar.slow .npill{background:#a3324a}
+.nspin{width:14px;height:14px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:nspin .7s linear infinite}@keyframes nspin{to{transform:rotate(360deg)}}
+.tapd{opacity:.55!important;transform:scale(.97);transition:opacity .1s,transform .1s}
 .srkb{margin-bottom:10px;background:linear-gradient(135deg,#1c7c60,#145c47);color:#fff;font-size:16px;font-weight:800;min-height:50px}
 .srk-tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}.srk-th,.srk-td{display:flex;align-items:center;gap:6px;padding:9px 12px}.srk-th{background:var(--goldbg);font-size:12px;font-weight:800;color:var(--ink2);line-height:1.15}.srk-td{border-top:1px solid var(--line);font-size:14px}
 .srk-th>span:not(.grow),.srk-td>span:not(.grow){width:42px;text-align:center;flex:none;font-weight:800}.srk-td .grow b{display:block}.srk-td em{display:block;font-style:normal;font-size:11.5px;color:var(--red);font-weight:700}.srk-td span.g{color:#b0741c;font-size:16px}
@@ -1247,9 +1253,36 @@ function demoBackend(){
 const LOGIN_RE=/^[a-z0-9][a-z0-9_.-]{2,29}$/;
 const rnd=n=>{const c='abcdefghijkmnpqrstuvwxyz23456789';const a=new Uint8Array(n);crypto.getRandomValues(a);return[...a].map(x=>c[x%c.length]).join('')};
 const errMsg=e=>{const c=(e&&e.code)||'';if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return"Login yoki parol noto'g'ri";if(/too-many/.test(c))return"Juda ko'p urinish. Birozdan keyin qayta urinib ko'ring.";if(/network|unavailable/.test(c))return"Internet aloqasi yo'q";if(/permission/.test(c))return"Ruxsat yo'q";if(/weak-password/.test(c))return"Parol kamida 6 belgi bo'lishi kerak";return"Xatolik yuz berdi. Qayta urinib ko'ring."};
+
+/* ---------- ⏳ Yuklanish ko'rsatkichi: bosilganini va sahifa ochilayotganini ko'rsatadi (sekin internetda) ---------- */
+const NET={n:0,since:0,tap:0,tapEl:null,shown:false,p:0,raf:0,hideT:0};
+function netEl(){let b=document.getElementById('nbar');if(!b){b=document.createElement('div');b.id='nbar';b.innerHTML='<i></i><span class="npill"><b class="nspin"></b><em>Yuklanmoqda…</em></span>';document.body.appendChild(b)}return b}
+function netBusy(){return NET.n>0||!!NET.tap}
+function netTick(){const busy=netBusy(),now=Date.now();
+ if(busy){const st=Math.min(NET.tap||Infinity,NET.n>0?NET.since:Infinity),el=now-st;
+  if(!NET.shown&&el>(NET.tap?180:450)){NET.shown=true;NET.p=0;const b=netEl();clearTimeout(NET.hideT);b.className='on'}
+  if(NET.shown){const b=netEl();NET.p=Math.min(94,94*(1-Math.exp(-el/2600)));b.querySelector('i').style.width=NET.p+'%';
+   const off=navigator.onLine===false;b.classList.toggle('slow',el>6000||off);
+   b.querySelector('em').textContent=off?"📡 Internet yo'q — ulanishni tekshiring":el>6000?`Internet sekin — yuklanmoqda… ${Math.round(NET.p)}%`:`Yuklanmoqda… ${Math.round(NET.p)}%`}
+  if(NET.tap&&(now-NET.tap>20000||(NET.n===0&&now-NET.tap>1200)))netTapEnd();
+  NET.raf=requestAnimationFrame(netTick);return}
+ NET.raf=0;if(NET.shown){NET.shown=false;const b=netEl();b.querySelector('i').style.width='100%';b.querySelector('em').textContent='Tayyor ✓';NET.hideT=setTimeout(()=>{b.className=''},380)}}
+function netKick(){if(!NET.raf)NET.raf=requestAnimationFrame(netTick)}
+function netStart(){if(NET.n++===0)NET.since=Date.now();netKick()}
+function netEnd(){NET.n=Math.max(0,NET.n-1);netKick()}
+function netTrack(pr){netStart();return Promise.resolve(pr).finally(netEnd)}
+function netWrapB(B){if(!B||B.__nw)return;B.__nw=1;['get','list'].forEach(m=>{const f=B[m];if(typeof f==='function')B[m]=function(...a){return netTrack(f.apply(B,a))}})}
+function netTapEnd(){NET.tap=0;if(NET.tapEl){NET.tapEl.classList.remove('tapd');NET.tapEl=null}netKick()}
+(()=>{const of=window.fetch&&window.fetch.bind(window);if(of)window.fetch=(u,o)=>{let same=true;try{same=new URL(typeof u==='string'?u:u.url,location.href).origin===location.origin}catch(e){}const pr=of(u,o);return same?netTrack(pr):pr};
+ /* bosilgan tugma darhol xira bo'ladi; sahifa o'zgarguncha (yoki 20 s) "bosildi" holati turadi */
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a,[data-s],[data-tt],[data-t],[data-l],[data-g],.sec,.lrow');if(!t||t.disabled)return;
+  if(NET.tapEl)NET.tapEl.classList.remove('tapd');NET.tap=Date.now();NET.tapEl=t;t.classList.add('tapd');netKick()},true);
+ new MutationObserver(ms=>{if(!NET.tap)return;const skip=x=>x.nodeType!==1||x.id==='nbar'||(x.classList&&(x.classList.contains('toast')||x.classList.contains('comboPop')));
+  for(const m of ms){if(m.type!=='childList')continue;const n=m.target;if(n.id==='nbar'||(n.closest&&n.closest('#nbar,.toast,.tmr')))continue;const ch=[...m.addedNodes,...m.removedNodes];if(!ch.length||ch.every(skip))continue;netTapEnd();break}}).observe(document.documentElement,{childList:true,subtree:true});
+ window.addEventListener('offline',netKick);window.addEventListener('online',netKick)})();
 const Store={
  B:null,chain:Promise.resolve(),
- async init(){this.B=DEMO?demoBackend():await fbBackend()},
+ async init(){this.B=DEMO?demoBackend():await fbBackend();netWrapB(this.B)},
  isStudent:u=>!!(u&&u.email&&u.email.endsWith('@'+STU_DOMAIN)),loginOf:u=>u.email.split('@')[0].split('+')[0],
  async signIn(id,pw){id=id.trim();if(id.includes('@'))return this.B.signIn(id,pw);const lg=id.toLowerCase();if(!LOGIN_RE.test(lg))throw{code:'auth/invalid-credential'};const r=await this.B.get('logins',lg);if(!r)throw{code:'auth/invalid-credential'};return this.B.signIn(r.email,pw)},
  signOut(){return this.B.signOut()},
@@ -1499,7 +1532,7 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr,voice}){
   clearT();if(steps[i]){steps[i].ok=ok;if(idk)steps[i].idk=1}
   {const st=steps[i]||{},sw=w||st.w;if(sw&&sw.ko&&sw.uz&&!S.preview&&!['q','gsent','qpair','match','card'].includes(st.type))try{srsHit(sw,ok)}catch(e){}}
   const ty=(steps[i]||{}).type;let PM=P;{const st=steps[i]||{},sw=w||st.w;if(P.wk&&sw&&sw.i!=null&&!S.preview&&S.prog){const W=wkDone();W.w=W.w||{};const k=P.wk+sw.i,BW=TK_BOOST?(TK_BOOST.ww=TK_BOOST.ww||{}):null;if(W.w[k]&&!(BW&&!BW[k]))PM=CTX.none;else if(!idk){W.w[k]=1;if(BW)BW[k]=1}}}
-  lastG=ok?award(PM.mult?Math.max(1,(QPTS[ty]||2)*PM.mult):0,PM.low):idk?0:award(-(PM.minus||0));net+=lastG;
+  wkMark(P);lastG=ok?award(PM.mult?Math.max(1,(QPTS[ty]||2)*PM.mult):0,PM.low):idk?0:award(-(PM.minus||0));net+=lastG;
   if(ok){correct++;combo++;maxCombo=Math.max(maxCombo,combo);sfx.ok();if(combo===3||combo===5||combo%10===0)setTimeout(()=>{sfx.combo();comboPop(combo+' ta ketma-ket to\'g\'ri')},120)}
   else{mistakes++;combo=0;sfx.bad();if(w)wrongWords.set(w.i,w);if(mode==='lesson'){steps.push(Object.assign({},steps[i]))}}
   sheet(ok,title,body);
@@ -1531,7 +1564,7 @@ function runFlow({steps,pool,mode,onDone,onExit,all,pts,tmr,voice}){
   const pk=(b,side)=>{if(!sel||sel.side===side){if(sel)sel.b.classList.remove('sel');sel={b,side};b.classList.add('sel');if(side==='l')speak(set.find(w=>w.i==b.dataset.l).ko);else sfx.pop();return}
    const a=sel.side==='l'?sel.b:b,c=sel.side==='l'?b:sel.b;sel.b.classList.remove('sel');sel=null;
    if(a.dataset.l===c.dataset.r){a.classList.add('right');c.classList.add('right');a.disabled=c.disabled=true;sfx.ok();setTimeout(()=>{a.classList.add('gone');c.classList.add('gone')},350);left--;
-    if(!left){if(mode==='quiz'&&errs)mistakes++;else{correct++;combo++;maxCombo=Math.max(maxCombo,combo)}lastG=award(P.mult?Math.max(1,set.length*QPTS.match*P.mult):0,P.low);net+=lastG;setTimeout(()=>sheet(!errs||mode!=='quiz',errs?'Hammasi topildi':'Bitta ham xatosiz!',errs?`${errs} ta xato bilan`:'Zo\'r ishladingiz'),400)}}
+    if(!left){if(mode==='quiz'&&errs)mistakes++;else{correct++;combo++;maxCombo=Math.max(maxCombo,combo)}wkMark(P);lastG=award(P.mult?Math.max(1,set.length*QPTS.match*P.mult):0,P.low);net+=lastG;setTimeout(()=>sheet(!errs||mode!=='quiz',errs?'Hammasi topildi':'Bitta ham xatosiz!',errs?`${errs} ta xato bilan`:'Zo\'r ishladingiz'),400)}}
    else{a.classList.add('wrong');c.classList.add('wrong');errs++;net+=award(P.minus?-1:0);if(mode!=='quiz')mistakes++;combo=0;sfx.bad();const w=set.find(x=>x.i==a.dataset.l);if(w&&mode!=='quiz')wrongWords.set(w.i,w);setTimeout(()=>{a.classList.remove('wrong');c.classList.remove('wrong')},450)}};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>pk(b,'l'));app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pk(b,'r'));
  };
@@ -1961,7 +1994,7 @@ async function viewExam(id,no){
   $('#after').innerHTML=after;const opx=$('#opx');if(opx)opx.onclick=()=>openPdf(X.pdf,`${G.ko} ${X.n} · ${X.ko}`);
   $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   $('#ag').onclick=()=>{stopAudio();viewExam(id,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewExam(id,nx.no)};else $('#bs').onclick=leave;
-  let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),C=wkCtx('ex:'+S.acc.track+':'+id+':'+no,CTX.exam);E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wasDone&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;xqExam(X,E,ans);planMark('qt');bumpStreak();save();
+  let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),C=wkCtx('ex:'+S.acc.track+':'+id+':'+no,CTX.exam);wkMark(C);E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wasDone&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;xqExam(X,E,ans);planMark('qt');bumpStreak();save();
    if(eg)$('#res .res .grow').insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`)}
   {const t=tp(S.prog,S.acc.track),passNow=score>=Math.ceil(max*PASSL/100),nowDone=qtDone(t,X);
    if(!wasDone&&nowDone&&!S.preview){$('#res').insertAdjacentHTML('beforeend',`<div class="card stagec"><div class="grow"><b>${esc(X.n)} savol turi tugadi!</b><div class="t-s">6 ta imtihonning hammasidan ${PASSL}% olindi. ${qtNext(X)?'Keyingi bosqich ochildi.':'Bu bo\'limning oxirgi bosqichi edi.'}</div></div><button class="btn gold sm" id="asc">Cho'qqi sari</button></div>`);$('#asc').onclick=()=>{stopAudio();qtAscent(X,score,max)}}
@@ -2024,7 +2057,7 @@ function viewSheet(X,no){
   $('#ft').innerHTML=`<div class="row"><button class="btn line grow" id="ag">Qayta ishlash</button>${nx?`<button class="btn grow" id="nx">Keyingi: ${exLb(nx)}</button>`:`<button class="btn grow" id="bs">Bo'limga qaytish</button>`}</div>`;
   if(t6On()){const rec={d:Math.round((Date.now()-t0)/1000),a:E.q.map(q=>[q.n,ans[q.n]||0,q.a,q.pt])};t6Log(X,E,rec);$('#res').insertAdjacentHTML('beforeend',t6Btn("Shu natijani Claude'ga tashlash uchun"));$('#t6cp').onclick=async()=>{sfx.pop();t6Copy(await t6Text([Object.assign({t:Date.now(),x:X.id,no:E.no},rec)],exLbN(X,no)+' · '+G.ko+' '+X.n))}}
   $('#ag').onclick=()=>{stopAudio();viewSheet(X,no)};if(nx)$('#nx').onclick=()=>{stopAudio();viewSheet(X,nx.no)};else $('#bs').onclick=leave;
-  let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),wd=qtDone(t,X),C=wkCtx('ex:'+S.acc.track+':'+id+':'+no,CTX.exam);E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wd&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;xqExam(X,E,ans);planMark('qt');bumpStreak();save();
+  let eg=0;if(!S.preview){const t=tp(S.prog,S.acc.track),qp=qtProg(t,id),pr=qp[no]||{},was=exPass(qp,E),wd=qtDone(t,X),C=wkCtx('ex:'+S.acc.track+':'+id+':'+no,CTX.exam);wkMark(C);E.q.forEach(q=>{eg+=ans[q.n]===q.a?award(QPTS.q*C.mult,C.low):ans[q.n]==null?0:award(-C.minus)});qp[no]={best:Math.max(score,pr.best||0),last:score,n:(pr.n||0)+1,t:Date.now()};if(!was&&exPass(qp,E))eg+=award(BONUS.exam);if(!wd&&qtDone(t,X))eg+=award(BONUS.type);S.prog.xp+=score;xqExam(X,E,ans);planMark('qt');bumpStreak();save();
    if(eg)$('#res .res .grow').insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="ptp ${eg>0?'up':'dn'}">${ptsTxt(eg)} ball</span></div>`)}
   if(full){setTimeout(sfx.win,150);confetti()}else if(pct>=.5)sfx.ok();else sfx.bad();
   window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
@@ -2087,8 +2120,11 @@ function wkDone(){const p=S.prog;let w=p.wkd;if(!w||w.wk!==weekId())w=p.wkd={wk:
 function wkUsed(key){return !!(S.prog&&S.prog.wkd&&S.prog.wkd.wk===weekId()&&S.prog.wkd.k[key])}
 function wkCtx(key,C){if(S.preview||!S.prog)return C;const w=wkDone();
  /* ustoz topshirig'i: avval ishlangan bo'lsa ham bir marta to'liq (2x) ball */
- if(TK_BOOST){const u=TK_BOOST.wk=TK_BOOST.wk||{};if(!u[key]){u[key]=1;w.k[key]=1;return C}}
- if(w.k[key]){setTimeout(()=>toast("Buni bu hafta ishlagansiz — endi ball berilmaydi. Dushanba kuni yana ochiladi"),300);return CTX.none}w.k[key]=1;return C}
+ if(TK_BOOST){const u=TK_BOOST.wk=TK_BOOST.wk||{};if(!u[key]){u[key]=1;return Object.assign({},C,{wkKey:key})}}
+ if(w.k[key]){setTimeout(()=>toast("Buni bu hafta allaqachon ishlagansiz — ball keyingi haftadan (dushanbadan) yana beriladi"),300);return CTX.none}
+ /* hafta kaliti ochganda emas, birinchi savolga javob berilganda belgilanadi: ochib, ishlamay chiqib ketsa ball yo'qolmaydi */
+ return Object.assign({},C,{wkKey:key})}
+function wkMark(C){if(C&&C.wkKey&&!C._wkm&&S.prog&&!S.preview){C._wkm=1;wkDone().k[C.wkKey]=1}}
 const BONUS={lesson:5,unit:20,ktest:20,exam:15,type:30,hw:10};
 const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function weekId(t=Date.now()){const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -4438,10 +4474,10 @@ async function tDraw(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yukl
 let tTab='home',vTrack='topik1';
 async function viewTeacher(){
  if(!S.teacher)return viewLogin();S.preview=false;S.acc=null;
- app.innerHTML=`<div class="top"><button class="ib tmn" id="tmn" aria-label="Menyu"><i></i><i></i><i></i></button>${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">⌂</button>':''}<div class="t">Ustoz paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
+ app.innerHTML=`<div class="top">${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">⌂</button>':''}<div class="t">Ustoz paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
-  <div class="tsec" ${tTab==='home'?'hidden':''}><span>${({home:'',list:"O'quvchilar",task:'Topshiriqlar',grp:'Guruhlar',sched:'Jadval va oylik',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",draw:"Qur'a tashlash",med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',att:"E'tibor kerak",gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Topshiriqlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 21.12.2026 · 12:00</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');$('#tmn').onclick=op;$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+  <div class="tsec" ${tTab==='home'?'hidden':''}><span>${({home:'',list:"O'quvchilar",task:'Topshiriqlar',grp:'Guruhlar',sched:'Jadval va oylik',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",draw:"Qur'a tashlash",med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',att:"E'tibor kerak",gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Topshiriqlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 21.12.2026 · 17:55</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  {const pv=()=>{sfx.pop();const d=$('#tdrw');if(d)d.classList.remove('on');pvPick()};$('#tdpv').onclick=pv;const h=$('#thm');if(h)h.onclick=()=>{tTab='home';viewTeacher()}}
  try{if(tTab==='home')await tHome();else if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='task')await tTask();else if(tTab==='att')await tAttention();else if(tTab==='draw')await tDraw();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
@@ -4481,8 +4517,23 @@ $('#anl').onclick=()=>{sfx.pop();tAnalysis()};
 }
 
 /* ---------- Bosh panel (muhimlik darajasi bo'yicha) ---------- */
-const TMEN=[['list','👥',"O'quvchilar","Ro'yxat, ball, faollik",'#5a2d8c',2],['grp','🗂️','Guruhlar',"Reyting, sovg'a ball",'#1c7c60',2],['sched','📅','Jadval va oylik','Dars kunlari, davomat, oylik','#7b3a8c',2],['task','📋','Topshiriqlar','2x ball bilan vazifa','#b48a2c',2],['hw','📝','Vazifa',"Lug'at vazifasi tekshiruvi",'#8d6a1d',2],['msg','✉️','Xabarlar',"O'quvchilar bilan yozishma",'#a3324a',2],['att','⚠️',"E'tibor kerak","Faol emas, dars qoldirgan",'#151318',2],['mock','⏱️','Mock test',"Ochish va savol bo'yicha tahlil",'#b11f2c',2],
- ['game','🎮',"Jonli o'yin"],['draw','🎡',"Qur'a tashlash"],['med','🎧','Media'],['video','🎬','Video darslar'],['add','➕',"Yangi o'quvchi"],['gx','✍️','Grammatika misollari'],['news','📣',"E'lonlar"],['tg','✈️','Telegram'],['set','⚙️','Sozlamalar']];
+const TMEN=[['list','👥',"O'quvchilar","Ro'yxat, ball, faollik",'#5a2d8c',2],
+ ['grp','🗂️','Guruhlar',"Reyting, sovg'a ball",'#1c7c60',2],
+ ['sched','📅','Jadval va oylik','Dars kunlari, davomat, oylik','#7b3a8c',2],
+ ['task','📋','Topshiriqlar','2x ball bilan vazifa','#b48a2c',2],
+ ['hw','📝','Vazifa',"Lug'at vazifasi tekshiruvi",'#8d6a1d',2],
+ ['gx','✍️','Grammatika misollari',"O'quvchilar yozgan gaplar",'#2f6f9f',2],
+ ['msg','✉️','Xabarlar',"O'quvchilar bilan yozishma",'#a3324a',2],
+ ['draw','🎡',"Qur'a tashlash","Bugun kelganlardan g'ildirak",'#c05621',2],
+ ['mock','⏱️','Mock test',"Ochish va savol bo'yicha tahlil",'#b11f2c',2],
+ ['game','🎮',"Jonli o'yin",'Sinfda birga test o\'yini','#6b3fa0',2],
+ ['med','🎧','Media','Audio va fayl papkalari','#0f766e',2],
+ ['video','🎬','Video darslar','YouTube havolalari','#c2410c',2],
+ ['add','➕',"Yangi o'quvchi",'Akkaunt yaratish','#15803d',2],
+ ['news','📣',"E'lonlar",'Hammaga xabar','#9a3412',2],
+ ['tg','✈️','Telegram','Bot va hisobotlar','#2563eb',2],
+ ['att','⚠️',"E'tibor kerak","Faol emas, dars qoldirgan",'#151318',2],
+ ['set','⚙️','Sozlamalar',"O'tish foizi, qulf",'#4b5563',2]];
 const TRK_UI={hangul:{ko:'한국어',bg:'linear-gradient(135deg,#145c47,#1c7c60 55%,#2f9a7a)'},topik1:{ko:'토픽 I',bg:'linear-gradient(135deg,#3e1d64,#5a2d8c 55%,#7d4bb5)'},topik2:{ko:'토픽 II',bg:'linear-gradient(135deg,#801520,#b11f2c 55%,#cf4a37)'}};
 const UZW2=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'],UZM2=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
 function pvPick(){const m=modal(previewCard().replace('class="card pvc" style="margin-bottom:14px"','class="pvc"')+`<button class="btn line full" id="pvx" style="margin-top:12px">Yopish</button>`);m.el.querySelector('#pvx').onclick=m.close;bindPreview(m.el)}
@@ -4490,15 +4541,14 @@ async function tHome(){const c=$('#tc');
  const [accs,prog,G,MS]=await Promise.all([Store.listAccounts().catch(()=>[]),Store.allProgress().catch(()=>({})),loadGroupsSafe(),Store.B.list('msgs').catch(()=>({}))]);
  const today=new Date().toDateString(),act=accs.filter(a=>{const l=(prog[a.login]||{}).last;return l&&new Date(l).toDateString()===today}).length;
  let wk=0;try{wk=accs.filter(a=>(calcStats(prog[a.login]||null,a.track).week||0)>0).length}catch(e){}
- let att=0;try{att=attList(accs,prog).length}catch(e){}const un=MSG_ON?Object.values(MS||{}).filter(d=>{try{return msgUnT(d)}catch(e){return false}}).length:0;const bd={msg:un,att};
+ let att=0;try{att=attList(accs,prog).length}catch(e){}const un=MSG_ON?Object.values(MS||{}).filter(d=>{try{return msgUnT(d)}catch(e){return false}}).length:0;let gxn=0;try{gxn=Object.values(MS||{}).reduce((n,d)=>n+((d&&d.gx)||[]).filter(x=>!x.st).length,0)}catch(e){}const bd={msg:un,att,gx:gxn};
  const d=new Date(),dl=UZW2[d.getDay()][0].toUpperCase()+UZW2[d.getDay()].slice(1)+', '+d.getDate()+'-'+UZM2[d.getMonth()];
  c.innerHTML=`<div class="th-hero"><span class="th-k ko">선생님</span><p class="t-s" style="margin:0;opacity:.75;font-weight:700">${dl}</p><p class="th-hi">Xush kelibsiz, ustoz</p>
   <div class="th-st"><div><b>${accs.length}</b><span>O'quvchi</span></div><div><b>${act}</b><span>Bugun faol</span></div><div><b>${wk}</b><span>Shu hafta ball olgan</span></div></div></div>
   <p class="th-sec">Yo'nalishlar — o'quvchi ko'zi bilan</p>
   ${Object.entries(TRACKS).map(([k,v])=>{const U=TRK_UI[k]||{ko:'',bg:'var(--black)'},n=accs.filter(a=>a.track===k).length;return `<button class="th1" data-pv="${k}" style="background:${U.bg}"><span class="th1k ko">${U.ko}</span><span class="grow"><b>${esc(v.name.replace(/ \(.*\)/,''))}</b><small>${esc(v.desc||'')} · ${n} ta o'quvchi</small></span><span class="th1a">›</span></button>`}).join('')}
   <button class="th1" id="t6go" style="background:linear-gradient(135deg,#6e5214,#b48a2c 55%,#d7b259)"><span class="th1k ko" style="font-size:24px">6급</span><span class="grow"><b class="ko">토픽 6급 합격하기</b><small>Faqat siz uchun · natijalaringiz saqlanadi, o'quvchilarga ko'rinmaydi</small></span><span class="th1a">›</span></button>
-  <div class="th2g">${TMEN.filter(m=>m[5]===2).map(([k,ic,n,sub,col])=>`<button class="th2" data-tt="${k}"><span class="th2i" style="background:${col}">${ic}</span><b>${n}</b><small>${sub}</small>${bd[k]?`<em class="th2b">${bd[k]}</em>`:''}</button>`).join('')}</div>
-  <p class="th-sec">Boshqa bo'limlar</p><div class="th3r">${TMEN.filter(m=>!m[5]).map(([k,ic,n])=>`<button class="th3" data-tt="${k}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
+  <div class="th2g">${TMEN.filter(m=>m[5]===2).map(([k,ic,n,sub,col])=>`<button class="th2" data-tt="${k}"><span class="th2i" style="background:${col}">${ic}</span><b>${n}</b><small>${sub}</small>${bd[k]?`<em class="th2b">${bd[k]}</em>`:''}</button>`).join('')}</div>`;
  c.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{sfx.pop();tTab=b.dataset.tt;viewTeacher();scrollTo(0,0)});
  bindPreview(c)}
 /* ---------- ochiqlik: ustoz qayergacha ochiqligini o'zi belgilaydi ---------- */
