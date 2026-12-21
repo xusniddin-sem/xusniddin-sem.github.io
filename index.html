@@ -836,7 +836,8 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .t-h{letter-spacing:-.3px}
 @media (prefers-reduced-motion:reduce){#bgk .hg,#bgk .blob{animation:none}}
 .vt3{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;padding:18px;font:inherit;cursor:pointer;color:#fff;margin:0 0 12px}
-.vt3.a{background:linear-gradient(135deg,#6b3591,#a35fc9)}.vt3.b{background:linear-gradient(135deg,#1a5f4f,#2f8f74)}.vt3 b{display:block;font-size:19px}.vt3 .grow>span{display:block;font-size:14px;opacity:.92;margin-top:2px}.vt3a{font-size:30px;opacity:.8}
+.vt3.a{background:linear-gradient(135deg,#6b3591,#a35fc9)}.vt3.c{background:linear-gradient(135deg,#b0741c,#d9a640)}
+.ldph{display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--goldbg);margin-bottom:8px}.ldpts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px}.ldpts b{font-size:15px}.ldrep{font-size:14px;margin-top:10px;font-weight:700;color:var(--red)}.vt3.b{background:linear-gradient(135deg,#1a5f4f,#2f8f74)}.vt3 b{display:block;font-size:19px}.vt3 .grow>span{display:block;font-size:14px;opacity:.92;margin-top:2px}.vt3a{font-size:30px;opacity:.8}
 .dictbig .dictc{padding:22px;margin:4px 0 16px}.dictbig .dcov{transform:scale(1.25);margin:0 12px 0 8px}.dictbig .dictc .grow>b{font-size:22px}.dictbig .dictc .t-s{font-size:14px}
 .hvtabs .dlvt{padding:16px 18px;border-width:3px}.hvtabs .dlvt b{font-size:34px}.hvtabs .dlvt span{font-size:15px}
 .hvl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;margin-bottom:10px}.hvl b{display:block;font-size:16px}.hvn{width:38px;height:38px;border-radius:12px;background:#1d1a14;color:#e9c25a;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}.hvl.done .hvn{background:#2f8f74;color:#fff}
@@ -1383,7 +1384,7 @@ async function viewPath(){
   const lvh=V.levels&&V.levels.find(L=>L.u0===U.n);const lvc=U.lv?' lv'+U.lv.replace(/\D/g,''):'';
   const lvHead=lvh&&!LVS?`<div class="lvhdr${lvc}"><span class="lvbig">${esc(lvh.lv)}</span><span class="grow"><b>daraja lug'ati</b><span class="t-s">${lvh.to-lvh.from} ta so'z · ${lvh.u1-lvh.u0+1} bo'lim${!unitOpen(t,U.n)&&lvh.u0>1?` · <b>${esc(V.levels[V.levels.indexOf(lvh)-1].lv)} daraja tugagach ochiladi</b>`:''}</span></span></div>`:'';
   return lvHead+`<div class="card ucard${lvc} ${passed?'done':open?'':'lock'} ${U.n===curU?'cur':''} ${openUnit===U.n?'open':''}" data-unit="${U.n}"><button class="uhead" data-h="${U.n}"><span class="unum">${U.n}</span><span class="grow"><span class="t-s mute">${U.n}-bo'lim · ${passed?'tugallangan':open?dl+'/'+U.lessons.length+' dars':'yopiq'}</span><b>So'zlar ${U.words[0].i-(U.lf||0)+1}–${U.words[U.words.length-1].i-(U.lf||0)+1}${U.lv?` <em class="lvtag">${esc(U.lv)}</em>`:''}</b></span><span class="chev">${IC.chev}</span></button><div class="lessons">${lessonRows}${testRow}</div></div>`}).join('');
- app.innerHTML=topBar(V.title,true)+`<div class="wrap">${LVS?lvFolders(V,t):''}<button class="card vt3 a" id="stgo"><span class="vt2i">📝</span><span class="grow"><b>O'zimni tekshiraman</b><span>So'zlar oralig'ini tanlab test ishlang</span></span><span class="vt3a">›</span></button><button class="card vt3 b" id="vrev"><span class="vt2i">🔁</span><span class="grow"><b>Takrorlash</b><span>Bugungi takrorlash, xato daftari, so'zlarim</span></span><span class="vt3a">›</span></button><div id="tkv"></div>${(setTimeout(()=>taskVocab(document.getElementById('tkv')),0),'')}
+ app.innerHTML=topBar(V.title,true)+`<div class="wrap">${LVS?lvFolders(V,t):''}<button class="card vt3 a" id="stgo"><span class="vt2i">📝</span><span class="grow"><b>O'zimni tekshiraman</b><span>So'zlar oralig'ini tanlab test ishlang</span></span><span class="vt3a">›</span></button><button class="card vt3 b" id="vrev"><span class="vt2i">🔁</span><span class="grow"><b>Takrorlash</b><span>Bugungi takrorlash, xato daftari, so'zlarim</span></span><span class="vt3a">›</span></button><button class="card vt3 c" id="ldgo"><span class="vt2i">🧩</span><span class="grow"><b>So'z yodlash</b><span>Kartochkalar: bilmasangiz — boshidan, avval 한→uz, keyin uz→한</span></span><span class="vt3a">›</span></button><div id="tkv"></div>${(setTimeout(()=>taskVocab(document.getElementById('tkv')),0),'')}
   ${mis.length?`<button class="btn gold full" id="rv" style="margin-bottom:14px">${IC.again} Xatolar ustida ishlash · ${mis.length} so'z</button>`:''}<div class="dictbig">${dictCard(a.track,V).replace('margin-top:14px','')}</div><div class="trailbox sm">${unitTrail(V,t)}</div>${rows}<p class="mute t-s" style="margin:14px 4px 0;text-align:center">Har bir bo'lim 50 so'z: 5 ta qisqa dars (10 tadan) va bo'lim testi. Testdan ${S.settings.pass}% olsangiz keyingi bo'lim ochiladi.</p></div>`;
  bindSound();$('#bk').onclick=()=>{openUnit=null;vLv=null;viewHome()};
  app.querySelectorAll('[data-lvf]').forEach(b=>b.onclick=()=>{sfx.pop();vLv=+b.dataset.lvf;const L=LVS[vLv],U=V.units.find(U=>U.n>=L.u0&&U.n<=L.u1&&unitOpen(t,U.n)&&!unitPassed(t,U.n));openUnit=U?U.n:L.u0;viewPath().then(()=>setTimeout(()=>scrollTo(0,0),60))});
@@ -3157,6 +3158,91 @@ async function tTg(){
   b.disabled=false;b.textContent="Hozir yuborib ko'rish"};
 }
 
+
+/* ---------- «So'z yodlash»: zinapoyali kartochkalar ----------
+   So'zlar tartib bilan chiqadi. Bilmasa — javobni ko'rib takrorlaydi va ro'yxat tepadan qayta boshlanadi.
+   1-bosqich 한→uz, hammasi o'tilgach 2-bosqich uz→한. Ball faol vaqt uchun beriladi, minus yo'q:
+   kunning har 5 daqiqasi oldingisidan ko'proq beradi (arifmetik o'sish): 3, 4, 5, 6 ... */
+const LD_BLOCK=300,LD_A=3,LD_D=1;
+const ldBlockPts=k=>LD_A+(k-1)*LD_D;
+function ldKey(){return 'kp_ld_'+((S.acc&&S.acc.login)||'')+'_'+((S.acc&&S.acc.track)||'')}
+function ldDay(){const p=S.prog;let d=p.ldd;if(!d||d.d!==today())d=p.ldd={d:today(),s:0,b:0,p:0};return d}
+async function viewLearn(){
+ const tr=S.acc.track,V=await hwVocab(tr);
+ if(!V.all.length){toast("So'zlar hali tayyor emas");return viewHome()}
+ const VV=V.vocab?await loadVocab(tr).catch(()=>null):null;
+ const LV=VV&&VV.levels&&VV.levels.length>1?VV.levels.map((x,k)=>({id:'lv'+k,bk:x.lv,lv:x.lv,from:x.from,to:x.to})):null;
+ const kurs=!V.vocab&&V.books&&V.books.length,BOOKS=LV||(kurs?V.books:null);
+ const st=Object.assign({bk:(BOOKS&&BOOKS[0]||{}).id||'',a:1,b:Math.min(UNIT,V.all.length)},LS.get(ldKey(),{}));
+ const book=()=>BOOKS?(BOOKS.find(x=>x.id===st.bk)||BOOKS[0]):{id:'',from:0,to:V.all.length,bk:''};
+ const range=()=>{const B=book(),max=B.to-B.from;let a=Math.max(1,Math.min(+st.a||1,max)),b=Math.max(1,Math.min(+st.b||1,max));if(b<a)[a,b]=[b,a];return{B,a,b,from:B.from+a-1,to:B.from+b}};
+ const dd=S.prog?ldDay():{s:0,b:0,p:0};
+ const draw=()=>{const B=book(),max=B.to-B.from,R=range(),k=R.to-R.from,ws=V.all.slice(R.from,R.to);
+  const les=kurs?V.les.filter(l=>l.bid===B.id):[];
+  const units=!kurs?Array.from({length:Math.ceil(max/UNIT)},(_,u)=>[u*UNIT+1,Math.min((u+1)*UNIT,max)]):[];
+  app.innerHTML=topBar("So'z yodlash",true)+`<div class="wrap">
+   <div class="card rvhd"><div class="ko rvk">단어 외우기</div><div class="t-h">So'z yodlash</div><p class="t-s mute" style="margin:4px 0 0">So'zlar tartib bilan chiqadi. Avval javobni ichingizda ayting, keyin tekshiring. Xato aytsangiz — so'zni takrorlab, ro'yxatni <b>tepadan</b> qayta boshlaysiz. Oxirigacha xatosiz yetsangiz, 2-bosqich: o'zbekchasini ko'rib koreyschasini aytasiz.</p></div>
+   <div class="card"><div class="rvl">Qaysi so'zlar?</div>
+    ${LV?`<div class="dlvtabs">${LV.map(x=>`<button class="dlvt lv${x.lv.replace(/\D/g,'')} ${x.id===B.id?'on':''}" data-bk="${x.id}"><b>${esc(x.lv)}</b><span>daraja · ${x.to-x.from} so'z</span></button>`).join('')}</div>`:''}
+    ${kurs?`<div class="dlvtabs">${V.books.map(x=>`<button class="dlvt bk${esc(x.id)} ${x.id===B.id?'on':''}" data-bk="${esc(x.id)}"><b>${esc(x.bk)}</b><span>${x.to-x.from} ta so'z</span></button>`).join('')}</div>`:''}
+    <div class="rvft"><label>dan<input class="rvin" id="ra" type="number" inputmode="numeric" min="1" max="${max}" value="${R.a}"></label><span class="rvdash">—</span><label>gacha<input class="rvin" id="rb" type="number" inputmode="numeric" min="1" max="${max}" value="${R.b}"></label><span class="t-s mute grow" style="text-align:end">jami ${max} ta so'z</span></div>
+    <div class="rvsel"><b>${k} ta so'z tanlandi</b><span class="ko">${esc(ws.slice(0,4).map(w=>w.ko).join(' · '))}${k>4?' …':''}</span></div>
+    ${les.length?`<div class="t-s mute" style="margin:12px 0 6px">Yoki darsni tanlang:</div><div class="rvrow">${les.map(l=>`<button class="rvc ${R.a===l.from-B.from+1&&R.b===l.to-B.from?'on':''}" data-la="${l.from-B.from+1}" data-lb="${l.to-B.from}">${l.n}-dars <i>${l.from-B.from+1}–${l.to-B.from}</i></button>`).join('')}</div>`:''}
+    ${units.length?`<div class="t-s mute" style="margin:12px 0 6px">Yoki bo'limni tanlang:</div><div class="rvrow scroll">${units.map(([x,y],u)=>`<button class="rvc ${R.a===x&&R.b===y?'on':''}" data-la="${x}" data-lb="${y}">${u+1}-bo'lim <i>${x}–${y}</i></button>`).join('')}</div>`:''}
+   </div>
+   <button class="btn gold full" id="lgo" style="margin-top:6px">Yodlashni boshlash</button>
+   <p class="t-s mute" style="text-align:center;margin:10px 0 0">Ball faol ishlagan vaqtingiz uchun beriladi, xato uchun ayirilmaydi. Kunning har 5 daqiqasi oldingisidan ko'proq beradi: ${ldBlockPts(1)}, ${ldBlockPts(2)}, ${ldBlockPts(3)}, ${ldBlockPts(4)} … ball.${S.preview?'':` Bugun: ${Math.floor(dd.s/60)} daqiqa · ${ptsTxt(dd.p)} ball.`}</p></div>`;
+  bindSound();$('#bk').onclick=()=>(TRACKS[S.acc.track]||{}).vocab?viewPath():viewHVocab();
+  const keep=()=>LS.set(ldKey(),{bk:st.bk,a:st.a,b:st.b});
+  app.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{sfx.pop();st.bk=b.dataset.bk;const B2=book();st.a=1;st.b=Math.min(UNIT,B2.to-B2.from);keep();draw()});
+  app.querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{sfx.pop();st.a=+b.dataset.la;st.b=+b.dataset.lb;keep();draw()});
+  const upd=()=>{st.a=+$('#ra').value||1;st.b=+$('#rb').value||1;keep()};
+  const live=()=>{upd();const R2=range(),k2=R2.to-R2.from,ws2=V.all.slice(R2.from,R2.to);const sel=app.querySelector('.rvsel');if(sel)sel.innerHTML=`<b>${k2} ta so'z tanlandi</b><span class="ko">${esc(ws2.slice(0,4).map(w=>w.ko).join(' · '))}${k2>4?' …':''}</span>`;app.querySelectorAll('[data-la]').forEach(b=>b.classList.toggle('on',+b.dataset.la===R2.a&&+b.dataset.lb===R2.b))};
+  ['#ra','#rb'].forEach(q=>{const e=$(q);e.oninput=live;e.onchange=live;e.onkeydown=ev=>{if(ev.key==='Enter')e.blur()}});
+  $('#lgo').onclick=()=>{upd();const R2=range();st.a=R2.a;st.b=R2.b;keep();sfx.pop();ldRun(V.all.slice(R2.from,R2.to),R2)};
+ };
+ draw();
+}
+function ldRun(words,R){
+ const W=words.filter(w=>w&&w.ko&&w.uz);if(!W.length){toast("Bu oraliqda so'z topilmadi");return}
+ const N=W.length;let ph=1,i=0,far=0,st='q',restarts=0,last=Date.now(),secs=0,gotPts=0,quit=false;const miss=new Array(N).fill(0),hit=new Set();const t0=Date.now();
+ const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+ /* faol vaqt: har bir bosish orasidagi vaqt, ko'pi bilan 20 soniya hisoblanadi */
+ const tick=()=>{const now=Date.now(),dt=Math.min(20,(now-last)/1000);last=now;secs+=dt;if(S.preview||!S.prog)return;const d=ldDay();d.s+=dt;let got=0;while(d.s>=(d.b+1)*LD_BLOCK){d.b++;const g=award(ldBlockPts(d.b));d.p+=g;got+=g}if(got){gotPts+=got;sfx.win&&sfx.win();toast(`⏱ ${d.b*5} daqiqa · ${ptsTxt(got)} ball! Keyingi 5 daqiqa: +${ldBlockPts(d.b+1)}`);if(d.b===1)bumpStreak();save()}};
+ const paint=()=>{if(quit)return;const w=W[i],ku=ph===1,d=S.prog&&!S.preview?ldDay():null;
+  const front=ku?w.ko:w.uz;
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Yakunlash">${IC.x}</button><div class="prog"><i style="width:${(far/N)*100}%"></i></div><span class="rvcnt">${i+1}/${N}</span></div>
+   <div class="stage"><div class="ask"><span class="ldph">${ph}-bosqich · ${ku?'한 → uz':'uz → 한'}</span><br>${st==='q'?(ku?"Ma'nosini ichingizda ayting":"Koreyschasini ichingizda ayting"):st==='a'?"Siz aytgan javob shu bilan bir xilmi?":"So'zni bir necha marta takrorlang"}</div>
+   <div class="wcard rvcard" id="wc">${ku?`<button class="say" id="sy" aria-label="Eshitish">${IC.say}</button>`:''}
+    <div class="${ku?'k':'rvu'}">${esc(front)}</div>
+    ${st!=='q'?`<div class="reveal">${ku?`<div class="u">${esc(w.uz)}</div>`:`<div class="rvk2"><button class="say in" id="sy2" aria-label="Eshitish">${IC.say}</button><span class="k">${esc(w.ko)}</span></div>`}${w.exK?`<div class="ex"><div class="ko">${esc(w.exK)}</div><div class="tr">${esc(w.exU||'')}</div></div>`:''}</div>`:`<div class="hint">O'ylab ko'ring, keyin tekshiring</div>`}
+    ${miss[i]?`<div class="ldrep">${miss[i]} marta xato</div>`:''}</div>
+   ${st==='q'?`<button class="btn plum full" id="op" style="margin-top:18px">Javobni ko'rish</button>`:st==='a'?`<div class="rvbtns"><button class="btn line rvno" id="no">Xato aytdim</button><button class="btn jade rvyes" id="yes">To'g'ri aytdim</button></div>`:`<button class="btn gold full" id="rep" style="margin-top:18px">Takrorladim → tepadan boshlash</button>`}
+   <div class="ldpts t-s mute"><span>Eng uzoq: <b>${far}/${N}</b></span><span>Boshidan: <b>${restarts}</b></span><span>Bugun: <b>${d?Math.floor(d.s/60):Math.floor(secs/60)} daq</b>${d?` · <b>${ptsTxt(d.p)}</b> ball`:''}</span></div>
+   <button class="btn line full" id="fin" style="margin-top:14px">Yakunlash</button></div></div>`;
+  window.scrollTo(0,0);
+  $('#xx').onclick=finish;$('#fin').onclick=()=>{sfx.pop();finish()};
+  const sy=$('#sy');if(sy)sy.onclick=e=>{e.stopPropagation();speak(w.ko)};const sy2=$('#sy2');if(sy2)sy2.onclick=e=>{e.stopPropagation();speak(w.ko)};
+  if(st==='q'){const rv=()=>{tick();st='a';sfx.pop();paint();if(!ku)speak(w.ko)};$('#op').onclick=rv;$('#wc').onclick=rv}
+  else if(st==='a'){$('#yes').onclick=()=>{tick();sfx.ok();st='q';i++;if(i>far)far=i;next()};$('#no').onclick=()=>{tick();sfx.bad&&sfx.bad();miss[i]++;if(!hit.has(i)){hit.add(i);try{srsHit(w,false)}catch(e){}}st='r';paint()}}
+  else{$('#rep').onclick=()=>{tick();sfx.pop();st='q';i=0;restarts++;next()}}
+ };
+ const show=()=>{paint();if(ph===1&&st==='q')setTimeout(()=>speak(W[i].ko),200)};
+ const next=()=>{if(i>=N){if(ph===1){ph=2;i=0;far=0;st='q';toast("1-bosqich tugadi! Endi o'zbekchasidan koreyschasiga");setTimeout(show,300);return}return done(true)}show()};
+ const finish=()=>{tick();done(false)};
+ const done=all=>{quit=true;hush();if(!S.preview&&S.prog)save();const hard=W.map((w,k)=>[w,miss[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);const d=S.prog&&!S.preview?ldDay():null;
+  app.innerHTML=`<div class="win"><div class="card"><div class="ko rvk" style="margin-bottom:6px;color:#b0741c">단어 외우기</div>
+   <div class="t-x">${all?'Hammasi yodlandi!':fmtSecs(Math.round((Date.now()-t0)/1000))}</div>
+   <p class="mute" style="margin:8px 0 0">${all?`${N} ta so'z ikkala tomonga ham xatosiz aytildi.`:`${ph}-bosqich · eng uzoq yetgan joy ${far}/${N}.`} Bu safar ${restarts} marta boshidan boshladingiz.</p>
+   <div class="ldpts" style="justify-content:center;gap:22px"><span><b>${ptsTxt(gotPts)}</b> ball</span><span><b>${Math.floor(secs/60)}</b> daqiqa faol</span>${d?`<span>Bugun jami: <b>${Math.floor(d.s/60)}</b> daq</span>`:''}</div>
+   ${d?`<p class="t-s mute" style="margin:10px 0 0">Keyingi ${5-Math.floor((d.s%LD_BLOCK)/60)} daqiqada yana +${ldBlockPts(d.b+1)} ball.</p>`:''}
+   ${hard.length?`<div class="t-s" style="margin-top:14px;text-align:start"><b>Eng qiyin so'zlar:</b> ${hard.map(h=>`<span class="ko">${esc(h[0].ko)}</span> (${h[1]})`).join(', ')}</div>`:''}
+   <div class="row" style="margin-top:18px"><button class="btn line grow" id="la">Yana</button><button class="btn grow" id="lb">Lug'at</button></div></div></div>`;
+  bindSound();$('#la').onclick=()=>ldRun(W,R);$('#lb').onclick=()=>(TRACKS[S.acc.track]||{}).vocab?viewPath():viewHVocab();
+  if(all){setTimeout(()=>sfx.win&&sfx.win(),150);confetti()}};
+ show();
+}
+
 /* ---------- o'quvchi: «Takrorlash» — o'zi tanlagan so'zlar bo'yicha erkin mashq ---------- */
 const REV_CAP=20;
 function revKey(){return 'kp_rev_'+((S.acc&&S.acc.login)||'')+'_'+((S.acc&&S.acc.track)||'')}
@@ -4088,7 +4174,7 @@ function selfDone(steps,res,r,vocab){
   <button class="btn gold full" id="sa" style="margin-bottom:10px">🔁 Yana bir test</button><div class="row" style="gap:10px"><button class="btn line grow" id="sp">Lug'at</button><button class="btn line grow" id="sh">Bosh sahifa</button></div></div></div>`;
  window.scrollTo(0,0);app.querySelectorAll('[data-say]').forEach(d=>d.onclick=()=>speak(d.dataset.say));
  $('#sa').onclick=()=>{sfx.pop();viewSelfTest()};$('#sp').onclick=()=>{sfx.pop();viewPath()};$('#sh').onclick=()=>{sfx.pop();viewHome()}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stgo');if(b){sfx.pop();scrollTo(0,0);viewSelfTest()}const r=e.target.closest&&e.target.closest('#vrev');if(r){sfx.pop();scrollTo(0,0);viewRev()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stgo');if(b){sfx.pop();scrollTo(0,0);viewSelfTest()}const r=e.target.closest&&e.target.closest('#vrev');if(r){sfx.pop();scrollTo(0,0);viewRev()}const l=e.target.closest&&e.target.closest('#ldgo');if(l){sfx.pop();scrollTo(0,0);viewLearn()}});
 
 /* ---------- ustoz: guruhlararo reyting ---------- */
 let gvgTab='w';
@@ -4252,7 +4338,7 @@ async function viewHVocab(){const tr=S.acc.track,V=await hwVocab(tr),B=(V.books|
  app.innerHTML=topBar("Lug'at",true)+`<div class="wrap">
   <div class="dlvtabs hvtabs">${B.map(x=>`<button class="dlvt ${x.id===hvBk?'on':''}" data-hb="${esc(x.id)}"><b>${esc(x.bk)}</b><span>${x.to-x.from} so'z</span></button>`).join('')}</div>
   <button class="card vt3 a" id="stgo"><span class="vt2i">📝</span><span class="grow"><b>O'zimni tekshiraman</b><span>So'zlar oralig'ini tanlab test ishlang</span></span><span class="vt3a">›</span></button>
-  <button class="card vt3 b" id="vrev"><span class="vt2i">🔁</span><span class="grow"><b>Takrorlash</b><span>Bugungi takrorlash, xato daftari, so'zlarim</span></span><span class="vt3a">›</span></button>
+  <button class="card vt3 b" id="vrev"><span class="vt2i">🔁</span><span class="grow"><b>Takrorlash</b><span>Bugungi takrorlash, xato daftari, so'zlarim</span></span><span class="vt3a">›</span></button><button class="card vt3 c" id="ldgo"><span class="vt2i">🧩</span><span class="grow"><b>So'z yodlash</b><span>Kartochkalar: bilmasangiz — boshidan, avval 한→uz, keyin uz→한</span></span><span class="vt3a">›</span></button>
   <div id="tkv"></div>
   <div class="dictbig"><button class="card dictc" id="hvd"><span class="dcov"><i></i><b class="ko">어휘</b><em>${esc(bk.bk)}</em></span><span class="grow"><b>Umumiy lug'at</b><span class="t-s mute">${esc(bk.bk)} darslik · ${bk.to-bk.from} ta so'z</span><span class="t-s" style="font-weight:700;color:var(--gold)">Kitob kabi varaqlang, qidiring, eshiting</span></span><span class="chev" style="transform:rotate(-90deg)">${IC.chev}</span></button></div>
   <div class="t-h" style="margin:16px 0 10px">Bo'limlar</div>
