@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="202612222200">
+<meta name="app-ver" content="202612222220">
 <meta name="theme-color" content="#151318">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -909,6 +909,10 @@ em.nw{font-style:normal;font-size:11px;font-weight:700;color:var(--red);backgrou
 .tgh{border:2px solid #2f4d8a;background:#f4f6fc}.tgh-t{font-size:18px;font-weight:900;color:#22386a}.tgh-p{font-size:14px;color:#3b4660;margin-bottom:4px}
 .tgl{display:flex;flex-direction:column;gap:10px;margin-top:4px}.tgr{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid #d8deea;background:#fff;border-radius:16px;padding:14px;font:inherit;color:inherit;cursor:pointer;min-height:64px}.tgr.ok{border-color:#9fd3b9;background:#f1faf5}
 .tgn{width:36px;height:36px;border-radius:10px;background:#2f4d8a;color:#fff;font-weight:900;display:grid;place-items:center;flex:none}.tgr.ok .tgn{background:#1f8f6a}.tgr b{display:block;font-size:18px}.tgr .grow>span{display:block;font-size:13px;color:#5d6475;margin-top:2px}.tga{font-size:24px;color:#8b93a6}
+.stqn{display:flex;align-items:center;gap:12px}.stqn b{font-size:40px;font-weight:900;line-height:1;color:#8c2f39}.stqn span{font-size:17px;font-weight:800}.stqn small{display:block;font-size:13px;font-weight:600;color:#6b6457;margin-top:2px}
+.gxtk{display:flex;flex-direction:column;gap:2px;background:#f4f6fc;border:2px solid #2f4d8a;border-radius:14px;padding:10px 14px;margin-bottom:10px}.gxtk b{font-size:17px;color:#22386a}.gxtk span{font-size:13px;color:#4b5468}.gxtk.ok{background:#f1faf5;border-color:#1f8f6a}.gxtk.ok b{color:#14523f}
+.gxnf{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fdecea;color:#7d2533;font-size:14px;font-weight:700}.tgbad{color:#a3243b}
+.tkans{margin-top:10px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.tkans summary{font-weight:800;cursor:pointer}.tkan{background:#faf7f0;border-radius:12px;padding:10px 12px;margin-top:8px}.tkan p{margin:6px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}#tkans{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:2px solid #d8d2c4;border-radius:12px}
 .tkall{display:flex;align-items:center;gap:14px;background:linear-gradient(125deg,#1a5c4c,#2f8f74);color:#fff;border:0;padding:16px 18px}.tkall>span{font-size:30px}.tkall b{font-size:17px}
 .srkb{margin-bottom:10px;background:linear-gradient(135deg,#1c7c60,#145c47);color:#fff;font-size:16px;font-weight:800;min-height:50px}
 .srk-tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}.srk-th,.srk-td{display:flex;align-items:center;gap:6px;padding:9px 12px}.srk-th{background:var(--goldbg);font-size:12px;font-weight:800;color:var(--ink2);line-height:1.15}.srk-td{border-top:1px solid var(--line);font-size:14px}
@@ -3101,7 +3105,7 @@ async function viewGCard(id,back){
   ${study?'':`<div class="card" style="margin-top:14px;text-align:center"><b>Mashq · ${c.q.length} ta topshiriq</b><p class="mute t-s" style="margin:4px 0 12px">${dn?`Eng yaxshi natija: ${b}%`:!op?`${IC.lock} Mashq hali yopiq. ${esc(lockMsg)}. Kartochkani hozirdan o'qib, takrorlab turishingiz mumkin.`:`${S.settings.pass}% olsangiz ${next&&next.X===X?'keyingi grammatika testi':'bo\'lim testi'} ochiladi`}</p><button class="btn ${dn||!op?'line':'red'} full" id="gt" ${op?'':'disabled'}>${dn?'Qayta ishlash':op?'Mashqni boshlash':'Mashq yopiq'}</button></div>`}
   <div class="row" style="gap:10px;margin-top:12px">${prev?`<button class="btn line sm grow" id="gp">‹ <span class="ko">${esc(prev.t)}</span></button>`:''}${next?`<button class="btn line sm grow" id="gn"><span class="ko">${esc(next.t)}</span> ›</button>`:''}</div>${inL&&!next?`<button class="btn full" id="gbl" style="margin-top:12px">Darsga qaytish</button>`:''}</div>`;
  bindSound();$('#bk').onclick=()=>back();
- app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speak(gExK(c.ex[+b.dataset.sp])));gxCard($('#gxc'),c);
+ app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speak(gExK(c.ex[+b.dataset.sp])));gxCard($('#gxc'),c,back&&back._gx);
  const gt=$('#gt');if(gt)gt.onclick=()=>{if(!op)return toast(lockMsg);sfx.pop();runGTest(c,back)};
  const gbl=$('#gbl');if(gbl)gbl.onclick=()=>back();const gp_=$('#gp');if(gp_)gp_.onclick=()=>viewGCard(prev.id,back);const gn=$('#gn');if(gn)gn.onclick=()=>viewGCard(next.id,back);
  scrollTo(0,0);
@@ -3278,24 +3282,51 @@ async function viewLearn(){
  draw();
 }
 /* topshiriqdagi lug'at alohida oynada ochiladi (oraliq qulflangan); Lug'at bo'limidagi So'z yodlash va O'zimni tekshiraman o'z holicha qoladi */
+/* misolda grammatika borligini tekshirish: sarlavhadan qolip yasaladi (jamo darajasida) */
+const GM_V='[\u1161\u1165\u1162\u1167\u116a\u116f\u116b\u1166]',GM_C={};
+function gmStem(w){if(w==='이다')return'';if(/이다$/.test(w)&&!/(보이|아니)다$/.test(w))w=w.slice(0,-2)+'다',w=w.slice(0,-1);else if(/다$/.test(w)&&w.length>1)w=w.slice(0,-1);else return w.normalize('NFD');
+ const F={'하':'ᄒ(?:ᅡ|ᅢ|ᅧ)','모르':'모(?:르|ᆯ라)'.normalize('NFD'),'어렵':'어(?:렵|려)'.normalize('NFD'),'쉽':'(?:쉽|쉬)'.normalize('NFD')};
+ for(const k in F)if(w.endsWith(k))return w.slice(0,-k.length).normalize('NFD')+F[k];
+ const d=w.normalize('NFD'),M={'\u1169':'[\u1169\u116a]','\u116e':'[\u116e\u116f]','\u1175':'[\u1175\u1167]','\u116c':'[\u116c\u116b]','\u1173':'[\u1173\u1165\u1161]'},l=d.slice(-1);
+ return M[l]?d.slice(0,-1)+M[l]:d}
+function gmPat(t){if(t in GM_C)return GM_C[t];let R=null;
+ if(!/noto'g'ri|tushishi|Bog'lovchi|^가격|^시간$/.test(t)){
+  const one=a=>{let s=' '+a.replace(/\([^)]*[A-Za-z'][^)]*\)/g,'').replace(/\+\s*[A-Za-z'\/]+/g,' ').replace(/(^|\s)(V\/A|A\/V|V|A)(?=[-\s]|$)/g,'$1').replace(/개\/병\/잔\/그릇/,'(?:개|병|잔|그릇)');
+   s=s.replace(/\(하다\/되다\)|\(서\)|\(도\)|\(로\)|\(의\)|\(같이\)|\([ㅡ-ㅣ가-힣]{1,3}\)(?=\s*$)/g,'').replace(/N/g,' ').replace(/[?.,'"]/g,'');
+   s=s.replace(/아서\/어서/g,'E서').replace(/아야\/어야/g,'E야').replace(/아요\/어요/g,'E요').replace(/았습니다\/었습니다/g,'P습니다').replace(/았어요\/었어요/g,'P어요').replace(/았\/었|았·었/g,'P').replace(/아\/어/g,'E')
+    .replace(/\(으\)ㄴ\/는\/\(으\)ㄹ/g,'X').replace(/\(으\)ㄴ\/(는|ㄴ)/g,'n').replace(/\(느\)ㄴ/g,'n').replace(/ㅂ니다\/습니다|ㅂ\/습니다/g,'b니다').replace(/ㅂ니까\/습니까|ㅂ\/습니까/g,'b니까').replace(/\(으\)ㄹ|ㄹ/g,'l').replace(/\(으\)ㄴ|ㄴ/g,'n').replace(/\(으\)ㅂ|ㅂ/g,'b').replace(/\(으\)|\(이\)/g,'').replace(/와·과/g,'와/과').replace(/[-~]/g,'');
+   const lit=x=>x.replace(/(?:것|거)$/,'G').split(/([EPXnlbG])/).map(p=>p==='E'?GM_V:p==='P'?GM_V+'\u11bb':p==='X'?'[\u11ab\u11af]':p==='n'?'\u11ab':p==='l'?'\u11af':p==='b'?'\u11b8':p==='G'?'(?:것|거|걸|게|건)'.normalize('NFD'):p?gmStem(p):'').join('');
+   const tk=s.trim().split(/\s+/).filter(Boolean).map(w=>w.startsWith('(?:')?w.normalize('NFD'):w.includes('/')?'(?:'+w.split('/').filter(Boolean).map(lit).join('|')+')':lit(w)).filter(Boolean);
+   return tk.join('(?:가|이|는|은|도|를|을|만)?[ㅤ\\s]*'.normalize('NFD'))};
+  const multi=!/\s\/\s|,/.test(t)&&/^N.*N|부터.*까지/.test(t),A=(multi?[t]:t.split(/\s\/\s|,\s*/)).map(x=>multi?x.split('N').map(y=>y.trim()).filter(Boolean).map(one).filter(Boolean).join('.*'):one(x)).filter(Boolean);
+  try{if(A.length)R=new RegExp(A.join('|'))}catch(e){R=null}}
+ return GM_C[t]=R}
+/* c — grammatika kartasi: qolip bo'yicha yoki kartadagi misollarda belgilangan bo'laklar bo'yicha */
+const gmHas=(c,x)=>{const r=gmPat(c.t);if(!r)return true;x=x.normalize('NFC');return r.test(x.normalize('NFD'))||(c.ex||[]).some(e=>{const f=(e[3]||[]).map(y=>y.replace(/[?.!]/g,''));return f.join('').length>=2&&f.every(y=>x.includes(y))})};
+/* misol sifatida qabul qilinmaydigan yozuv (null — yaxshi) */
+const gxN=x=>String(x||'').normalize('NFC').replace(/[^가-힣]/g,'');
+function gxJunk(x){const h=gxN(x),w=String(x||'').trim().split(/\s+/).filter(y=>/[가-힣]/.test(y));if(h.length<4)return"Koreyscha to'liq gap yozing";if(w.length<2)return"To'liq gap yozing — kamida 2 ta so'z";if(new Set(h).size<3)return"Bu gapga o'xshamaydi";return null}
+/* topshiriq uchun hisoblanadigan misollar: har xil, to'liq gap, ustoz «xato» demagan */
+const TK_S1=Date.UTC(2026,11,22,17,20);
+function gxOk(GX,id,at){const L=GX.filter(x=>x.c===id&&x.at>=at);if(at<TK_S1)return{k:L.length,bad:0};const u=new Set();L.forEach(x=>{if(x.st!==2&&!gxJunk(x.x))u.add(gxN(x.x))});return{k:u.size,bad:L.filter(x=>x.st===2).length}}
 /* topshiriqdagi grammatikalar: faqat berilganlari, alohida ro'yxatda */
 async function tkGramOpen(T,it,i){const tr=S.acc.track,G=await loadGram(tr).catch(()=>null);if(!G){toast("Grammatika yuklanmadi");return viewHome()}
  const t=tp(S.prog,tr),ids=(it.c||[]).filter(id=>G.all.some(x=>x.id===id)),n=it.n||0,ms=n?await msgLoad(S.acc.login).catch(()=>null):null,GX=(ms&&ms.gx)||[];
- const back=()=>tkGramOpen(T,it,i);back._tk=ids;
- const R=ids.map((id,k)=>{const c=G.all.find(x=>x.id===id),k2=n?Math.min(n,GX.filter(x=>x.c===id&&x.at>=T.at).length):0,ok=n?k2>=n:gPassed(t,c);return{c,k:k2,ok,no:k+1}}),dn=R.filter(x=>x.ok).length;
+ const back=()=>tkGramOpen(T,it,i);back._tk=ids;if(n)back._gx={n,at:T.at};
+ const R=ids.map((id,k)=>{const c=G.all.find(x=>x.id===id),g2=n?gxOk(GX,id,T.at):{k:0,bad:0},k2=Math.min(n,g2.k),ok=n?k2>=n:gPassed(t,c);return{c,k:k2,bad:g2.bad,ok,no:k+1}}),dn=R.filter(x=>x.ok).length;
  app.innerHTML=topBar('Topshiriq: grammatika',true)+`<div class="wrap">
   <div class="card tgh"><div class="tgh-t">📘 Ustoz bergan grammatikalar</div><p class="t-s" style="margin:4px 0 10px">${n?`Har bir grammatikani o'qing va unga <b>${n} ta misol</b> yozing.`:"Har bir grammatikani o'qing va uning testidan o'ting."} Bu yerda faqat shu ${ids.length} ta grammatika.</p>
    <div class="tgh-p"><b>${dn}/${ids.length}</b> bajarildi</div><div class="ldt-bar"><i style="width:${ids.length?dn/ids.length*100:0}%"></i></div></div>
-  <div class="tgl">${R.map(x=>`<button class="tgr ${x.ok?'ok':''}" data-tg="${esc(x.c.id)}"><span class="tgn">${x.ok?'✓':x.no}</span><span class="grow"><b class="ko">${esc(x.c.t)}</b><span>${n?`${x.k}/${n} misol yozildi`:x.ok?'test topshirildi':"o'qib, testidan o'ting"}</span></span><span class="tga">›</span></button>`).join('')}</div></div>`;
+  <div class="tgl">${R.map(x=>`<button class="tgr ${x.ok?'ok':''}" data-tg="${esc(x.c.id)}"><span class="tgn">${x.ok?'✓':x.no}</span><span class="grow"><b class="ko">${esc(x.c.t)}</b><span>${n?`${x.k}/${n} misol yozildi${!x.ok&&x.bad?` · <b class="tgbad">${x.bad} tasi xato — qayta yozing</b>`:''}`:x.ok?'test topshirildi':"o'qib, testidan o'ting"}</span></span><span class="tga">›</span></button>`).join('')}</div></div>`;
  bindSound();$('#bk').onclick=()=>viewHome();
  app.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{sfx.pop();viewGCard(b.dataset.tg,back)})}
 async function tkVocOpen(T,it,i,sub){const V=await hwVocab(S.acc.track);if(!V.all.length){toast("So'zlar hali tayyor emas");return viewHome()}const st=await tkStatus(T,it,i,S.prog,null);const AV={T,it,i,st};return sub==='self'?stTask(AV,V):ldTask(AV,V)}
 /* ustoz bergan lug'at: oraliq qulflangan, progress saqlanadi */
 function ldTask(AV,V){const {T,it,i,st}=AV,P=st.P||{},N=st.N,bs=ldBs(N),ld=P.ld||{ph:1,b:0},yd=st.yd;
- const w1=yd?N:ld.ph>1?N:Math.min(N,(ld.b||0)*bs),w2=yd?N:ld.ph>1?Math.min(N,(ld.b||0)*bs):0,startW=(ld.b||0)*bs+1;
+ const dw=ldDone(ld,N),w1=yd?N:ld.ph>1?N:dw,w2=yd?N:ld.ph>1?dw:0;
  const ws=V.all.slice(it.f-1,it.to);
  app.innerHTML=topBar("So'z yodlash",true)+`<div class="wrap">
-  <div class="card rvhd"><div class="ko rvk">단어 외우기</div><div class="t-h">So'z yodlash</div><p class="t-s mute" style="margin:4px 0 0">So'zlar ${bs} tadan qismlarga bo'lingan. Xato aytsangiz — faqat shu qismning boshidan qaytasiz. Har bir tugagan qism saqlanadi: chiqib ketsangiz ham keyingi safar shu joydan davom etasiz.</p></div>
+  <div class="card rvhd"><div class="ko rvk">단어 외우기</div><div class="t-h">So'z yodlash</div><p class="t-s mute" style="margin:4px 0 0">So'zlar ${bs} tadan qismlarga bo'lingan. Xato aytsangiz — boshidan boshlamaysiz: o'sha so'z birozdan keyin yana chiqadi. Chiqib ketsangiz, qolgan joyingiz saqlanadi.</p></div>
   <div class="card ldt"><div class="ldt-k">📋 Ustoz bergan so'zlar</div><div class="ldt-r">${it.f}–${it.to}<span>-so'zlar · ${N} ta</span></div>
    <div class="ldt-s">${esc(ws.slice(0,4).map(w=>w.ko).join(' · '))}${N>4?' …':''}</div>
    <div class="ldt-p"><div><span>1-bosqich · 한 → uz</span><b>${w1}/${N}</b></div><div class="ldt-bar"><i style="width:${w1/N*100}%"></i></div>
@@ -3303,7 +3334,7 @@ function ldTask(AV,V){const {T,it,i,st}=AV,P=st.P||{},N=st.N,bs=ldBs(N),ld=P.ld|
    <p class="t-s mute" style="margin:10px 0 0">Oraliqni ustoz belgilagan, uni o'zgartirib bo'lmaydi. ${dLab(pD(T.due))} gacha.</p></div>
   ${yd?`<div class="card ldt-ok"><b>✓ So'z yodlash bajarildi</b><span class="t-s">${st.only?'Bu topshiriq bajarildi.':`Endi O'zimni tekshiraman testidan kamida ${TK_PASS}% oling.`}</span></div>
    ${st.only?'':`<button class="btn gold full" id="ldst" style="font-size:18px;padding:15px">📝 O'zimni tekshirishga o'tish</button>`}<button class="btn line full" id="lgo" style="margin-top:10px">Yana bir bor yodlash</button>`
-  :`<button class="btn gold full" id="lgo" style="font-size:18px;padding:15px">${ld.ph>1||ld.b?`Davom ettirish · ${ld.ph}-bosqich, ${startW}-so'zdan`:'Yodlashni boshlash'}</button>`}
+  :`<button class="btn gold full" id="lgo" style="font-size:18px;padding:15px">${ld.ph>1||dw?`Davom ettirish · ${ld.ph}-bosqich, ${dw}/${N}`:'Yodlashni boshlash'}</button>`}
   </div>`;
  bindSound();$('#bk').onclick=()=>viewHome();
  const go=()=>{sfx.pop();TK_CUR={tid:T.id,i,kind:'rev',voc:1};tkBoostStart(T.id+':'+i+':rev');ldRun(ws,null,{task:{tid:T.id,i},start:yd?null:ld,back:()=>tkVocOpen(T,it,i,'rev'),toSelf:st.only?null:()=>tkVocOpen(T,it,i,'self')})};
@@ -3311,42 +3342,47 @@ function ldTask(AV,V){const {T,it,i,st}=AV,P=st.P||{},N=st.N,bs=ldBs(N),ld=P.ld|
 function ldRun(words,R,opt){opt=opt||{};
  const W=words.filter(w=>w&&w.ko&&w.uz);if(!W.length){toast("Bu oraliqda so'z topilmadi");return}
  const N=W.length,bs=opt.task?ldBs(N):N;let ph=1,i=0,far=0,st='q',restarts=0,last=Date.now(),secs=0,gotPts=0,quit=false;const miss=new Array(N).fill(0),hit=new Set();const t0=Date.now();
- if(opt.start){ph=opt.start.ph===2?2:1;i=Math.min(N-1,Math.max(0,(opt.start.b||0)*bs));far=i}
- const saveLd=()=>{if(opt.task)tkVocLd(opt.task.tid,opt.task.i,{ph,b:Math.floor(i/bs)})};
+ /* topshiriqda: navbat. Xato so'z 4 kartadan keyin qaytadi, to'g'ri aytilsa qism oxirida yana bir marta so'raladi */
+ const tq=!!opt.task;let bk=0,Q=[];const nd=new Array(N).fill(0),bSz=()=>Math.min(N,(bk+1)*bs)-bk*bs,ldBlk=()=>{Q=Array.from({length:bSz()},(_,k)=>bk*bs+k)},pos=()=>bk*bs+bSz()-Q.length;
+ if(tq){if(opt.start){ph=opt.start.ph===2?2:1;bk=Math.min(Math.ceil(N/bs)-1,Math.max(0,opt.start.b||0))}ldBlk();if(opt.start&&Array.isArray(opt.start.q)){const q=opt.start.q.filter(x=>Q.includes(x));if(q.length)Q=q}i=Q[0];far=pos()}
+ const saveLd=()=>{if(tq&&!opt.task.fix)tkVocLd(opt.task.tid,opt.task.i,{ph,b:bk,q:Q.slice()})};
  const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
  /* faol vaqt: har bir bosish orasidagi vaqt, ko'pi bilan 20 soniya hisoblanadi */
  const tick=()=>{const now=Date.now(),dt=Math.min(20,(now-last)/1000);last=now;secs+=dt;if(S.preview||!S.prog)return;const d=ldDay();d.s+=dt;let got=0;while(d.s>=(d.b+1)*LD_BLOCK){d.b++;const g=award(ldBlockPts(d.b));d.p+=g;got+=g}if(got){gotPts+=got;sfx.win&&sfx.win();toast(`⏱ ${d.b*5} daqiqa · ${ptsTxt(got)} ball! Keyingi 5 daqiqa: +${ldBlockPts(d.b+1)}`);if(d.b===1)bumpStreak();save()}};
  const paint=()=>{if(quit)return;const w=W[i],ku=ph===1,d=S.prog&&!S.preview?ldDay():null;
   const front=ku?w.ko:w.uz;
-  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Yakunlash">${IC.x}</button><div class="prog"><i style="width:${(far/N)*100}%"></i></div><span class="rvcnt">${i+1}/${N}</span></div>
-   <div class="stage"><div class="ask"><span class="ldph">${ph}-bosqich · ${ku?'한 → uz':'uz → 한'}${N>bs?` · ${Math.floor(i/bs)+1}/${Math.ceil(N/bs)}-qism`:''}</span><br>${st==='q'?(ku?"Ma'nosini ichingizda ayting":"Koreyschasini ichingizda ayting"):st==='a'?"Siz aytgan javob shu bilan bir xilmi?":"So'zni bir necha marta takrorlang"}</div>
+  app.innerHTML=`<div class="lesson"><div class="lbar"><button class="x" id="xx" aria-label="Yakunlash">${IC.x}</button><div class="prog"><i style="width:${(far/N)*100}%"></i></div><span class="rvcnt">${tq?far:i+1}/${N}</span></div>
+   <div class="stage"><div class="ask"><span class="ldph">${ph}-bosqich · ${ku?'한 → uz':'uz → 한'}${N>bs?` · ${tq?bk+1:Math.floor(i/bs)+1}/${Math.ceil(N/bs)}-qism`:''}</span><br>${st==='q'?(ku?"Ma'nosini ichingizda ayting":"Koreyschasini ichingizda ayting"):st==='a'?"Siz aytgan javob shu bilan bir xilmi?":"So'zni bir necha marta takrorlang"}</div>
    <div class="wcard rvcard" id="wc">${ku?`<button class="say" id="sy" aria-label="Eshitish">${IC.say}</button>`:''}
     <div class="${ku?'k':'rvu'}">${esc(front)}</div>
     ${st!=='q'?`<div class="reveal">${ku?`<div class="u">${esc(w.uz)}</div>`:`<div class="rvk2"><button class="say in" id="sy2" aria-label="Eshitish">${IC.say}</button><span class="k">${esc(w.ko)}</span></div>`}${w.exK?`<div class="ex"><div class="ko">${esc(w.exK)}</div><div class="tr">${esc(w.exU||'')}</div></div>`:''}</div>`:`<div class="hint">O'ylab ko'ring, keyin tekshiring</div>`}
     ${miss[i]?`<div class="ldrep">${miss[i]} marta xato</div>`:''}</div>
-   ${st==='q'?`<button class="btn plum full" id="op" style="margin-top:18px">Javobni ko'rish</button>`:st==='a'?`<div class="rvbtns"><button class="btn line rvno" id="no">Xato aytdim</button><button class="btn jade rvyes" id="yes">To'g'ri aytdim</button></div>`:`<button class="btn gold full" id="rep" style="margin-top:18px">Takrorladim → ${N>bs?'qism boshidan':'tepadan'} boshlash</button>`}
-   <div class="ldpts t-s mute"><span>Eng uzoq: <b>${far}/${N}</b></span><span>Boshidan: <b>${restarts}</b></span><span>Bugun: <b>${d?Math.floor(d.s/60):Math.floor(secs/60)} daq</b>${d?` · <b>${ptsTxt(d.p)}</b> ball`:''}</span></div>
+   ${st==='q'?`<button class="btn plum full" id="op" style="margin-top:18px">Javobni ko'rish</button>`:st==='a'?`<div class="rvbtns"><button class="btn line rvno" id="no">Xato aytdim</button><button class="btn jade rvyes" id="yes">To'g'ri aytdim</button></div>`:`<button class="btn gold full" id="rep" style="margin-top:18px">${tq?'Takrorladim → davom etish':'Takrorladim → tepadan boshlash'}</button>${tq?'<p class="t-s mute" style="text-align:center;margin:8px 0 0">Bu so\'z birozdan keyin yana chiqadi.</p>':''}`}
+   <div class="ldpts t-s mute">${tq?`<span>Yodlandi: <b>${far}/${N}</b></span><span>Shu qismda qoldi: <b>${Q.length}</b></span>`:`<span>Eng uzoq: <b>${far}/${N}</b></span><span>Boshidan: <b>${restarts}</b></span>`}<span>Bugun: <b>${d?Math.floor(d.s/60):Math.floor(secs/60)} daq</b>${d?` · <b>${ptsTxt(d.p)}</b> ball`:''}</span></div>
    <button class="btn line full" id="fin" style="margin-top:14px">Yakunlash</button></div></div>`;
   window.scrollTo(0,0);
   $('#xx').onclick=finish;$('#fin').onclick=()=>{sfx.pop();finish()};
   const sy=$('#sy');if(sy)sy.onclick=e=>{e.stopPropagation();speak(w.ko)};const sy2=$('#sy2');if(sy2)sy2.onclick=e=>{e.stopPropagation();speak(w.ko)};
   if(st==='q'){const rv=()=>{tick();st='a';sfx.pop();paint();if(!ku)speak(w.ko)};$('#op').onclick=rv;$('#wc').onclick=rv}
-  else if(st==='a'){$('#yes').onclick=()=>{tick();sfx.ok();st='q';i++;if(i>far)far=i;if(N>bs&&i%bs===0&&i<N){saveLd();toast(`✓ ${i/bs}-qism tayyor (${i}/${N}) — saqlandi`)}next()};$('#no').onclick=()=>{tick();sfx.bad&&sfx.bad();miss[i]++;if(!hit.has(i)){hit.add(i);try{srsHit(w,false)}catch(e){}}st='r';paint()}}
-  else{$('#rep').onclick=()=>{tick();sfx.pop();st='q';i=Math.floor(i/bs)*bs;restarts++;next()}}
+  else if(st==='a'){$('#yes').onclick=()=>{tick();sfx.ok();st='q';if(tq){Q.shift();if(nd[i]>0&&--nd[i]>0&&Q.length)Q.push(i);else nd[i]=0;far=pos();
+    if(Q.length){i=Q[0];if(far%5===0)saveLd();return show()}
+    if((bk+1)*bs<N){bk++;ldBlk();i=Q[0];saveLd();toast(`✓ ${bk}-qism tayyor (${far}/${N}) — saqlandi`);return show()}i=N;return next()}
+   i++;if(i>far)far=i;next()};$('#no').onclick=()=>{tick();sfx.bad&&sfx.bad();miss[i]++;nd[i]=2;if(!hit.has(i)){hit.add(i);try{srsHit(w,false)}catch(e){}}st='r';paint()}}
+  else{$('#rep').onclick=()=>{tick();sfx.pop();st='q';if(tq){Q.shift();Q.splice(Math.min(4,Q.length),0,i);i=Q[0];return show()}i=0;restarts++;next()}}
  };
  const show=()=>{paint();if(ph===1&&st==='q')setTimeout(()=>speak(W[i].ko),200)};
- const next=()=>{if(i>=N){if(ph===1){ph=2;i=0;far=0;st='q';saveLd();toast("1-bosqich tugadi! Endi o'zbekchasidan koreyschasiga");setTimeout(show,300);return}return done(true)}show()};
+ const next=()=>{if(i>=N){if(ph===1){ph=2;i=0;far=0;st='q';if(tq){bk=0;ldBlk();nd.fill(0)}saveLd();toast("1-bosqich tugadi! Endi o'zbekchasidan koreyschasiga");setTimeout(show,300);return}return done(true)}show()};
  const finish=()=>{tick();done(false)};
- const done=all=>{quit=true;hush();if(opt.task&&!all)saveLd();if(opt.task){if(all)tkHit('rev',N,{rd:1,ld:null})}else if(all||secs>=300)tkHit('rev',all?N:Math.max(far,1));if(!S.preview&&S.prog)save();const hard=W.map((w,k)=>[w,miss[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);const d=S.prog&&!S.preview?ldDay():null;
+ const done=all=>{quit=true;hush();if(opt.task&&!all)saveLd();if(opt.task){if(all){if(opt.task.fix)tkPatch(opt.task.tid,opt.task.i,o=>{o.w=null});else tkHit('rev',N,{rd:1,ld:null})}}else if(all||secs>=300)tkHit('rev',all?N:Math.max(far,1));if(!S.preview&&S.prog)save();const hard=W.map((w,k)=>[w,miss[k]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);const d=S.prog&&!S.preview?ldDay():null;
   app.innerHTML=`<div class="win"><div class="card"><div class="ko rvk" style="margin-bottom:6px;color:#b0741c">단어 외우기</div>
    <div class="t-x">${all?'Hammasi yodlandi!':fmtSecs(Math.round((Date.now()-t0)/1000))}</div>
-   <p class="mute" style="margin:8px 0 0">${all?`${N} ta so'z ikkala tomonga ham xatosiz aytildi.`:`${ph}-bosqich · eng uzoq yetgan joy ${far}/${N}.`} Bu safar ${restarts} marta boshidan boshladingiz.</p>
+   <p class="mute" style="margin:8px 0 0">${tq?(all?`${N} ta so'zning hammasini ikkala tomonga ham aytdingiz.`:`${ph}-bosqich · ${far}/${N} so'z yodlandi.${opt.task.fix?'':' Qolgan joyingiz saqlandi.'}`):`${all?`${N} ta so'z ikkala tomonga ham xatosiz aytildi.`:`${ph}-bosqich · eng uzoq yetgan joy ${far}/${N}.`} Bu safar ${restarts} marta boshidan boshladingiz.`}</p>
    <div class="ldpts" style="justify-content:center;gap:22px"><span><b>${ptsTxt(gotPts)}</b> ball</span><span><b>${Math.floor(secs/60)}</b> daqiqa faol</span>${d?`<span>Bugun jami: <b>${Math.floor(d.s/60)}</b> daq</span>`:''}</div>
    ${d?`<p class="t-s mute" style="margin:10px 0 0">Keyingi ${5-Math.floor((d.s%LD_BLOCK)/60)} daqiqada yana +${ldBlockPts(d.b+1)} ball.</p>`:''}
    ${hard.length?`<div class="t-s" style="margin-top:14px;text-align:start"><b>Eng qiyin so'zlar:</b> ${hard.map(h=>`<span class="ko">${esc(h[0].ko)}</span> (${h[1]})`).join(', ')}</div>`:''}
    <div class="row" style="margin-top:18px"><button class="btn line grow" id="la">Yana</button><button class="btn grow" id="lb">Lug'at</button></div></div></div>`;
   bindSound();$('#la').onclick=()=>opt.back?opt.back():ldRun(W,R);$('#lb').onclick=()=>(TRACKS[S.acc.track]||{}).vocab?viewPath():viewHVocab();
-  if(opt.task){const lb=$('#lb');if(all&&opt.toSelf){lb.textContent="O'zimni tekshirish →";lb.classList.add('gold');lb.onclick=()=>{sfx.pop();opt.toSelf()}}else{lb.textContent='Bosh sahifa';lb.onclick=()=>{sfx.pop();viewHome()}}}
+  if(opt.task){const lb=$('#lb');if(all&&opt.toSelf){lb.textContent=opt.task.fix?'Testni qayta topshirish →':"O'zimni tekshirish →";lb.classList.add('gold');lb.onclick=()=>{sfx.pop();opt.toSelf()}}else{lb.textContent='Bosh sahifa';lb.onclick=()=>{sfx.pop();viewHome()}}}
   if(all){setTimeout(()=>sfx.win&&sfx.win(),150);confetti()}};
  show();
 }
@@ -3944,22 +3980,27 @@ async function tAnalysis(){
 }
 /* ---------- grammatikaga misol: o'quvchi yozadi, ustoz tekshiradi (msgs/{login}.gx) ---------- */
 const GX_PTS=10;
-async function gxCard(box,c){if(!box||!S.acc||S.acc.teacher)return;
+async function gxCard(box,c,tk){if(!box||!S.acc||S.acc.teacher)return;
  let d=S.preview?null:await msgLoad(S.acc.login);if(d===undefined)return;const mine=((d&&d.gx)||[]).filter(x=>x.c===c.id).slice(-5).reverse();
  const st=x=>x.st===1?`<span class="gxs ok">✓ To'g'ri</span>`:x.st===2?`<span class="gxs bad">✗ Xato bor</span>`:`<span class="gxs wait">⏳ Ustoz tekshirmoqda</span>`;
- box.innerHTML=`<div class="card gxc"><div class="gxh"><span class="gxi">✍️</span><div class="grow"><div class="t-h" style="font-size:21px">Misol yozing</div><div class="t-s">«<span class="ko">${esc(c.t)}</span>» bilan o'zingiz gap tuzing. Ustoz tekshirib javob beradi${GX_PTS?`, to'g'ri bo'lsa <b>+${GX_PTS} ball</b>`:''}.</div></div></div>
+ box.innerHTML=`<div class="card gxc"><div class="gxh"><span class="gxi">✍️</span><div class="grow"><div class="t-h" style="font-size:21px">Misol yozing</div><div class="t-s">«<span class="ko">${esc(c.t)}</span>» bilan o'zingiz gap tuzing. Ustoz tekshirib javob beradi${GX_PTS?`, to'g'ri bo'lsa <b>+${GX_PTS} ball</b>`:''}.</div></div></div>${tk?(()=>{const o=gxOk((d&&d.gx)||[],c.id,tk.at),k=Math.min(tk.n,o.k);return `<div class="gxtk ${k>=tk.n?'ok':''}"><b>${k>=tk.n?'✓ ':''}Topshiriq: ${k}/${tk.n} misol</b><span>${k>=tk.n?'Bu grammatika bajarildi.':o.bad?`${o.bad} tasida xato bor — yangi gap yozing.`:"Har xil, to'liq gaplar yozing."}</span></div>`})():''}
   <textarea id="gxt" rows="3" placeholder="Masalan: ${esc((c.ex[0]||[''])[0])}" maxlength="400"></textarea>
   <button class="btn gold full gxsend" id="gxs">Ustozga yuborish</button>
   ${mine.length?`<div class="gxl">${mine.map(x=>`<div class="gxr"><div class="ko gxx">${esc(x.x)}</div>${st(x)}${x.cm?`<div class="gxcm">💬 ${esc(x.cm)}</div>`:''}</div>`).join('')}</div>`:''}</div>`;
- $('#gxs').onclick=async()=>{const x=$('#gxt').value.trim();if(x.length<3){toast('Gap yozing');return}if(S.preview){toast("Ko'rish rejimida yuborilmaydi");return}const b=$('#gxs');b.disabled=true;
-  try{let d2=await Store.B.get('msgs',S.acc.login);d2=d2||msgNew();d2.gx=(d2.gx||[]).concat([{id:msgId(),c:c.id,t:c.t,x,at:Date.now(),st:0}]).slice(-200);d2.name=S.acc.name||S.acc.login;d2.group=S.acc.group||'';d2.gxl=Date.now();await Store.B.set('msgs',S.acc.login,d2);MSG=d2;
-   try{msgNotify(`✍️ Grammatika misoli (${c.t}): ${x}`)}catch(e){}sfx.ok();toast('Yuborildi! Ustoz tekshirib javob beradi');gxCard(box,c)}catch(e){toast("Yuborib bo'lmadi");b.disabled=false}};
+ $('#gxs').onclick=async()=>{const x=$('#gxt').value.trim();if(x.length<3){toast('Gap yozing');return}let nf=0;
+  if(tk){const j=gxJunk(x);if(j){toast(j);return}const h=gxN(x);if((c.ex||[]).some(e=>gxN(e[0])===h)){toast("Bu kartadagi tayyor misol. O'zingiz gap tuzing");return}
+   if(((d&&d.gx)||[]).some(y=>y.c===c.id&&gxN(y.x)===h)){toast('Bu gapni avval yuborgansiz. Boshqasini yozing');return}
+   if(!gmHas(c,x)){if(!await confirmBox(`Gapingizda «${c.t}» ko'rinmadi. Shundayligicha ustozga yuborasizmi?`,'Yuborish'))return;nf=1}}
+  if(S.preview){toast("Ko'rish rejimida yuborilmaydi");return}const b=$('#gxs');b.disabled=true;
+  try{let d2=await Store.B.get('msgs',S.acc.login);d2=d2||msgNew();d2.gx=(d2.gx||[]).concat([Object.assign({id:msgId(),c:c.id,t:c.t,x,at:Date.now(),st:0},nf?{nf:1}:{})]).slice(-200);d2.name=S.acc.name||S.acc.login;d2.group=S.acc.group||'';d2.gxl=Date.now();await Store.B.set('msgs',S.acc.login,d2);MSG=d2;
+   try{msgNotify(`✍️ Grammatika misoli (${c.t}): ${x}`)}catch(e){}sfx.ok();toast('Yuborildi! Ustoz tekshirib javob beradi');gxCard(box,c,tk)}catch(e){toast("Yuborib bo'lmadi");b.disabled=false}};
 }
 async function gxHome(box){if(!box||(S.preview&&!(S.acc&&S.acc.group))||!S.acc)return;const d=await msgLoad(S.acc.login);if(!d||!document.body.contains(box))return;
  const nw=(d.gx||[]).filter(x=>x.st&&!x.sn);if(!nw.length)return;let pts=0;nw.forEach(x=>{if(x.st===1&&!x.pa){pts+=award(GX_PTS);x.pa=1}x.sn=1});
  try{await Store.B.set('msgs',S.acc.login,d);MSG=d}catch(e){}if(pts)save();
- box.innerHTML=`<div class="card gxhome"><div class="gxh"><span class="gxi">✍️</span><div class="grow"><div class="t-h" style="font-size:20px">Ustoz misolingizni tekshirdi</div>${pts?`<div class="t-s"><b>+${pts} ball</b> qo'shildi</div>`:''}</div></div>${nw.map(x=>`<div class="gxr"><div class="t-s mute ko">${esc(x.t)}</div><div class="ko gxx">${esc(x.x)}</div>${x.st===1?`<span class="gxs ok">✓ To'g'ri</span>`:`<span class="gxs bad">✗ Xato bor</span>`}${x.cm?`<div class="gxcm">💬 ${esc(x.cm)}</div>`:''}</div>`).join('')}<button class="btn line full" id="gxok" style="margin-top:10px">Tushundim</button></div>`;
- $('#gxok').onclick=()=>{box.innerHTML=''};if(pts)try{confetti(50)}catch(e){}}
+ box.innerHTML=`<div class="card gxhome"><div class="gxh"><span class="gxi">✍️</span><div class="grow"><div class="t-h" style="font-size:20px">Ustoz misolingizni tekshirdi</div>${pts?`<div class="t-s"><b>+${pts} ball</b> qo'shildi</div>`:''}</div></div>${nw.map(x=>`<div class="gxr"><div class="t-s mute ko">${esc(x.t)}</div><div class="ko gxx">${esc(x.x)}</div>${x.st===1?`<span class="gxs ok">✓ To'g'ri</span>`:`<span class="gxs bad">✗ Xato bor</span>`}${x.cm?`<div class="gxcm">💬 ${esc(x.cm)}</div>`:''}${x.st===2?`<button class="btn gold full" data-gxre="${esc(x.c)}" style="margin-top:8px">✍️ Qayta yozish</button>`:''}</div>`).join('')}<button class="btn line full" id="gxok" style="margin-top:10px">Tushundim</button></div>`;
+ $('#gxok').onclick=()=>{box.innerHTML=''};
+ box.querySelectorAll('[data-gxre]').forEach(b=>b.onclick=async()=>{sfx.pop();const id=b.dataset.gxre;try{const D=await tkLoad(S.acc.group);for(const {T,F} of tkShown(D,S.acc.login,S.acc.track)){const x=F.find(y=>y.it.t==='gram'&&(y.it.c||[]).includes(id));if(x){tkBoostStart(T.id+':'+x.i);await tkGramOpen(T,x.it,x.i);const bk=()=>tkGramOpen(T,x.it,x.i);bk._tk=x.it.c;if(x.it.n)bk._gx={n:x.it.n,at:T.at};return viewGCard(id,bk)}}}catch(e){}viewGCard(id,viewHome)});if(pts)try{confetti(50)}catch(e){}}
 let gxTab='new';
 async function tGx(){
  const c=$('#tc');let all={};try{all=await Store.B.list('msgs')}catch(e){c.innerHTML=`<div class="card">Xabarlarni yuklab bo'lmadi.</div>`;return}if(tTab!=='gx')return;
@@ -3967,7 +4008,7 @@ async function tGx(){
  const nw=items.filter(i=>!i.x.st).sort((a,b)=>a.x.at-b.x.at),dn=items.filter(i=>i.x.st).sort((a,b)=>(b.x.rt||0)-(a.x.rt||0)).slice(0,40),list=gxTab==='new'?nw:dn;
  c.innerHTML=`<div class="card gxtop"><div class="t-h" style="font-size:22px">✍️ Grammatika misollari</div><p class="t-s mute" style="margin:4px 0 0">O'quvchilar grammatika sahifasidan yuborgan gaplari. «To'g'ri» deb belgilangan misol uchun o'quvchiga +${GX_PTS} ball beriladi.</p></div>
   <div class="rvseg" style="margin-bottom:14px"><button class="${gxTab==='new'?'on':''}" data-gt="new">Yangi <em>${nw.length}</em></button><button class="${gxTab==='done'?'on':''}" data-gt="done">Tekshirilgan</button></div>
-  ${list.length?list.map(i=>`<div class="card gxq ${i.x.st===1?'ok':i.x.st===2?'bad':''}"><div class="row"><b class="grow">${esc(i.nm)}</b><span class="t-s mute">${fmtDate(i.x.at)}</span></div><div class="gxg ko">${esc(i.x.t)}</div><div class="gxbig ko">${esc(i.x.x)}</div>
+  ${list.length?list.map(i=>`<div class="card gxq ${i.x.st===1?'ok':i.x.st===2?'bad':''}"><div class="row"><b class="grow">${esc(i.nm)}</b><span class="t-s mute">${fmtDate(i.x.at)}</span></div><div class="gxg ko">${esc(i.x.t)}</div><div class="gxbig ko">${esc(i.x.x)}</div>${i.x.nf&&!i.x.st?`<div class="gxnf">⚠ Gapda «<span class="ko">${esc(i.x.t)}</span>» topilmadi — e'tibor bering</div>`:''}
    ${i.x.st?`<div class="t-s" style="margin-top:8px">${i.x.st===1?'✓ To\'g\'ri':'✗ Xato bor'}${i.x.cm?` · 💬 ${esc(i.x.cm)}`:''}</div>`:`<textarea data-cm="${esc(i.x.id)}" rows="2" placeholder="Izoh (ixtiyoriy): xatosi yoki to'g'ri varianti"></textarea><div class="row" style="gap:10px;margin-top:10px"><button class="btn red grow gxb" data-gr="${esc(i.l)}|${esc(i.x.id)}|2">✗ Xato bor</button><button class="btn jade grow gxb" data-gr="${esc(i.l)}|${esc(i.x.id)}|1">✓ To'g'ri</button></div>`}</div>`).join(''):`<div class="card mute" style="text-align:center">${gxTab==='new'?'Yangi misol yo\'q 👍':'Hali tekshirilgan misol yo\'q'}</div>`}`;
  c.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{gxTab=b.dataset.gt;tGx()});
  c.querySelectorAll('[data-gr]').forEach(b=>b.onclick=async()=>{const [l,id,v]=b.dataset.gr.split('|'),cm=(c.querySelector(`[data-cm="${id}"]`)||{}).value||'';b.disabled=true;
@@ -4271,32 +4312,41 @@ async function viewSelfTest(){
  draw();
 }
 /* ustoz bergan lug'at bo'yicha test: oraliq qulflangan, avval So'z yodlash, qabul — kamida 80% */
-function stTask(AV,V){const {T,it,i,st}=AV,P=st.P||{},N=st.N,tr=S.acc.track,sv=LS.get(SELF_LS+tr,null)||{};let n=[10,20,30,50].includes(sv.n)?sv.n:20,spd=sv.s==null?1:sv.s;
+function stTask(AV,V){const {T,it,i,st}=AV,P=st.P||{},N=st.N,tr=S.acc.track,sv=LS.get(SELF_LS+tr,null)||{};const n=tkQn(N);let spd=sv.s==null?1:sv.s;
+ /* yiqilgan testdagi xato so'zlarni yodlash */
+ const fix=()=>{const w=(((S.prog.tk||{})[T.id]||{})[i]||{}).w||[],ws=w.map(k=>V.all[k]).filter(Boolean);if(!ws.length)return tkVocOpen(T,it,i,'self');ldRun(ws,null,{task:{tid:T.id,i,fix:1},back:()=>tkVocOpen(T,it,i,'self'),toSelf:()=>tkVocOpen(T,it,i,'self')})};
  const head=`<div class="card sth"><div class="ko rvk" style="color:#e9c25a">자가 시험</div><div class="t-h" style="color:#fff">O'zimni tekshiraman</div><p class="t-s" style="margin:4px 0 0;opacity:.9">Ustoz bergan so'zlar bo'yicha test. Kamida ${TK_PASS}% olsangiz — topshiriq qabul qilinadi.</p></div>
   <div class="card ldt"><div class="ldt-k">📋 Ustoz bergan so'zlar</div><div class="ldt-r">${it.f}–${it.to}<span>-so'zlar · ${N} ta</span></div><p class="t-s mute" style="margin:8px 0 0">Oraliqni ustoz belgilagan, uni o'zgartirib bo'lmaydi.${P.t!=null?` Eng yaxshi natijangiz: <b>${P.t}%</b>.`:''}</p></div>`;
  if(!st.yd){app.innerHTML=topBar("O'zimni tekshiraman",true)+`<div class="wrap">${head}<div class="card ldt-wait"><b>Avval So'z yodlashni tugating</b><span class="t-s">Test so'z yodlash tugagandan keyin ochiladi. Hozir: ${Math.round((st.yp||0)*100)}%.</span></div><button class="btn gold full" id="ldgo" style="font-size:18px;padding:15px">🧩 So'z yodlashga o'tish</button></div>`;
   bindSound();$('#bk').onclick=()=>viewHome();$('#ldgo').onclick=()=>{sfx.pop();tkVocOpen(T,it,i,'rev')};return}
- const draw=()=>{app.innerHTML=topBar("O'zimni tekshiraman",true)+`<div class="wrap">${head}<div class="card"><div class="gml" style="margin-top:0">Nechta savol?</div><div class="rvseg">${[10,20,30,50].map(k=>`<button class="${n===k?'on':''}" data-n="${k}">${k} ta</button>`).join('')}</div>
+ const wr=(P.w||[]).map(k=>V.all[k]).filter(Boolean);
+ if(!st.ok&&wr.length){app.innerHTML=topBar("O'zimni tekshiraman",true)+`<div class="wrap">${head}<div class="card ldt-wait"><b>Avval ${wr.length} ta xato so'zni yodlang</b><span class="t-s">Oxirgi testda shu so'zlarda adashdingiz. Ularni yodlab bo'lsangiz, test qayta ochiladi.</span></div>
+   <button class="btn gold full" id="ldfx" style="font-size:18px;padding:15px">🧩 Xato so'zlarni yodlash (${wr.length})</button>
+   <div class="card" style="margin-top:14px"><div class="wlist hwwl">${wr.map(w=>`<div data-say="${esc(w.ko)}"><span class="ko" style="font-size:18px">${esc(w.ko)}</span><span class="mute t-s" style="text-align:end">${esc(w.uz)}</span></div>`).join('')}</div></div></div>`;
+  bindSound();$('#bk').onclick=()=>viewHome();app.querySelectorAll('[data-say]').forEach(d=>d.onclick=()=>speak(d.dataset.say));$('#ldfx').onclick=()=>{sfx.pop();fix()};return}
+ const draw=()=>{app.innerHTML=topBar("O'zimni tekshiraman",true)+`<div class="wrap">${head}<div class="card"><div class="stqn"><b>${n}</b><span>ta savol<small>o'tish uchun kamida ${Math.ceil(n*TK_PASS/100)} tasini to'g'ri toping</small></span></div>
    <div class="gml">Tezlik</div><div class="rvseg">${[[1,'Oddiy'],[0.7,'Tez'],[0,'Vaqtsiz']].map(([k,l])=>`<button class="${spd===k?'on':''}" data-s="${k}">${l}</button>`).join('')}</div></div>
    <button class="btn gold full stgo2" id="stgo2">📝 Testni boshlash</button></div>`;
   bindSound();$('#bk').onclick=()=>viewHome();
-  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;sfx.pop();draw()});app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{spd=+b.dataset.s;sfx.pop();draw()});
-  $('#stgo2').onclick=()=>{LS.set(SELF_LS+tr,Object.assign(sv,{n,s:spd}));const a0=it.f-1,a1=it.to,steps=hwSteps(V.all,a0,a1,n,1,(S.prog.mistakes||{})[tr]);if(!steps.length){toast("Bu oraliqda so'z topilmadi");return}
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{spd=+b.dataset.s;sfx.pop();draw()});
+  $('#stgo2').onclick=()=>{LS.set(SELF_LS+tr,Object.assign(sv,{s:spd}));const a0=it.f-1,a1=it.to,steps=hwSteps(V.all,a0,a1,n,1,(S.prog.mistakes||{})[tr]);if(!steps.length){toast("Bu oraliqda so'z topilmadi");return}
    const fresh=V.all.slice(a0,a1);sfx.pop();TK_CUR={tid:T.id,i,kind:'self',voc:1};tkBoostStart(T.id+':'+i+':self');
-   runFlow({steps,pool:fresh.length>=8?fresh:V.all.slice(Math.max(0,a0-40),Math.max(a1,a0+40)),all:V.all,mode:'hw',pts:Object.assign({},CTX.lesson,{wk:'s'+tr+':'}),tmr:hwTmr({spd}),onExit:()=>tkVocOpen(T,it,i,'self'),onDone:res=>selfDone(steps,res,[it.f,it.to],V.vocab,{again:()=>tkVocOpen(T,it,i,'self')})})}};
+   runFlow({steps,pool:fresh.length>=8?fresh:V.all.slice(Math.max(0,a0-40),Math.max(a1,a0+40)),all:V.all,mode:'hw',pts:Object.assign({},CTX.lesson,{wk:'s'+tr+':'}),tmr:hwTmr({spd}),onExit:()=>tkVocOpen(T,it,i,'self'),onDone:res=>selfDone(steps,res,[it.f,it.to],V.vocab,{again:()=>tkVocOpen(T,it,i,'self'),fix,spd,ix:w=>V.all.indexOf(w)})})}};
  draw()}
 function selfDone(steps,res,r,vocab,task){
  const tr=S.acc.track,ok=steps.filter(s=>s.ok).length,n=steps.length,pct=n?Math.round(ok/n*100):0,wm=new Map();
  steps.filter(s=>!s.ok).forEach(s=>{if(!wm.has(s.w.ko))wm.set(s.w.ko,s.w)});
  if(!S.preview){if(vocab){const m=new Set(S.prog.mistakes[tr]||[]);steps.filter(s=>!s.ok).forEach(s=>m.add(s.w.i));S.prog.mistakes[tr]=[...m]}const st=S.prog.self=S.prog.self||{n:0,best:0};st.n++;st.last={at:Date.now(),f:r[0],t:r[1],ok,n};bumpStreak();save()}
- if(!res.quit)tkHit('self',pct);if(pct>=80&&!res.quit)sfx.win();
- const msg=task&&!res.quit?(pct>=TK_PASS?`Topshiriq qabul qilindi — ${pct}%! Barakalla.`:`${pct}% — topshiriq hali qabul qilinmadi, kamida ${TK_PASS}% kerak. Xato so'zlarni yana yodlab, testni qayta topshiring.`):res.quit?"Test oxirigacha ishlanmadi.":pct>=90?"A'lo! Bu so'zlarni juda yaxshi bilasiz.":pct>=75?"Yaxshi! Xato so'zlarni yana takrorlang.":pct>=50?"Yomon emas — xato so'zlarni qayta yodlang.":"Bu so'zlarni hali yaxshi bilmaysiz — qayta yodlang.";
+ const wIx=task&&task.ix?[...wm.values()].map(task.ix).filter(k=>k>=0):[];
+ /* n — urinishlar, h — tarix, w — hozir yodlanishi kerak bo'lgan xato so'zlar, wa — shu topshiriqdagi hamma xato so'zlar */
+ if(!res.quit)tkHit('self',pct,task?o=>({n:(o.n||0)+1,h:(o.h||[]).concat([{at:Date.now(),p:pct,q:n,s:task.spd}]).slice(-8),w:pct>=TK_PASS||(o.t||0)>=TK_PASS?null:wIx,wa:[...new Set([...(o.wa||[]),...wIx])].slice(-60)}):null);if(pct>=80&&!res.quit)sfx.win();
+ const msg=task&&!res.quit?(pct>=TK_PASS?`Topshiriq qabul qilindi — ${pct}%! Barakalla.`:`${pct}% — topshiriq hali qabul qilinmadi, kamida ${TK_PASS}% kerak. Avval xato so'zlarni yodlang, keyin test qayta ochiladi.`):res.quit?"Test oxirigacha ishlanmadi.":pct>=90?"A'lo! Bu so'zlarni juda yaxshi bilasiz.":pct>=75?"Yaxshi! Xato so'zlarni yana takrorlang.":pct>=50?"Yomon emas — xato so'zlarni qayta yodlang.":"Bu so'zlarni hali yaxshi bilmaysiz — qayta yodlang.";
  app.innerHTML=`<div class="win"><div class="card"><div class="hwk ko" style="margin-bottom:6px">자가 시험</div><div class="t-x">${ok} / ${n}</div><p class="mute" style="margin:8px 0 0">${esc(msg)}</p>
   <div class="stats"><div class="stat a"><b>${pct}%</b><span>natija</span></div><div class="stat b"><b>${r[0]}–${r[1]}</b><span>so'zlar</span></div><div class="stat c"><b>${fmtSecs(res.secs||0)}</b><span>vaqt</span></div></div>
   ${wm.size?`<div class="t-s" style="font-weight:700;text-align:start">Xato qilingan so'zlar (${wm.size}) · xato daftariga tushdi</div><div class="wlist hwwl">${[...wm.values()].slice(0,40).map(w=>`<div data-say="${esc(w.ko)}"><span class="ko" style="font-size:18px">${esc(w.ko)}</span><span class="mute t-s" style="text-align:end">${esc(w.uz)}</span></div>`).join('')}</div>`:''}
-  <button class="btn gold full" id="sa" style="margin-bottom:10px">🔁 Yana bir test</button><div class="row" style="gap:10px"><button class="btn line grow" id="sp">Lug'at</button><button class="btn line grow" id="sh">Bosh sahifa</button></div></div></div>`;
+  ${task?(pct>=TK_PASS||res.quit||!wm.size?`<button class="btn gold full" id="sh">Bosh sahifa</button>`:`<button class="btn gold full" id="sa" style="margin-bottom:10px;font-size:18px;padding:15px">🧩 Xato so'zlarni yodlash (${wm.size})</button><button class="btn line full" id="sh">Bosh sahifa</button>`):`<button class="btn gold full" id="sa" style="margin-bottom:10px">🔁 Yana bir test</button><div class="row" style="gap:10px"><button class="btn line grow" id="sp">Lug'at</button><button class="btn line grow" id="sh">Bosh sahifa</button></div>`}</div></div>`;
  window.scrollTo(0,0);app.querySelectorAll('[data-say]').forEach(d=>d.onclick=()=>speak(d.dataset.say));
- $('#sa').onclick=()=>{sfx.pop();task&&task.again?task.again():viewSelfTest()};$('#sp').onclick=()=>{sfx.pop();viewPath()};$('#sh').onclick=()=>{sfx.pop();viewHome()}}
+ const sa=$('#sa');if(sa)sa.onclick=()=>{sfx.pop();task?(task.fix?task.fix():task.again()):viewSelfTest()};const sp=$('#sp');if(sp)sp.onclick=()=>{sfx.pop();viewPath()};$('#sh').onclick=()=>{sfx.pop();viewHome()}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stgo');if(b){sfx.pop();scrollTo(0,0);viewSelfTest()}const r=e.target.closest&&e.target.closest('#vrev');if(r){sfx.pop();scrollTo(0,0);viewRev()}const l=e.target.closest&&e.target.closest('#ldgo');if(l){sfx.pop();scrollTo(0,0);viewLearn()}});
 
 /* ---------- ustoz: guruhlararo reyting ---------- */
@@ -4373,25 +4423,30 @@ function tkLabel(it){const n=it.n||0;if(it.per){const k=Object.keys(it.per).leng
 function tkFor(T,login){const out=[];if(T.who&&!T.who.includes(login))return out;T.items.forEach((it,i)=>{if(it.per){const v=it.per[login];if(!v)return;out.push({it:Object.assign({},it,v,{per:null}),i})}else out.push({it,i})});return out}
 async function tkStatus(T,it,i,prog,msgs){const tk=((prog.tk||{})[T.id]||{})[i],t=tp(prog,T.track);
  if(it.t==='voc'){const P=tk||{},N=Math.max(1,it.to-it.f+1),yd=!!P.rd||(P.r!=null&&T.at<TK_NEW),ok=(P.t||0)>=TK_PASS,yp=yd?1:tkLdFrac(P.ld,N);
-  return{done:yd&&ok,txt:`yodlash ${yd?'✓':Math.round(yp*100)+'%'} · test ${P.t!=null?P.t+'%':'—'}${P.t!=null&&!ok?` (${TK_PASS}% kerak)`:''}`,P,N,yd,ok,yp}}
+  return{done:yd&&ok,txt:`yodlash ${yd?'✓':Math.round(yp*100)+'%'} · test ${P.t!=null?P.t+'%':'—'}${P.t!=null&&!ok?` (${TK_PASS}% kerak)`:''}${!ok&&(P.w||[]).length?` · ${P.w.length} ta xato so'zni yodlang`:''}`,P,N,yd,ok,yp}}
  if(it.t==='learn'){const ok=[];for(let u=it.u1;u<=it.u2;u++)ok.push(unitPassed(t,u));const k=ok.filter(Boolean).length;return{done:k===ok.length,txt:`${k}/${ok.length} bo'lim`}}
  if(it.t==='gram'){const G=(msgs&&msgs.gx)||[],n=it.n||0;if(!n){const GG=await loadGram(T.track).catch(()=>null);const k=(it.c||[]).filter(id=>{const c=GG&&GG.all.find(x=>x.id===id);return c&&gPassed(t,c)}).length;return{done:k===(it.c||[]).length,txt:`${k}/${(it.c||[]).length}`}}
-  const per=(it.c||[]).map(id=>G.filter(x=>x.c===id&&x.at>=T.at).length),k=per.reduce((s,x)=>s+Math.min(x,n),0),all=(it.c||[]).length*n;return{done:k>=all,txt:`${k}/${all} misol`}}
+  const per=(it.c||[]).map(id=>gxOk(G,id,T.at).k),k=per.reduce((s,x)=>s+Math.min(x,n),0),all=(it.c||[]).length*n;return{done:k>=all,txt:`${k}/${all} misol`}}
  if(it.t==='qt'){const q=(t.qt||{})[it.x]||{},hit=Object.values(q).some(e=>e&&e.t>=T.at);return{done:hit||!!tk,txt:hit?'ishlandi':''}}
  if(it.t==='self'||it.t==='rev'){const P=tk||{},N=Math.max(1,it.to-it.f+1),old=T.at<TK_NEW&&P.s!=null,yd=it.t==='self'||!!P.rd||old,ok=(P.t||0)>=TK_PASS||(old&&it.t==='self'),yp=yd?1:tkLdFrac(P.ld,N);
   return it.t==='rev'?{done:yd,txt:yd?'bajarildi':`${Math.round(yp*100)}%`,P,N,yd,ok,yp,only:1}:{done:ok,txt:P.t!=null?`eng yaxshi ${P.t}% · ${TK_PASS}% kerak`:(old?P.s+'%':''),P,N,yd:true,ok,yp:1,only:1}}
- if(tk)return{done:true,txt:'✓'};return{done:false,txt:''}}
+ if(tk)return{done:true,txt:'✓',ans:tk.ans||'',at:tk.at};return{done:false,txt:''}}
 /* lug'at topshirig'i: avval So'z yodlash (butun oraliq, 20 talik qismlar bilan), keyin O'zimni tekshiraman — kamida 80% */
 const TK_PASS=80,LD_BS=20,TK_NEW=Date.UTC(2026,11,22,17,30); /* shu vaqtdan oldin berilgan lug'atlarda eski «yodlash ✓» ham hisoblanadi */
 const ldBs=N=>N>25?LD_BS:N;
-function tkLdFrac(ld,N){if(!ld)return 0;const bs=ldBs(N),w=Math.min(N,(ld.b||0)*bs);return Math.min(.99,((ld.ph||1)-1)*.5+w/N*.5)}
+/* ld={ph:bosqich,b:qism,q:[qismda qolgan so'zlar]} — nechta so'z yodlangani */
+function ldDone(ld,N){if(!ld)return 0;const bs=ldBs(N),a=Math.min(N,(ld.b||0)*bs),sz=Math.min(N,a+bs)-a;return a+(Array.isArray(ld.q)?Math.max(0,sz-ld.q.length):0)}
+function tkLdFrac(ld,N){if(!ld)return 0;return Math.min(.99,((ld.ph||1)-1)*.5+ldDone(ld,N)/N*.5)}
+/* topshiriq testi: savol sonini platforma belgilaydi */
+const tkQn=N=>Math.min(N*2,N>100?40:30);
+function tkPatch(tid,i,f){if(S.preview||!S.prog)return;const k=S.prog.tk=S.prog.tk||{},e=k[tid]=k[tid]||{},o=Object.assign({},e[i]||{});f(o);o.at=Date.now();e[i]=o;save()}
 function tkVocList(D,login,track){const R=[];(D.L||[]).forEach(T=>{if(T.track&&T.track!==track)return;tkFor(T,login).forEach(x=>{if(x.it.t==='voc')R.push({T,it:x.it,i:x.i})})});return R.sort((a,b)=>b.T.at-a.T.at)}
 /* o'quvchiga ko'rinadigan topshiriqlar: faqat muddati (dars tugash vaqti) o'tmaganlar — eski ish hech qachon osilib qolmaydi */
 function tkShown(D,login,track){const now=Date.now(),R=[];
  (D.L||[]).forEach(T=>{if((T.track&&T.track!==track)||tkEnd(T)<=now)return;const F=tkFor(T,login);if(F.length)R.push({T,F})});return R}
 function tkVocLd(tid,i,ld){if(S.preview||!S.prog)return;const k=S.prog.tk=S.prog.tk||{},e=k[tid]=k[tid]||{},o=Object.assign({},e[i]||{});o.ld=ld;o.at=Date.now();e[i]=o;save()}
 function tkUnits(V,it){if(!V||!V.units)return[];const a=it.f-1,b=it.to;return V.units.filter(u=>u.words.some(w=>w.i>=a&&w.i<b)).map(u=>u.n)}
-function tkHit(kind,s,extra){if(!TK_CUR||TK_CUR.kind!==kind||S.preview||!S.prog){return}const k=S.prog.tk=S.prog.tk||{},e=k[TK_CUR.tid]=k[TK_CUR.tid]||{};if(TK_CUR.voc){const o=Object.assign({},e[TK_CUR.i]||{});if(kind==='self')o.t=Math.max(o.t||0,s);else o.r=s;if(extra)Object.assign(o,extra);o.at=Date.now();e[TK_CUR.i]=o}else e[TK_CUR.i]={at:Date.now(),s};TK_CUR=null;try{tkBoostEnd()}catch(x){}
+function tkHit(kind,s,extra){/* extra: obyekt yoki f(o) */if(!TK_CUR||TK_CUR.kind!==kind||S.preview||!S.prog){return}const k=S.prog.tk=S.prog.tk||{},e=k[TK_CUR.tid]=k[TK_CUR.tid]||{};if(TK_CUR.voc){const o=Object.assign({},e[TK_CUR.i]||{});if(kind==='self')o.t=Math.max(o.t||0,s);else o.r=s;if(extra)Object.assign(o,typeof extra==='function'?extra(o):extra);o.at=Date.now();e[TK_CUR.i]=o}else e[TK_CUR.i]={at:Date.now(),s};TK_CUR=null;try{tkBoostEnd()}catch(x){}
  const ids=Object.keys(k);if(ids.length>40)ids.slice(0,ids.length-40).forEach(x=>delete k[x]);save()}
 async function tkGo(T,it,i,sub){sfx.pop();const tr=S.acc.track;
  if(it.t==='voc'){TK_CUR=null;return tkVocOpen(T,it,i,sub)}
@@ -4407,7 +4462,12 @@ async function tkGo(T,it,i,sub){sfx.pop();const tr=S.acc.track;
  if(it.t==='qt')return viewSection(it.x,'mashq',viewHome);
  if(it.t==='media')return viewMedia();
  tkMark(T,i)}
-function tkMark(T,i){if(S.preview){toast("Ko'rish rejimida belgilanmaydi");return}const k=S.prog.tk=S.prog.tk||{},e=k[T.id]=k[T.id]||{};if(e[i])delete e[i];else e[i]={at:Date.now(),s:1};save();sfx.ok();viewHome()}
+const TK_ASK={media:["Nima haqida ekan? Topgan 3 ta yangi so'zingizni ham yozing","Masalan: Shifokor ayol kasalxonaga qaytdi. 환자 — bemor, 수술 — operatsiya, 퇴원 — kasalxonadan chiqish"],mock:["Nechta to'g'ri chiqdi? Qaysi savollarda xato qildingiz?","Masalan: 50 tadan 34 ta to'g'ri. 12, 19, 25-savollarda xato qildim, so'zlarni bilmadim"],text:["Javobingizni yoki natijani yozing","Masalan: bajargan mashqingiz javoblari yoki yozgan matningiz"]};
+/* «Bajardim» — qisqa javob bilan; javob ustozga topshiriq jadvalida ko'rinadi */
+function tkMark(T,i){if(S.preview){toast("Ko'rish rejimida belgilanmaydi");return}const it=T.items[i]||{},A=TK_ASK[it.t]||TK_ASK.text;
+ const m=modal(`<div class="t-h">${(TK_T[it.t]||['✏️'])[0]} Nima qildingiz?</div><p class="t-s" style="margin:6px 0 2px"><b>${esc(it.x||'')}</b></p><p class="t-s mute" style="margin:4px 0 8px">${A[0]}. Ustoz javobingizni ko'radi.</p><textarea id="tkans" rows="5" maxlength="900" placeholder="${esc(A[1])}"></textarea><div class="t-s mute" id="tkanc" style="margin-top:4px"></div><div class="row" style="gap:10px;margin-top:14px"><button class="btn line grow" id="r0">Bekor</button><button class="btn jade grow" id="r1">✓ Topshirish</button></div>`);
+ const e=m.el.querySelector('#tkans'),ok=()=>{const x=e.value.trim();return x.length>=15&&x.split(/\s+/).length>=3&&new Set(x.replace(/\s/g,'')).size>=6},c=()=>{m.el.querySelector('#tkanc').textContent=ok()?'':"Kamida 3–4 so'z bilan yozing"};c();e.oninput=c;setTimeout(()=>e.focus(),100);
+ m.el.querySelector('#r0').onclick=m.close;m.el.querySelector('#r1').onclick=()=>{if(!ok()){toast("Javobni to'liqroq yozing");return}const k=S.prog.tk=S.prog.tk||{},q=k[T.id]=k[T.id]||{};q[i]={at:Date.now(),s:1,ans:e.value.trim()};save();sfx.ok();m.close();viewHome()}}
 async function taskHome(box){if(!box||!S.acc||!S.acc.group||S.acc.teacher)return;const D=await tkLoad(S.acc.group);if(!document.body.contains(box))return;
  /* faqat muddati o'tmagan topshiriqlar: muddat kunidagi dars tugashi bilan (vaqt bo'lmasa — kun oxirida) topshiriq o'quvchidan olib tashlanadi */
  const nowT=Date.now();
@@ -4485,6 +4545,7 @@ async function tTask(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yukl
   ${tasks.map(({T,st})=>{const ls=Object.keys(st),done=ls.filter(l=>st[l].every(x=>!x||x.done)).length,late=pD(T.due)<new Date(new Date().toDateString());
    return `<div class="card tkr"><div class="row" style="align-items:center"><div class="grow"><b style="font-size:17px">${dLab(new Date(T.at))} → ${dLab(pD(T.due))} gacha${tkActive(T)?'':' · arxiv'}</b><div class="t-s mute">${T.items.map(it=>TK_T[it.t][0]+' '+tkLabel(it)).join(' · ')}</div></div><span class="pill ${done===ls.length?'ok':late?'bad':'g'}">${done}/${ls.length}</span></div>
     <div class="atw" style="margin-top:10px"><table class="att tkm"><tr><th>O'quvchi</th>${T.items.map((it,i)=>`<th title="${esc(TK_T[it.t][1])}">${TK_T[it.t][0]}${i+1}</th>`).join('')}</tr>${ls.map(l=>{const a=studs.find(x=>x.login===l);return `<tr><td>${esc(a.name||a.login)}</td>${st[l].map(s=>!s?`<td class="na" style="opacity:.35">·</td>`:`<td class="${s.done?'ok':late?'no':'na'}">${s.done?'✓':late?'✗':'–'}${s.lb?`<small>${esc(s.lb)}</small>`:''}${s.txt&&s.txt!=='✓'&&s.txt!=='ishlandi'?`<small>${esc(s.txt)}</small>`:''}</td>`).join('')}</tr>`}).join('')}</table></div>
+    ${(()=>{const R=[];ls.forEach(l=>st[l].forEach((x,i)=>{if(x&&x.ans)R.push([studs.find(q=>q.login===l),i,x])}));return R.length?`<details class="tkans" open><summary>💬 O'quvchilar javobi (${R.length})</summary>${R.map(([a,i,x])=>`<div class="tkan"><b>${esc((a&&(a.name||a.login))||'')}</b> <span class="t-s mute">${TK_T[T.items[i].t][0]} ${esc(T.items[i].x||'')} · ${fmtDate(x.at)}</span><p>${esc(x.ans)}</p></div>`).join('')}</details>`:''})()}
     <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn line sm" data-tkd="${T.id}" style="color:var(--red)">O'chirish</button></div></div>`}).join('')}`;
  c.querySelectorAll('[data-tkgr]').forEach(b=>b.onclick=()=>{tkG=b.dataset.tkgr;tTask()});
  $('#tkclean').onclick=()=>{sfx.pop();tkClean(G)};
@@ -4521,7 +4582,7 @@ async function tTask(){const c=$('#tc');c.innerHTML=`<div class="card mute">Yukl
   if(t==='qt'){const m=modal(`<div class="t-h">📖 Savol turi mashqi</div><select id="qx" style="margin-top:10px">${qts.map(x=>`<option value="${esc(x.id)}">${esc(x.nm)}</option>`).join('')}</select><div class="row" style="gap:10px;margin-top:14px"><button class="btn line grow" id="r0">Bekor</button><button class="btn gold grow" id="r1">Qo'shish</button></div>`);
    m.el.querySelector('#r0').onclick=m.close;m.el.querySelector('#r1').onclick=()=>{const s=m.el.querySelector('#qx');m.close();add({t:'qt',x:s.value,nm:s.options[s.selectedIndex].text})};return}
   const ph={media:'Masalan: «Doktor Cha» 3-qism, yangi so\'zlarni yozib oling',mock:'Masalan: 102회 o\'qish qismini uyda ishlang',text:'Masalan: 52-savol uchun matn yozib keling'}[t];
-  const m=modal(`<div class="t-h">${TK_T[t][0]} ${TK_T[t][1]}</div><p class="t-s mute" style="margin:4px 0 8px">Nima qilishi kerakligini yozing. O'quvchi bajargach «Bajardim» ni bosadi.</p><textarea id="tx" rows="3" maxlength="200" placeholder="${esc(ph)}"></textarea><div class="row" style="gap:10px;margin-top:14px"><button class="btn line grow" id="r0">Bekor</button><button class="btn gold grow" id="r1">Qo'shish</button></div>`);
+  const m=modal(`<div class="t-h">${TK_T[t][0]} ${TK_T[t][1]}</div><p class="t-s mute" style="margin:4px 0 8px">Nima qilishi kerakligini yozing. O'quvchi «Bajardim»ni bosib, qisqa javob yozadi — javobini shu yerda, jadval ostida ko'rasiz.</p><textarea id="tx" rows="3" maxlength="200" placeholder="${esc(ph)}"></textarea><div class="row" style="gap:10px;margin-top:14px"><button class="btn line grow" id="r0">Bekor</button><button class="btn gold grow" id="r1">Qo'shish</button></div>`);
   m.el.querySelector('#r0').onclick=m.close;m.el.querySelector('#r1').onclick=()=>{const x=m.el.querySelector('#tx').value.trim();if(!x){toast('Yozing');return}m.close();add({t,x})}})}
 /* lug'atda qayergacha yetgan: berilgan lug'at oraliqlari (bajarilsa — oxirigacha, bo'lmasa — boshlanishigacha), Vazifa rejasi va tekshiruvlari */
 function vocReach(login,track,D,PL,prog){let w=0;
@@ -4644,7 +4705,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top">${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">⌂</button>':''}<div class="t">Ustoz paneli</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="card t-s" style="margin-bottom:14px;background:var(--goldbg)">Namuna rejimi: bu yerdagi o'zgarishlar faqat shu qurilmada saqlanadi.</div>`:''}
   <div class="tsec" ${tTab==='home'?'hidden':''}><span>${({home:'',list:"O'quvchilar",task:'Topshiriqlar',grp:'Guruhlar',sched:'Jadval va oylik',hw:'Vazifa',mock:'Mock test',game:"Jonli o'yin",draw:"Qur'a tashlash",med:'Media',video:'Video darslar',add:"Yangi o'quvchi",msg:'Xabarlar',att:"E'tibor kerak",gx:'Grammatika misollari',tg:'Telegram',news:"E'lonlar",set:'Sozlamalar'})[tTab]||''}</span></div><div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Topshiriqlar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Vazifa</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 22.12.2026 · 22:00</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 22.12.2026 · 22:20</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  {const pv=()=>{sfx.pop();const d=$('#tdrw');if(d)d.classList.remove('on');pvPick()};$('#tdpv').onclick=pv;const h=$('#thm');if(h)h.onclick=()=>{tTab='home';viewTeacher()}}
  try{if(tTab==='home')await tHome();else if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='task')await tTask();else if(tTab==='att')await tAttention();else if(tTab==='draw')await tDraw();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
