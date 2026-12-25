@@ -12,7 +12,7 @@ function swr(e,r){e.respondWith((async()=>{const c=await caches.open(V),hit=awai
  const net=fetch(r,{cache:'no-cache'}).then(async res=>{if(res&&res.ok){if(old){try{const [a,b]=await Promise.all([old.text(),res.clone().text()]);const va=verOf(a),vb=verOf(b);
     if(va&&vb){if(vb<va)return res;if(vb>va){await c.put(r,res.clone());await notify();return res}}else if(a!==b){await c.put(r,res.clone());await notify();return res}}catch(x){}}await c.put(r,res.clone())}return res}).catch(()=>null);
  if(hit){e.waitUntil(net);return hit}
- const res=await net;if(res)return res;return (await c.match('./'))||(await c.match('index.html'))||Response.error()})())}
+ const res=await net;if(res)return res;if(r.destination==='iframe')return Response.error();return (await c.match('./'))||(await c.match('index.html'))||Response.error()})())}
 /* audio va PDF: birinchi marta internetdan, keyin telefondan (audio uchun «Range» so'rovlari ham qo'llanadi) */
 function media(e,r){e.respondWith((async()=>{const c=await caches.open(AU),hit=await c.match(r.url);
  if(!hit){e.waitUntil(fetch(r.url).then(f=>{if(f.ok&&f.status===200)return c.put(r.url,f)}).catch(()=>{}));return fetch(r)}
