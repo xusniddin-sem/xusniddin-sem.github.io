@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="202612260040">
+<meta name="app-ver" content="202612260058">
 <meta name="theme-color" content="#151318">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Koreys tili">
 <title>Koreys tili platformasi</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" media="print" onload="this.media='all'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: refined Korean premium (고급스러운) — calm, confident, adult, with small moments of delight
    IDEA: a hanji study notebook with ink, gold leaf and a red teacher's seal (참 잘했어요)
@@ -2313,7 +2313,7 @@ function viewW(G,t){
  const by=(...a)=>G.items.filter(X=>a.includes(X.n)).map(card).join('');
  app.innerHTML=topBar(G.ko,true)+`<div class="wrap" style="padding-bottom:48px"><section class="qch wch"><h2>Bo'sh joyni to'ldirish<span>51–52</span></h2><div class="qg2">${by('51','52')}</div></section>
   <section class="qch wch"><h2>O'zingiz yozasiz<span>53–54</span></h2>${by('53')}<div class="qg2">${by('54')}</div></section></div>`;
- scrollTo(0,0);bindSound();$('#bk').onclick=()=>{qtSel=null;viewHome()};
+ w53Pre();scrollTo(0,0);bindSound();$('#bk').onclick=()=>{qtSel=null;viewHome()};
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const X=G.items.find(x=>x.id===b.dataset.q);if(!qtOpen(t,X)){sfx.bad();toast(CAPMSG);return}sfx.pop();X.n==='53'?openW53():viewSection(X.id)})}
 /* ---------- 53: qolipni bosqichma-bosqich yodlash (w53.html ichida ochiladi) ----------
    Natija o'quvchi hisobida saqlanadi: S.prog.w53 = {p: hamma natija (matn), n: tugagan bosqichlar, per: imtihonlar bo'yicha, pc: har bosqich foizi, t: tugagan vaqti, d: hozirgi bosqichda nechta savol yozilgani, at} */
@@ -2322,9 +2322,16 @@ const w53Of=p=>Object.assign({n:0,of:28,per:[0,0,0,0]},(p&&p.w53)||{});
 const w53Sum=()=>w53Of(S.prog);
 /* vazifa: berilgandan keyin yangi bosqich tugagan bo'lsa — bajarildi (hammasi tugagan bo'lsa, yana ishlagani hisoblanadi) */
 const w53Hit=(p,at)=>{const w=w53Of(p);return Object.values(w.t||{}).some(x=>x>=at)||(w.n>=w.of&&(w.at||0)>=at)};
-let w53Bk=null;
-function openW53(back){closeW53();w53Bk=typeof back==='function'?back:null;const f=document.createElement('div');f.id='w53f';f.innerHTML='<iframe src="w53.html" title="쓰기 53"></iframe>';document.body.appendChild(f);document.body.style.overflow='hidden';
- setTimeout(()=>{if(document.body.contains(f)&&!f._hi){closeW53();toast("Ochilmadi. Internetni tekshirib, qayta bosing")}},12000)}
+let w53Bk=null,W53H=null;const W53V=(document.querySelector('meta[name="app-ver"]')||{}).content||'1';
+/* sahifani platformaning o'zi yuklab oladi va oynaga yozadi: tashqi server ham, telefondagi eski nusxa ham xalaqit bermaydi */
+const w53Get=()=>W53H?Promise.resolve(W53H):fetch('w53.html?v='+W53V).then(r=>{if(!r.ok)throw Error('F'+r.status);return r.text()}).then(t=>{if(!t.includes("'w53-v2'"))throw Error('F-eski');return W53H=t});
+const w53Pre=()=>{w53Get().then(()=>fetch('w53-96.json')).catch(()=>{})};
+function openW53(back){closeW53();w53Bk=typeof back==='function'?back:null;const f=document.createElement('div');f.id='w53f';f.innerHTML='<div class="w5ld"><header><button aria-label="Orqaga">‹</button><b>쓰기 53</b></header><p><i class="w5sp"></i><span>Yuklanmoqda…</span></p></div>';document.body.appendChild(f);document.body.style.overflow='hidden';
+ let code='';const live=()=>document.body.contains(f)&&!f._hi,ld=f.querySelector('.w5ld');ld.querySelector('button').onclick=()=>closeW53();
+ const frame=()=>{const o=f.querySelector('iframe');if(o)o.remove();const i=document.createElement('iframe');i.title='쓰기 53';f.appendChild(i);return i};
+ const nav=()=>{if(live())frame().src='w53.html?n='+Date.now()};
+ w53Get().then(h=>{if(!live())return;const d=frame().contentDocument;d.open();d.write(h);d.close();setTimeout(()=>{if(live()){code='W';nav()}},5000)}).catch(e=>{code=String(e&&e.message||e).slice(0,40);nav()});
+ setTimeout(()=>{if(!live())return;const o=f.querySelector('iframe');if(o)o.remove();ld.querySelector('p').innerHTML=`<b>53 ochilmadi</b><span>${navigator.onLine===false?"Internet yo'q. Ulanib, qayta bosing.":"Internet sekin yoki uzilib qoldi. Qayta urinib ko'ring."}</span><button class="btn gold full">Qayta urinish</button><small>${esc(code||'T')}</small>`;ld.querySelector('p button').onclick=()=>openW53(back)},25000)}
 function closeW53(){const f=document.getElementById('w53f');if(f){f.remove();document.body.style.overflow='';return true}}
 function w53Save(d,src){if(S.preview||!S.prog||typeof d.p!=='string'||d.p.length>60000)return;
  const o=S.prog.w53=S.prog.w53||{},ev=d.ev;let g=0,used=0;Object.assign(o,{p:d.p,n:d.n||0,of:d.of||28,per:d.per||[0,0,0,0],on:d.on||0,pc:d.pc||{},d:d.d||0});
@@ -2335,7 +2342,7 @@ function w53Save(d,src){if(S.preview||!S.prog||typeof d.p!=='string'||d.p.length
   bumpStreak()}
  save();if(ev&&src)src.postMessage({w53r:{g,used}},'*')}
 addEventListener('message',e=>{const F=document.getElementById('w53f'),f=F&&F.querySelector('iframe'),m=e.data&&e.data.w53;if(!m||!f||e.source!==f.contentWindow)return;
- if(m==='hi'){F._hi=1;const ro=!!S.preview;return e.source.postMessage({w53i:{key:(S.acc&&S.acc.login)||'',ro,free:ro||!!(S.acc&&S.acc.self),p:w53Sum().p||''}},'*')}
+ if(m==='hi'){F._hi=1;F.classList.add('ok');const ro=!!S.preview;return e.source.postMessage({w53i:{key:(S.acc&&S.acc.login)||'',ro,free:ro||!!(S.acc&&S.acc.self),p:w53Sum().p||''}},'*')}
  if(m==='save')return w53Save(e.data,e.source);
  closeW53();const bk=w53Bk;w53Bk=null;if(m==='real')viewSection('w53','mashq',()=>viewQT('w').then(()=>openW53(bk)));else bk?bk():viewQT('w')});
 /* ustoz: o'quvchi qaysi imtihonda, qaysi bosqichda */
@@ -5448,7 +5455,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top">${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">'+IC.back+'</button>':''}<div class="t">${tTab==='sched'?TNM.sched:'Ustoz paneli'}</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="dmn">Namuna: o'zgarishlar faqat shu qurilmada qoladi</div>`:''}
   ${tTab==='sched'?'':tHead(tTab,TNM[tTab]||'')}<div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Vazifalar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Lug'at tekshirish</span></button><button data-t="vr" class="${tTab==='vr'?'on':''}"><i>📍</i><span>Lug'atda yetgan joyi</span></button><button data-t="hard" class="${tTab==='hard'?'on':''}"><i>🧠</i><span>Qiyin so'zlar</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 26.12.2026 · 00:40</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 26.12.2026 · 00:58</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  {const pv=()=>{sfx.pop();const d=$('#tdrw');if(d)d.classList.remove('on');pvPick()};$('#tdpv').onclick=pv;const h=$('#thm');if(h)h.onclick=()=>{tTab='home';viewTeacher()}}
  try{if(tTab==='home')await tHome();else if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='task')await tTask();else if(tTab==='vr')await tReach();else if(tTab==='hard')await tHard();else if(tTab==='att')await tAttention();else if(tTab==='draw')await tDraw();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
@@ -5937,6 +5944,7 @@ textarea{font-family:inherit!important}.overlay textarea,#tc textarea{width:100%
 @media(max-width:380px){.top:has(#thm) #ins{display:none}.lsa{padding:12px 9px}.lsa b{font-size:14.5px!important;letter-spacing:-.2px}.shd .scls .scl2 .grow b{font-size:15.5px;letter-spacing:-.2px}}
 .w5p{border:0;background:#f6d9cf!important;color:#6e2216!important;font-weight:800;cursor:pointer;min-height:36px;padding:0 12px!important}
 .w5v{display:grid;gap:12px}.w5v b{display:block;font-size:17px;font-weight:900;margin-bottom:6px}.w5v span{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.w5v i{font-style:normal;display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:#f3ede1;color:#81776a;font-size:15px;font-weight:800;letter-spacing:-.4px}.w5v i small{font-size:11px}.w5v .h{background:#f6d9cf;color:#6e2216}.w5v .f{background:#a83e2b;color:#fff}.w5v .ic{width:17px;height:17px}.w5l{margin:16px 0 0;padding:0 0 0 22px;font-size:15px;line-height:1.55;columns:2;column-gap:26px}.w5l li::marker{font-weight:900;color:#a83e2b}
+#w53f iframe{position:relative;z-index:1}#w53f:not(.ok) iframe{position:absolute;inset:0;opacity:0;pointer-events:none}#w53f.ok .w5ld{display:none}.w5ld{position:absolute;inset:0;z-index:2;background:var(--paper)}.w5ld header{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 16px;background:#151318;color:#fff}.w5ld header button{width:44px;height:44px;border:1px solid #4a4450;border-radius:11px;background:none;color:#fff;font-size:28px;line-height:1;padding:0 0 3px}.w5ld header b{font-size:18px;font-weight:800}.w5ld p{display:grid;justify-items:center;gap:14px;max-width:340px;margin:22vh auto 0;padding:0 20px;text-align:center;font-size:17px;line-height:1.45}.w5ld p b{font-size:23px;font-weight:900}.w5ld small{font-size:13px;color:var(--mute)}.w5sp{width:46px;height:46px;border-radius:50%;border:5px solid #e6dccb;border-top-color:#a83e2b;animation:w5s 1s linear infinite}@keyframes w5s{to{transform:rotate(360deg)}}
 </style>
 </body>
 </html>
