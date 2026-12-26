@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-ver" content="202612261307">
+<meta name="app-ver" content="202612261416">
 <meta name="theme-color" content="#151318">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -272,6 +272,12 @@ p.yz5{font-size:19px;font-weight:700}.yz5 u{text-decoration:underline wavy var(-
 
 .xe2.to{margin-bottom:0;border-bottom-color:#c9c9ce}.xe2.to b{font-weight:600}
 .nm5:not(.end51) .xar{display:none}
+
+/* 52: imtihon varag'idagi matn: tepasi ochiq ramka, 명조 harf */
+.xt9{background:#ffffff;border:solid var(--x2a2a2e);border-width:0 1.500px 1.500px;padding:13px 16px 17px}.xt9 p{font-family:"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR",Batang,serif;font-weight:600;letter-spacing:-.2px;font-size:var(--f5,18px);line-height:var(--l5,1.9)}.xt9n{font-weight:700;margin-right:.55em}
+.xt9 .xk.f{font-weight:800}.w5q.xt9{padding:15px 17px 18px;border-radius:0;box-shadow:0 8px 18px -14px rgba(0,0,0,.5)}.w5q.xt9 p{font-size:20px;line-height:1.9}
+@media(min-width:700px){.xt9{padding:20px 28px 24px}.xt9 p{text-align:justify;font-size:var(--f5,21px);line-height:var(--l5,2)}.w5q.xt9{padding:22px 28px 26px}.w5q.xt9 p{font-size:25px}}
+@media(max-height:700px){.w5q.xt9 p{font-size:18.500px;line-height:1.75}}
 
 .qgr{grid-column:1/-1;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.qgr.n2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sec.qg{min-height:132px;padding:14px 12px}.sec.qg .qk{font-size:clamp(27px,8vw,38px);line-height:1.1;margin-bottom:auto}.sec.qg b{font-size:17px;margin-top:12px}.sec.qg .d{font-size:12.5px;line-height:1.3;opacity:.92}
@@ -2306,8 +2312,6 @@ const PHL={'1a-01':'cups-k','1a-02':'board-k','1a-03':'shop','1a-04':'morning-k'
 const PHT={list:'fam',grp:'index',sched:'cal',gx:'pad',task:'check',hw:'dict',vr:'map',hard:'jig',msg:'letter',draw:'gift',mock:'watch',game:'chess',med:'media',video:'clap',add:'keys',news:'mega',tg:'phones',att:'bell',set:'compass'};
 /* bosh oyna tugmalari: Korcha so'z -> rasm */
 const PHH={'말':'dict','문법':'tiles','듣기':'ear-2','읽기':'books','쓰기':'quill-2','영상':'clap','미디어':'media','모의고사':'watch-m','한글':'gana','1A':'text2','1B':'text2'};
-/* 쓰기 51: 10 xil matn va sinovlar */
-const PH5={1:'mega',2:'phones',3:'bell-2',4:'glasses',5:'clock',6:'cups',7:'e64-3',8:'quill',9:'trip-4',10:'compass',A:'check-k',B:'check-k',C:'check-k',D:'check-k',E:'check-k',F:'check-k'};
 /* imtihonni boshlash kartochkasi: bo'lim rangida */
 const phE=(w,l,c)=>phI(w?['quill-0','quill-1','quill-2','quill','quill-4'][c]:l?['ear','ear-1','ear-2','ear-3','ear'][c]:['novel-0','novel-1','novel','novel-3','novel-4'][c],1);
 /* vazifalar */
@@ -2479,13 +2483,13 @@ function viewW(G,t){
  const card=X=>{const n=X.n,z=X.exams?X.exams.length:0,op=qtOpen(t,X),pn=z?mQtN(t,X):0,pt=z?exMax(X.exams[0]):0,[d,c]=WI[n]||['',0],ok=z&&pn===z;
   if(n==='53'){const w=w53Sum(),go=w.n>0||w.on;return `<button class="qhero wh c${c} ${op?'':'lk'}" data-q="${esc(X.id)}">${op?'':LKH}<span class="whs">${pic(53,135)}</span><span class="whr"><span class="qhn">53</span><span class="wpt">${pt}점</span></span><b class="ko">${esc(X.ko)}</b><span class="qhu">${nb(d)}</span>
     <span class="w4">${[96,102,108,109].map((e,i)=>`<span><em>${e}</em><span>${Array.from({length:7},(_,k)=>`<i class="${k<(w.per[i]||0)?'f':''}"></i>`).join('')}</span></span>`).join('')}</span><span class="qht">${w.n?`${w.n} / ${w.of} bosqich tugadi`:'4 ta imtihon, har birida 7 bosqich'}</span><span class="qhb">${go?'Davom ettirish':'Boshlash'}</span></button>`}
-  if(n==='51'){const w5=w51Of(S.prog),f=w5.n>=w5.of;return `<button class="qx wx c${c} op ${f?'fin':''}" data-q="${esc(X.id)}"><span class="qs">${pic(n,124)}</span><span class="qb"><span class="whr"><em>${esc(n)}</em><span class="wpt">${pt}점</span></span><b class="ko">${esc(X.ko)}</b><span>${nb(d)}</span><i>${w5.n} / ${w5.of} bosqich${f?' ✓':''}</i><span class="wpr">${W5A.map(k=>`<u class="${w51Ok(S.prog,k)?'f':''}"></u>`).join('')}</span></span></button>`}
+  if(W5Z[X.id]){const Z=W5Z[X.id],w5=Z.of(S.prog),f=w5.n>=w5.of;return `<button class="qx wx c${c} op ${f?'fin':''}" data-q="${esc(X.id)}"><span class="qs">${pic(n,124)}</span><span class="qb"><span class="whr"><em>${esc(n)}</em><span class="wpt">${pt}점</span></span><b class="ko">${esc(X.ko)}</b><span>${nb(d)}</span><i>${w5.n} / ${w5.of} bosqich${f?' ✓':''}</i><span class="wpr">${Z.A.map(k=>`<u class="${Z.ok(S.prog,k)?'f':''}"></u>`).join('')}</span></span></button>`}
   const w=n==='54';return `<button class="qx wx c${c} ${w?'w':''} ${op?'op':'lk'} ${ok?'fin':''}" data-q="${esc(X.id)}"><span class="qs">${pic(n,w?134:124)}</span>${op?'':LKH}<span class="qb"><span class="whr"><em>${esc(n)}</em><span class="wpt">${pt}점</span></span><b class="ko">${esc(X.ko)}</b><span>${nb(d)}</span><i>${ok?(wk?'Bu hafta tugadi ✓':`${z} ta imtihon ✓`):z?`${wk?'Bu hafta ':''}${pn} / ${z} imtihon`:'Tez orada'}</i>${z?`<span class="wpr">${X.exams.map(e=>`<u class="${mEx(qpGet(t,X.id),e)?'f':''}"></u>`).join('')}</span>`:''}</span></button>`};
  const by=(...a)=>G.items.filter(X=>a.includes(X.n)).map(card).join('');
  app.innerHTML=topBar(G.ko,true)+`<div class="wrap" style="padding-bottom:48px"><section class="qch wch"><h2>Bo'sh joyni to'ldirish<span>51–52</span></h2><div class="qg2">${by('51','52')}</div></section>
   <section class="qch wch"><h2>O'zingiz yozasiz<span>53–54</span></h2>${by('53')}<div class="qg2">${by('54')}</div></section></div>`;
  w53Pre();scrollTo(0,0);bindSound();$('#bk').onclick=()=>{qtSel=null;viewHome()};
- app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const X=G.items.find(x=>x.id===b.dataset.q);if(!qtOpen(t,X)){sfx.bad();toast(CAPMSG);return}sfx.pop();X.n==='53'?openW53():X.n==='51'?viewW51(null):viewSection(X.id)})}
+ app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const X=G.items.find(x=>x.id===b.dataset.q);if(!qtOpen(t,X)){sfx.bad();toast(CAPMSG);return}sfx.pop();X.n==='53'?openW53():W5Z[X.id]?W5Z[X.id].view(null):viewSection(X.id)})}
 /* ---------- 53: qolipni bosqichma-bosqich yodlash (w53.html ichida ochiladi) ----------
    Natija o'quvchi hisobida saqlanadi: S.prog.w53 = {p: hamma natija (matn), n: tugagan bosqichlar, per: imtihonlar bo'yicha, pc: har bosqich foizi, t: tugagan vaqti, d: hozirgi bosqichda nechta savol yozilgani, at} */
 const W53E=[96,102,108,109],W53S=['도입','도입 + 변화','도입 + 변화 + 비교 / 순위','원인','Boshidan oxirigacha','변형','Imtihondagidek'],W53P={gap:3,step:10,exam:30};
@@ -2527,14 +2531,14 @@ function w53Save(d){if(S.preview||!S.prog||typeof d.p!=='string'||d.p.length>600
 function w53View(a,p){const w=w53Of(p),m=modal(`<div class="t-h">쓰기 53 · ${esc(a.name||a.login)}</div><p class="t-s mute" style="margin:4px 0 14px">${w.n} / ${w.of} bosqich tugadi${w.at?` · oxirgi marta ${fmtDate(w.at)}`:''}</p>
  <div class="w5v">${W53E.map((e,i)=>{const pc=(w.pc||{})[e]||[];return `<div><b>${e}회</b><span>${W53S.map((_,k)=>{const dn=!!(w.t||{})[e+':'+k],v=pc[k];return `<i class="${dn?'f':v!=null?'h':''}">${v!=null?v+'<small>%</small>':dn?IC.check:k+1}</i>`}).join('')}</span></div>`}).join('')}</div>
  <ol class="w5l">${W53S.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="t-s mute" style="margin:10px 0 14px">Foiz: yoddan birinchi urinishda to'g'ri yozilgan gaplar. To'q rang: bosqich tugagan.</p><button class="btn full">Yopish</button>`);m.el.querySelector('.btn').onclick=m.close}
-/* ---------- 51: javobni tekshirish ----------
+/* ---------- 51 va 52: javobni tekshirish ----------
    Javoblar «gap boshi + fe'l:QOLIP» ko'rinishida beriladi, fe'l hamma kerakli shaklga shu yerda tuslanadi */
 const W5C=(()=>{
 const JO=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const sp=c=>{const k=c.charCodeAt(0)-0xAC00;return k<0||k>11171?null:[Math.floor(k/588),Math.floor(k%588/28),k%28]},mk=(l,v,t)=>String.fromCharCode(0xAC00+l*588+v*28+(t||0));
 const lst=s=>sp(s[s.length-1])||[0,0,0],cut=(s,n)=>s.slice(0,s.length-(n||1)),setT=(s,t)=>{const q=lst(s);return cut(s)+mk(q[0],q[1],t)};
 /* noto'g'ri tuslanadigan fe'llar */
-const isB=s=>/(어렵|쉽|가깝|고맙|덥|춥|맵|무겁|가볍|아름답|돕|굽|눕|새롭|즐겁|두껍|귀엽|시끄럽|더럽|차갑|뜨겁|무섭|외롭|반갑|부럽|미끄럽|자연스럽|부드럽|싱겁)$/.test(s),isD=s=>/(^|\s)(듣|걷|싣|묻|깨닫)$|알아듣$/.test(s),isS=s=>/(^|\s)(짓|낫|붓|잇|긋)$/.test(s),isRe=s=>/(르)$/.test(s)&&!/(들르|치르|따르|우러르)$/.test(s);
+const isB=s=>/(어렵|쉽|가깝|고맙|덥|춥|맵|무겁|가볍|아름답|돕|굽|눕|새롭|즐겁|두껍|귀엽|시끄럽|더럽|차갑|뜨겁|무섭|외롭|반갑|부럽|미끄럽|자연스럽|부드럽|싱겁|롭|스럽|부끄럽|아깝|안타깝|어지럽|징그럽)$/.test(s),isD=s=>/(^|\s)(듣|걷|싣|묻|깨닫)$|알아듣$/.test(s),isS=s=>/(^|\s)(짓|낫|붓|잇|긋)$/.test(s),isRe=s=>/(르)$/.test(s)&&!/(들르|치르|따르|우러르)$/.test(s);
 const st=v=>v.replace(/다$/,'');
 /* S: o'zak + qo'shimcha (ㄹ faqat ㄴ,ㅂ,ㅅ oldida tushadi) */
 const S=(v,t)=>{let s=st(v);if(lst(s)[2]===8&&/^[ㄴㅂㅅ나-닣바-빟사-싷]/.test(t)&&!/^습/.test(t))s=setT(s,0);return s+t};
@@ -2594,19 +2598,74 @@ AS:["sabab: -아/어서",f(A,'서')],ASJ:["sabab",[...f(A,'서','ㅆ기 때문�
 CON:["yon berish: -더라도, -아/어도",[...f(S,'더라도'),...f(A,'도'),...f(B,'시더라도','셔도')]],IF:["shart: -(으)면",[...f(B,'면','ㄹ 경우','ㄹ 경우에','ㄹ 경우에는')]],IFG:["-아/어 주시면",f(A,' 주시면',' 주신다면')],
 AIM:["maqsad: -(으)려면",[...f(B,'려면'),...f(S,'기 위해서는','기 위해서','기 위해','고 싶으면','고 싶다면')]],PBUT:["reja buzildi: -(으)려고 했는데",[...f(B,'려고 했는데','려고 했지만','ㄹ 계획이었는데','ㄹ 예정이었는데','ㄹ 생각이었는데','려고 했으나'),...f(S,'기로 했는데','기로 했지만','고 싶었는데','고 싶었지만')]],THINK:["taxmin: -(으)ㄹ 거라고",[...f(B,'ㄹ 거라고','ㄹ 것이라고')]],
 LIKE:["tilak: -(으)면 좋겠습니다",[...f(B,'면 좋겠습니다'),...f(A,'ㅆ으면 좋겠습니다','ㅆ으면 합니다'),...f(B,'셨으면 좋겠습니다','시면 좋겠습니다','셨으면 합니다'),...f(S,'기 바랍니다','기를 바랍니다','길 바랍니다')]],ABLE:["-(으)ㄹ 수 있게 되었습니다",[...f(B,'ㄹ 수 있게 되었습니다','ㄹ 수 있습니다','ㄹ 수가 있게 되었습니다')]],WANT:["istak: -고 싶습니다",[...f(S,'고 싶습니다'),...f(A,'ㅆ으면 좋겠습니다','ㅆ으면 합니다'),...f(B,'면 좋겠습니다','ㄹ 수 있으면 좋겠습니다','ㄹ 수 있었으면 좋겠습니다')]]};
+/* ---- 52: yozma uslub. Sifat va fe'l har xil tuslanadi: D — hozirgi zamon, M — aniqlovchi shakl, O — ko'chirma gap (-다고/라고) ---- */
+const AJ=/(좋|나쁘|높|낮|크|작|많|적|쉽|어렵|덥|춥|뜨겁|차갑|맑|밝|어둡|넓|좁|길|짧|빠르|느리|바쁘|아프|고프|싸|비싸|멀|가깝|강하|약하|세|굵|가늘|맵|짜|달|쓰리|외롭|무겁|가볍|즐겁|부드럽|두껍|얇|새롭|어리|젊|옳|같|다르|싶|부족하|풍부하|필요하|중요하|편하|불편하|편리하|불편리하|편안하|안전하|위험하|건강하|행복하|피곤하|우울하|유리하|불리하|가능하|불가능하|정확하|신선하|깨끗하|따뜻하|시원하|조용하|간단하|복잡하|다양하|특별하|비슷하|충분하|자연스럽|바람직하|딱딱하|효과적이|해롭|이롭|아름답|귀엽|심하|단순하|유명하|뛰어나|급하|친하|힘들|시끄럽|답답하|지루하|저렴하|화려하|건조하|습하|튼튼하|똑똑하|익숙하|당연하|완벽하|쓸쓸하|스럽|롭|부끄럽|성실하|솔직하|친절하|활발하|엄격하|꾸준하|뚜렷하|드물|흔하|독립적이|긍정적이|부정적이|적극적이|저렴하|희|검|푸르|빨갛|파랗|노랗|굳세|얕|깊|곧|낡|늦)$/;
+const VB=/(^|\s)(길|달|크|낫)$/,isA=(s,p)=>s==='않'?!!(p&&isA(p.replace(/(지는|지도|지)$/,''))):/^(있|없|아니)$/.test(s)||/(맛있|재미있|맛없|재미없|관계없|상관없|효과적이|이)$/.test(s)&&!/(보이|쌓이|줄이|높이|붙이|기울이|끓이|먹이|쓰이|섞이|움직이|들이|모이|속이|죽이|녹이|망설이)$/.test(s)||s!=='낫'&&AJ.test(s);
+const D=(v,p,t)=>{const s=st(v),b=lst(s)[2];return (isA(s,p)||b===20?s+'다':!b?setT(s,4)+'다':b===8?setT(s,4)+'다':s+'는다')+(t||'')};
+const O=(v,p,t)=>/(^아니|이)다$/.test(v)&&isA(st(v),p)?st(v)+'라'+t:D(v,p,t);
+const M=(v,p,t)=>{const s=st(v);return isA(s,p)&&!/(있|없)$/.test(s)?B(v,'ㄴ'+t):S(v,'는'+t)};
+const g=(k,...L)=>L.map(t=>(v,p)=>k(v,p,t)),NG=(v,p)=>st(v)+(isA(st(v),p)?'지 않다':'지 않는다');
+const SV=['한다','말한다','주장한다','설명한다','이야기한다','강조한다','경고한다','조언한다','본다','했다','말했다','지적한다'];
+const QZ={
+PRS:["hozirgi zamon",[(v,p)=>D(v,p)]],
+NEG:["inkor",[NG]],
+NOT:["-는 것은 아니다",[...g(M,' 것은 아니다',' 것이 아니다',' 것만은 아니다',' 것도 아니다'),v=>st(v)+'지는 않'+(isA(st(v))?'다':'는다'),NG]],
+NOTM:["-아/어야 하는 것은 아니다",[...f(A,'야 하는 것은 아니다','야 하는 것이 아니다','야만 하는 것은 아니다','야 되는 것은 아니다','야 할 필요는 없다'),...f(B,'ㄹ 필요는 없다','ㄹ 필요가 없다')]],
+NEE:["-(으)ㄹ 필요는 없다",[...f(B,'ㄹ 필요는 없다','ㄹ 필요가 없다','ㄹ 필요까지는 없다'),...f(S,'지 않아도 된다','지 않아도 괜찮다'),...f(A,'야 하는 것은 아니다','야 하는 것이 아니다','야만 하는 것은 아니다')]],
+MST:["-아/어야 한다",[...f(A,'야 한다','야 된다','야만 한다','야 할 것이다'),...f(B,'ㄹ 필요가 있다'),...f(S,'도록 해야 한다','도록 노력해야 한다')]],
+GD:["maslahat (-는 것이 좋다)",f(S,'는 것이 좋다','는 편이 좋다','는 것이 더 좋다','는 편이 더 좋다','는 것이 바람직하다','는 것이 낫다','는 편이 낫다','는 것이 더 낫다','는 것이 좋을 것이다','는 것이 도움이 된다','는 것이 중요하다')],
+BN:["taqiq (-지 말아야 한다)",[...f(S,'지 말아야 한다','지 않아야 한다','지 않는 것이 좋다','지 않는 편이 좋다','지 않도록 해야 한다','지 않도록 주의해야 한다','지 않도록 조심해야 한다','지 않도록 노력해야 한다','지 않는 것이 바람직하다','지 않을 필요가 있다','지 않는 것이 중요하다'),...f(B,'면 안 된다'),...f(A,'서는 안 된다')]],
+OK:["ruxsat (-아/어도 된다)",f(A,'도 된다','도 괜찮다','도 좋다')],
+CN:["imkoniyat (-(으)ㄹ 수 있다)",[...f(B,'ㄹ 수 있다','ㄹ 수가 있다','ㄹ 수 있을 것이다','ㄹ 수 있게 된다')]],
+MY:["ehtimol (-(으)ㄹ 수도 있다)",[...f(B,'ㄹ 수 있다','ㄹ 수도 있다','ㄹ 수가 있다','ㄹ지도 모른다','ㄹ 가능성이 있다','ㄹ 가능성이 높다','ㄹ 가능성이 크다','ㄹ 위험이 있다','ㄹ 위험이 크다','ㄹ 것이다'),...f(S,'기 쉽다','기도 한다','게 된다','게 될 수 있다','게 될 수도 있다','는 경우가 많다','는 경우도 있다')]],
+CT:["imkonsizlik (-(으)ㄹ 수 없다)",[...f(B,'ㄹ 수 없다','ㄹ 수가 없다','ㄹ 수 없게 된다'),...f(S,'지 못한다','지 못하게 된다','기 어렵다','기가 어렵다','기 힘들다','기가 힘들다','기 어려워진다','기가 쉽지 않다')]],
+WH:["sabab (-기 때문이다)",[...f(S,'기 때문이다','기 때문일 것이다'),...f(B,'ㄹ 수 있기 때문이다','ㄹ 수도 있기 때문이다')]],
+WHP:["sabab, o'tgan zamon (-았/었기 때문이다)",f(A,'ㅆ기 때문이다')],
+SY:["ko'chirma gap (-다고 한다)",SV.map(x=>(v,p)=>O(v,p,'고 '+x))],
+SYR:["natija (-는 것으로 나타났다)",[...g(M,' 것으로 나타났다',' 것으로 밝혀졌다',' 것으로 알려졌다',' 것으로 조사되었다',' 것으로 조사됐다',' 것으로 드러났다'),...g(O,'고 한다','는 결과가 나왔다','는 사실이 밝혀졌다')]],
+TH:["fikr (-다고 생각한다)",g(O,'고 생각한다','고 믿는다','고 여긴다','고 본다','고 생각하기 쉽다','고 생각하는 경우가 많다')],
+BC:["natija (-게 된다)",[...f(S,'게 된다','게 될 것이다'),(v,p)=>D(v,p),...f(B,'ㄹ 것이다')]],
+MK:["-게 한다 (…adigan qiladi)",f(S,'게 한다','게 만든다','도록 한다','도록 만든다','게 해 준다','도록 해 준다','게 만들어 준다','도록 도와준다','게 도와준다','게 할 수 있다','게 만들 수 있다')],
+HP:["-는 데 도움이 된다",f(S,'는 데 도움이 된다','는 데에 도움이 된다','는 데 도움을 준다','는 데에 도움을 준다','는 데 도움이 될 수 있다','는 데 효과가 있다','는 데 효과적이다','는 데 좋다','는 데 큰 도움이 된다')],
+MN:["ma'no (-다는 뜻이다)",g(O,'는 뜻이다','는 의미이다','는 의미다','는 말이다','는 것이다','는 것을 뜻한다','는 것을 의미한다','는 것을 말한다','는 이야기이다')],
+TL:["ta'rif (-는 것을 말한다)",[...g(M,' 것을 말한다',' 것을 뜻한다',' 것을 의미한다',' 것을 가리킨다',' 것이다',' 일을 말한다',' 현상을 말한다'),...g(O,'는 뜻이다','는 말이다')]],
+IS:["izoh (-는 것이다)",[...g(M,' 것이다'),(v,p)=>D(v,p)]],
+AD:["yaxshi yoki yomon tomoni (-다는 것이다)",[...g(O,'는 것이다','는 점이다','는 데 있다'),...g(M,' 것이다',' 점이다')]],
+FU:["kelajak (-(으)ㄹ 것이다)",[...f(B,'ㄹ 것이다','ㄹ 것으로 보인다','ㄹ 것으로 예상된다','ㄹ 수 있을 것이다','ㄹ지도 모른다','ㄹ 수도 있다'),...f(S,'게 될 것이다')]],
+PG:["davom etayotgan ish (-고 있다)",f(S,'고 있다')],
+PS:["o'tgan zamon (-았/었다)",f(A,'ㅆ다')],
+KN:["-는 것을 알 수 있다",[...g(M,' 것을 알 수 있다'),...g(O,'는 것을 알 수 있다','는 사실을 알 수 있다','는 점을 알 수 있다')]],
+UK:["-는지 모른다",[...g(M,'지 모른다','지 잘 모른다','지 알지 못한다','지 알 수 없다','지 모르는 경우가 많다')]],
+DP:["-느냐에 달려 있다",[...f(S,'느냐에 달려 있다','는지에 달려 있다','는가에 달려 있다','느냐에 달렸다','느냐에 따라 달라진다','는지에 따라 달라진다','느냐에 따라 다르다','는지에 따라 다르다')]],
+AL:["-기도 한다",[...f(S,'기도 한다','는 경우도 있다','는 사람도 있다'),...f(B,'ㄹ 수도 있다','ㄹ 때도 있다')]],
+EF:["-(으)ㄹ 수도 있다",[...f(B,'ㄹ 수도 있다','ㄹ 수 있다','ㄹ 때도 있다'),...f(S,'기도 한다')]],
+IQ:["-는 것도 중요하다",f(S,'는 것도 중요하다','는 것도 매우 중요하다','는 것도 아주 중요하다','는 것이 더 중요하다','는 것 또한 중요하다','는 것 역시 중요하다','는 것도 필요하다')],
+/* gap o'rtasida */
+NT:["-지 않도록",f(S,'지 않도록','지 않게')],
+TO:["-도록",[...f(S,'도록','게'),...f(B,'ㄹ 수 있도록','ㄹ 수 있게')]],
+GT:["-는 것이",f(S,'는 것이','는 편이','는 쪽이')],
+AW:["sabab: -아/어서",[...f(A,'서',''),...f(S,'기 때문에'),...f(B,'므로','니까')]],
+IW:["shart: -(으)면",[...f(B,'면','ㄹ 때는','ㄹ 때에는','ㄹ 때','ㄹ 경우','ㄹ 경우에','ㄹ 경우에는'),...g(D,'면')]],
+CW:["yon berish: -아/어도",[...f(A,'도'),...f(S,'더라도'),...g(O,'고 해도','고 하더라도')]],
+QN:["-다는(장점)",[...g(O,'는'),...g(M,'')]],
+IN:["-는 대신",f(S,'는 대신','는 대신에')],
+CO:["-는 데 반해",[...g(M,' 데 반해',' 데 비해',' 반면',' 반면에',' 것과 달리')]],
+DB:["-다 보면",f(S,'다 보면')],
+MD:["-지 말고",f(S,'지 말고')]};
+Object.assign(Q,QZ);const QK=[Object.keys(Q).filter(k=>!QZ[k]),Object.keys(QZ)],fm=t=>/(시오|니까)$/.test(t)||/니다$/.test(t)&&(sp(t[t.length-3]||'')||[])[2]===17;
 const br=s=>{const m=/\{([^{}]*)\}/.exec(s);return m?m[1].split('|').flatMap(x=>br(s.slice(0,m.index)+x+s.slice(m.index+m[0].length))):[s.replace(/\s+/g,' ').trim()]};
 const CH={};
 /* spets → [{t: matn, q: qolip nomi, v: fe'l}] */
 function exp(a){if(CH[a])return CH[a];const o=[];
  if(a[0]==='=')br(a.slice(1)).forEach(t=>o.push({t,q:'',v:''}));
- else{const k=a.lastIndexOf(':'),M=a.slice(k+1).split(',');br(a.slice(0,k)).forEach(x=>{const w=x.split(' '),v=w.pop(),p=w.length?w.join(' ')+' ':'';M.forEach(m=>{if(!Q[m])throw Error('qolip '+m);Q[m][1].forEach(g=>o.push({t:p+g(v),q:m,v:p+v}))})})}
+ else{const k=a.lastIndexOf(':'),M=a.slice(k+1).split(',');br(a.slice(0,k)).forEach(x=>{const w=x.split(' '),v=w.pop(),p=w.length?w.join(' ')+' ':'';M.forEach(m=>{if(!Q[m])throw Error('qolip '+m);Q[m][1].forEach(g=>o.push({t:p+g(v,w[w.length-1]),q:m,v:p+v}))})})}
  return CH[a]=o}
 /* bir xil ma'noli yozilishlar bitta ko'rinishga keltiriladi */
-const RL=[[/꾸었/g,'꿨'],[/꾸어/g,'꿔'],[/미루었/g,'미뤘'],[/미루어/g,'미뤄'],[/되어/g,'돼'],[/되었/g,'됐'],[/하였/g,'했'],[/하여/g,'해'],[/두었/g,'뒀'],[/주었/g,'줬'],[/놓았/g,'놨'],[/보았/g,'봤'],[/것이/g,'게'],[/것은/g,'건'],[/것을/g,'걸'],[/것입니다/g,'겁니다'],[/거라/g,'게라'],[/때문에요/g,'때문에'],[/저에게/g,'제게'],[/보이어/g,'보여']];
+const RL=[[/꾸었/g,'꿨'],[/꾸어/g,'꿔'],[/미루었/g,'미뤘'],[/미루어/g,'미뤄'],[/되어/g,'돼'],[/되었/g,'됐'],[/하였/g,'했'],[/하여/g,'해'],[/두었/g,'뒀'],[/주었/g,'줬'],[/놓았/g,'놨'],[/보았/g,'봤'],[/것이/g,'게'],[/것은/g,'건'],[/것을/g,'걸'],[/것입니다/g,'겁니다'],[/거라/g,'게라'],[/때문에요/g,'때문에'],[/저에게/g,'제게'],[/보이어/g,'보여'],[/주어/g,'줘'],[/두어/g,'둬'],[/보아/g,'봐'],[/놓아/g,'놔'],[/나누어/g,'나눠'],[/바꾸어/g,'바꿔'],[/이루어/g,'이뤄']];
 const nz=s=>String(s||'').normalize('NFC').replace(/[()（）]/g,'').replace(/[.,!?~…"'‘’“”·]/g,'').replace(/\s+/g,' ').trim();
 const cn=s=>{s=nz(s).replace(/ /g,'');RL.forEach(([a,b])=>s=s.replace(a,b));return s};
 /* bo'lsa ham, bo'lmasa ham javob to'g'ri qoladigan so'zlar */
-const SOFT=/(^| )(꼭|반드시|좀|조금|정말|너무|함께|같이|모두|다|바로|혹시|미리|직접|다시|더|아주|매우|많이|잘|진심으로|한번|먼저|무료로|빨리|항상|절대로?|앞으로는?|다시는|저는|제가|저희가?|우리는?)(?= |$)/g;
+const SOFT=/(^| )(꼭|반드시|좀|조금|정말|너무|함께|같이|모두|다|바로|혹시|미리|직접|다시|더|아주|매우|많이|잘|진심으로|한번|먼저|무료로|빨리|항상|절대로?|앞으로는?|다시는|저는|제가|저희가?|우리는?|훨씬|이미|원래|충분히|절대|그냥|되도록|가능하면|오히려|스스로)(?= |$)/g;
 const sof=s=>{let p;s=nz(s);do{p=s;s=s.replace(SOFT,'$1').replace(/\s+/g,' ').trim()}while(p!==s);return s};
 const jm=s=>[...s].flatMap(c=>{const q=sp(c);return q?['L'+q[0],'V'+q[1]].concat(q[2]?['T'+q[2]]:[]):[c]});
 const lev=(a,b)=>{let p=b.map((_,i)=>i).concat(b.length);a.forEach((x,i)=>{const c=[i+1];b.forEach((y,j)=>c.push(Math.min(p[j+1]+1,c[j]+1,p[j]+(x===y?0:1))));p=c});return p[b.length]};
@@ -2634,15 +2693,15 @@ function check(q,val,pre){
  const t=nz(val),X=q.a.flatMap(exp),c=cn(t),r={ok:0,c:0,g:0,s:1,t};
  let h=X.find(x=>cn(x.t)===c);if(!h){const z=cn(sof(t));h=z&&X.find(x=>cn(sof(x.t))===z)}
  if(h){r.ok=r.c=r.g=1;r.near=h.t;const x=X.find(y=>nz(y.t).replace(/ /g,'')===t.replace(/ /g,''));if(x&&nz(x.t)!==t)r.sp=x.t;return r}
- r.s=q.e==='-'?1:q.e==='?'?/니까$/.test(t)?1:0:/(니다|시오)$/.test(t)?1:0;
+ r.s=q.e==='-'?1:q.z?/[다]$/.test(t)&&!fm(t)?1:0:q.e==='?'?/니까$/.test(t)?1:0:/(니다|시오)$/.test(t)?1:0;
  const V=[...new Set(X.map(x=>x.v).filter(Boolean))];r.c=V.some(v=>has(t,key(v),v))||(q.c||[]).some(k=>c.includes(cn(k)))?1:0;
  /* eng yaqin to'g'ri javob */
  let b=null;const jt=jm(c);X.forEach((x,i)=>{const d=lev(jt,jm(cn(x.t)))+(q.m.some(m=>cn(m)===cn(x.t))?-.6:0)+i*1e-4;if(!b||d<b.d)b={d,x}});r.near=b.x.t;r.d=b.d;
  /* fe'l to'g'ri, lekin boshqa qolip: nima yozilgani aytiladi */
- if(r.c&&r.s){let o=null;V.some(v=>{const p=v.split(' '),w=p.pop(),pre=p.length?p.join(' ')+' ':'';return Object.keys(Q).some(m=>Q[m][1].some(g=>{if(cn(sof(pre+g(w)))===cn(sof(t))){o=m;return true}}))});if(o){const N=[...new Set(X.map(x=>x.q).filter(Boolean))];if(!N.includes(o)){r.o=Q[o][0];r.n=N.map(m=>Q[m][0])[0]||'';}}}
+ if(r.c&&r.s){let o=null;V.some(v=>{const p=v.split(' '),w=p.pop(),pre=p.length?p.join(' ')+' ':'';return QK[q.z?1:0].some(m=>Q[m][1].some(g=>{if(cn(sof(pre+g(w,p[p.length-1])))===cn(sof(t))){o=m;return true}}))});if(o){const N=[...new Set(X.map(x=>x.q).filter(Boolean))];if(!N.includes(o)){r.o=Q[o][0];r.n=N.map(m=>Q[m][0])[0]||'';}}}
  r.g=r.s&&r.c&&!r.o&&b.d<=2?1:0;/* 1–2 harf xatosi */
  return r}
-return{check,exp,diff,nz,cn,Q,S,B,A,F,sp}})();
+return{check,exp,diff,nz,cn,Q,S,B,A,F,D,M,O,sp,fm}})();
 /* ---------- 51-savol rasmi: imtihon varag'idagidek (sayt, email, telefon, karta, e'lon) ----------
    d={k: ko'rinish, h: sarlavha, x: qatorlar, v:{s: sayt turi a|b|c, site, tab, bar, by, date, art, ic, t: vaqtlar}} */
 const X5N=['타넷','에르덴','마리','사라','민호','나타샤','유키','존','소피','링링','아민','지우'],X5D=['2025.04.11.(금)','2025.05.19.(월)','2025.06.10.(화)','2025.09.17.(수)','2025.11.06.(목)','2025.12.05.(금)'];
@@ -2684,7 +2743,8 @@ const x5w='<span class="xw"><i></i><i></i><i></i></span>',x5s='<span class="xsb"
 const w5B=(j,t,c)=>t?`<span class="xk f ${c||''}" data-b="${j}"><span class="xnw">(<em>${j?'㉡':'㉠'}</em>\u00a0${esc(t.split(' ')[0])}${t.includes(' ')?`</span> ${esc(t.split(' ').slice(1).join(' '))})`:')</span>'}</span>`:`<span class="xk ${c||''}" data-b="${j}">(<em>${j?'㉡':'㉠'}</em>)</span>`;
 /* ko'rsatma: imtihon varag'ining tepasi */
 const x5Top=`<div class="xmi"><i>※</i><span>[51~52] 다음 글의 ㉠과 ㉡에 알맞은 말을 각각 쓰시오. (각 10점)</span></div>`;
-function w5Doc(d,f,top){const ln=s=>`<p>${esc(s).replace(/\*([12])([^*]+)\*/g,'<mark class="m$1">$2</mark>').replace(/\( (㉠|㉡) \)/g,(m,c)=>f(c==='㉠'?0:1))}</p>`,X=d.x.slice(),v=d.v||{},H=x5h((d.h||'')+X.join('').slice(0,40)),by=v.by===''?'':v.by||X5N[H%X5N.length],dt=v.date===''?'':v.date||X5D[H%X5D.length];
+function w5Doc(d,f,top){if(d.k==='text')return x5F('xt9',`<p><b class="xt9n">52.</b>${d.x.map(s=>esc(s).replace(/\*([12])([^*]+)\*/g,'<mark class="m$1">$2</mark>').replace(/\( (㉠|㉡) \)/g,(m,c)=>f(c==='㉠'?0:1))).join(' ')}</p>`,top);
+ const ln=s=>`<p>${esc(s).replace(/\*([12])([^*]+)\*/g,'<mark class="m$1">$2</mark>').replace(/\( (㉠|㉡) \)/g,(m,c)=>f(c==='㉠'?0:1))}</p>`,X=d.x.slice(),v=d.v||{},H=x5h((d.h||'')+X.join('').slice(0,40)),by=v.by===''?'':v.by||X5N[H%X5N.length],dt=v.date===''?'':v.date||X5D[H%X5D.length];
  let ti=/^제목:/.test(X[0])?X.shift().replace(/^제목:\s*/,''):'',h=d.h||'',o='';if(/^제목:/.test(h)){ti=h.replace(/^제목:\s*/,'');h=''}
  const L=a=>a.map(ln).join(''),k=d.k;
  if(k==='chat'||k==='phone'){const G=[];if(k==='phone')G.push({s:'L',l:X});else X.forEach(s=>{if(s==='L'||s==='R')G.push({s,l:[]});else G[G.length-1].l.push(s)});const T=v.t||['10:00','16:00'];
@@ -2700,19 +2760,19 @@ function w5Doc(d,f,top){const ln=s=>`<p>${esc(s).replace(/\*([12])([^*]+)\*/g,'<
  return x5F('xw3',`<div class="xt1">${x5w}</div><div class="xsc"><div class="xb"><div class="xv4"><i></i><b>${esc(v.tab||'자유 게시판')}</b><i></i>${site?`<span>${esc(site)}${x5g(X5I[v.ic||'cap'])}</span>`:''}</div><div class="xv5"></div><div class="xv6"><b>제목: ${esc(tt)}</b><span>작성자: ${esc(by)}</span></div>${L(X)}</div>${x5s}</div>`,top)}
 const x5F=(c,h,top)=>`${top?x5Top:''}<div class="xm ${c} ko">${h}</div>`;
 /* bitta gapli mashqlar ham imtihon oynasida */
-const w5Ln=(s,j)=>`<div class="xm xw2 xdr ko"><div class="xt1">${x5w}</div><div class="xsc"><div class="xb"><p>${s}</p></div></div></div>`;
+const w5LnT=s=>`<div class="xm xt9 xdr ko"><p>${s}</p></div>`,w5Ln=(s,j)=>`<div class="xm xw2 xdr ko"><div class="xt1">${x5w}</div><div class="xsc"><div class="xb"><p>${s}</p></div></div></div>`;
 /* ---------- yozish oynasi: rasm tepada, javob varag'i pastda. O'qishda klaviatura yopiq, qatorni bossa ochiladi ----------
    o={c, bar, lab, re, tools, D, A:[㉠,㉡], hint, on(), lab2(b) → tugma yozuvi, go(), lock(j)} */
 function w5Pen(o){const D=o.D,A=o.A;let b=0,end=0;
  app.innerHTML=`<div class="w5x c${o.c} ex51 pn5 rd5 ${o.cls||''}"><div class="lbar">${o.bar}</div><div class="xlb"><span class="${o.re?'re':''}">${o.lab}</span>${o.tools||''}</div>
   <div class="w5b"><div id="dc">${w5Doc(D,j=>w5B(j,''),1)}</div><div id="rs"></div></div>
-  <div class="w5a"><div id="ms"></div><div class="as5"><b class="n5n">51</b><div class="rws">${[0,1].map(j=>`<div class="rw5" data-j="${j}"><em>${j?'㉡':'㉠'}</em><span class="tx5 ko"></span></div>`).join('')}</div><button class="btn" id="ck"></button></div></div><div class="kb51" id="kb"></div></div>`;
+  <div class="w5a"><div id="ms"></div><div class="as5"><b class="n5n">${D.k==='text'?52:51}</b><div class="rws">${[0,1].map(j=>`<div class="rw5" data-j="${j}"><em>${j?'㉡':'㉠'}</em><span class="tx5 ko"></span></div>`).join('')}</div><button class="btn" id="ck"></button></div></div><div class="kb51" id="kb"></div></div>`;
  const W=$('.w5x'),wb=$('.w5b'),dc=$('#dc'),ck=$('#ck'),rw=[...app.querySelectorAll('.rw5')],fd=document.createElement('div');fd.className='fd5 ko';fd.id='fd';
  const lock=j=>o.lock&&o.lock(j),draw=()=>{rw.forEach((r,j)=>{const s=r.querySelector('.tx5');s.textContent=j===b&&!lock(j)?'':A[j];s.hidden=j===b&&!lock(j);r.classList.toggle('on',j===b&&!lock(j));r.classList.toggle('ok',!!lock(j))});dc.querySelectorAll('.xk').forEach(e=>e.classList.toggle('on',+e.dataset.b===b));W.dataset.b=b;const t=o.lab2(b);ck.textContent=t;ck.disabled=W5C.nz(A[b]).length<2&&!o.any};
- const fits=()=>wb.scrollHeight-wb.clientHeight<4,rd=()=>W.classList.contains('rd5'),body=()=>{const t=dc.querySelector('.xb p,.xbb p,.xcc p,.xn p');if(t&&!fits())wb.scrollTop+=t.getBoundingClientRect().top-wb.getBoundingClientRect().top-10};
+ const fits=()=>wb.scrollHeight-wb.clientHeight<4,rd=()=>W.classList.contains('rd5'),body=()=>{const t=dc.querySelector('.xb p,.xbb p,.xcc p,.xn p,.xt9 p');if(t&&!fits())wb.scrollTop+=t.getBoundingClientRect().top-wb.getBoundingClientRect().top-10};
  const fit=()=>{dc.removeAttribute('style');for(const f of [17,16.500,16,15.500]){const p=[...dc.querySelectorAll('.xm p')],h=p[p.length-1].getBoundingClientRect().bottom-p[0].getBoundingClientRect().top;if(h<wb.clientHeight-14)break;dc.style.setProperty('--f5',f+'px');dc.style.setProperty('--l5',1.5)}};
  const open=()=>{if(!rd()||end)return;W.classList.remove('rd5');fit();body();const e=dc.querySelector(`.xk[data-b="${b}"]`);if(e){const r=e.getBoundingClientRect(),w=wb.getBoundingClientRect();if(r.bottom>w.bottom-6||r.top<w.top)e.scrollIntoView({block:'center'})}};
- const shut=()=>{if(rd()||end)return;W.classList.add('rd5');dc.removeAttribute('style');wb.scrollTop=0;if(!fits())fitRd()},fitRd=()=>{W.classList.remove('nm5');for(const f of [17,16.500,16]){if(fits())break;dc.style.setProperty('--f5',f+'px');dc.style.setProperty('--l5',1.5)}if(!fits())W.classList.add('nm5')};
+ const shut=()=>{if(rd()||end)return;W.classList.add('rd5');dc.removeAttribute('style');wb.scrollTop=0;if(!fits())fitRd()},fitRd=()=>{W.classList.remove('nm5');for(const [f,l] of [[17,1.6],[17,1.5],[16.500,1.5],[16,1.45]]){if(fits())break;dc.style.setProperty('--f5',f+'px');dc.style.setProperty('--l5',l)}if(!fits())W.classList.add('nm5');if(!fits()){dc.style.setProperty('--f5','15.500px');dc.style.setProperty('--l5',1.4)}};
  rw[0].appendChild(fd);const F=w5F(fd,$('#kb'),{ph:'Shu yerga yozing',val:A[0],on:t=>{A[b]=t;if(rd()&&t&&F)open();draw();o.on&&o.on(b)},off:()=>end||(o.off&&o.off()),enter:()=>{if(!ck.disabled&&!end)ck.click()}});
  const pick=(j,op)=>{if(lock(j))return;b=j;rw[j].appendChild(fd);F.set(A[j]);draw();if(op)open();if(!rd()){const e=dc.querySelector(`.xk[data-b="${j}"]`);if(e){const r=e.getBoundingClientRect(),w=wb.getBoundingClientRect();if(r.bottom>w.bottom-6||r.top<w.top)e.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'})}}};
  rw.forEach((r,j)=>r.addEventListener('click',()=>{if(end)return;if(j!==b)pick(j,1);else open()}));
@@ -2721,10 +2781,7 @@ function w5Pen(o){const D=o.D,A=o.A;let b=0,end=0;
  /* klaviatura bilan ham to'liq sig'sa, darrov ochiq turadi */
  let tall=0;const refit=()=>{dc.removeAttribute('style');W.classList.remove('rd5');tall=fits();W.classList.toggle('ta5',!!tall);if(!tall){W.classList.add('rd5');fitRd()}wb.scrollTop=0};refit();
  return{F,pick,draw,open,shut,refit,b:()=>b,W,dc,wb,ck,stop(){end=1;F.stop()},hint(){dc.classList.add('s1','s2')}}}
-/* ---------- 51: 10 ta matn turi va oradagi umumiy testlar (savollar: w51.json) ----------
-   Natija: S.prog.w51={s:{'1':{rd: tushuntirish o'qildi, gr: grammatika o'qildi, r:[har savol: 2 — birinchi urinishda, 1 — ikkinchisida, 0 — xato], rw: qaysi haftada, best, stars, wk, wb, ws, f: oxirgi marta tugatilgan vaqt}, 'A':{…}}, at} */
-const W5K=['1','2','A','3','4','B','5','6','C','7','8','D','9','10','E','F'],W5X=['x60','x64','x83','x91','x96','x102','x108','x109'],W5A=[...W5X,...W5K],W5P={q:3,q2:1,step:10,fin:30,pass:70};
-const W5G=[["E'lon va so'rov",0,['1','2','A']],['Iltimos va uzr',2,['3','4','B']],["O'zgartirish va rad etish",1,['5','6','C']],['Taklif va minnatdorchilik',3,['7','8','D']],['Tavsiya va maslahat',4,['9','10','E']],['Yakuniy sinov',0,['F']]];
+/* 51 va 52 uchun umumiy: kichik rasmlar va yozuv maydoni */
 Object.assign(QP,{
 w1:QP.mega,w2:QP.ask,
 w3:'<circle class="a" cx="32" cy="32" r="28"/><circle class="b" cx="32" cy="32" r="20"/><path class="a" d="M22 26h5v-6a3 3 0 016 0v-2a3 3 0 016 0v5a3 3 0 015 1v10c0 7-5 12-11 12s-11-5-11-11z"/><path class="gl" d="M12 12l40 40"/>',
@@ -2741,49 +2798,65 @@ wt:'<rect class="a" x="9" y="8" width="46" height="52" rx="6"/><rect class="g" x
 road:'<path class="al" d="M12 58V44a10 10 0 0110-10h20a10 10 0 0010-10V12"/><circle class="g" cx="12" cy="56" r="7"/><circle class="a" cx="32" cy="34" r="6"/><path class="g" d="M43 15L52 2l9 13z"/>',
 key:'<circle class="gl" cx="19" cy="24" r="13"/><path class="gl" d="M29 33l26 25M46 49l7-7M38 41l6-6"/>',
 warn:'<path class="g" d="M32 5l29 52H3z"/><path class="al" d="M32 24v14M32 47.500v.2"/>'});
-/* kartochka ustidagi haqiqiy ko'rinishli rasmlar (namuna: 5 ta) */
-const W5PH={x102:'k3-51-102.jpg',x108:'k3-51-108.jpg',x109:'k3-51-109.jpg',x60:'k3-51-60.jpg',x64:'k3-51-64.jpg',x83:'k3-51-83.jpg',x91:'k3-51-91.jpg',x96:'k3-51-96.jpg'};
+/* --- yozuv maydoni va koreyscha klaviatura (53 va IBT dagi bilan bir xil) --- */
+function w5F(el,kb,o){let pre=o.val||'',K=[],post='',sh=false,pg=0,rp=0;const txt=()=>pre+kbC(K)+post,com=()=>{pre+=kbC(K);K=[]};
+ const show=q=>{const t=txt(),c=(pre+kbC(K)).length;let h='';for(let i=0;i<=t.length;i++){if(i===c)h+='<i class="car"></i>';if(i<t.length)h+=`<span data-i="${i}">${esc(t[i])}</span>`}el.innerHTML=t?h:`<i class="car"></i><span class="ph">${esc(o.ph||'')}</span>`;const k=el.querySelector('.car');if(k.offsetTop+k.offsetHeight>el.scrollTop+el.clientHeight-6)el.scrollTop=k.offsetTop+k.offsetHeight-el.clientHeight+10;else if(k.offsetTop<el.scrollTop+4)el.scrollTop=k.offsetTop-8;if(!q)o.on(t)};
+ const put=k=>{if(txt().length>90&&k!=='<')return;if(k==='<'){if(K.length)K.pop();else pre=pre.slice(0,-1)}else if(KBL.includes(k)||KBV.includes(k))K.push(k);else{com();pre+=k}if(sh||(pg&&k===' ')){sh=false;if(k===' ')pg=0;keys()}show()};
+ const keys=()=>{const b=(c,x='',f='')=>`<button type="button" ${f?`data-f="${f}"`:`data-c="${esc(c)}"`} class="${x}">${esc(c)}</button>`,R=pg?['1234567890',"~%‘’'\"()",'+-=/:;!']:KBR;
+  kb.innerHTML=R.map((r,i)=>`<div>${i===2&&!pg?b('⇧','f'+(sh?' on':''),'s'):''}${[...r].map(c=>b(!pg&&sh&&KBS[c]||c)).join('')}${i===2?b('⌫','f','b'):''}</div>`).join('')+`<div>${b(pg?'한글':'123','f','n')}${b(',','pt')}<button type="button" class="sp" data-c=" ">Oraliq</button>${b('.','pt')}${b('?','pt')}</div>`};
+ kb.onpointerdown=e=>{const x=e.target.closest('button');if(!x)return;e.preventDefault();x.classList.add('dn');setTimeout(()=>x.classList.remove('dn'),110);const f=x.dataset.f;if(f==='s'){sh=!sh;keys()}else if(f==='n'){pg=pg?0:1;sh=false;keys()}else if(f==='b'){put('<');clearTimeout(rp);const go=()=>{put('<');rp=setTimeout(go,70)};rp=setTimeout(go,420)}else put(x.dataset.c)};
+ kb.onpointerup=kb.onpointerleave=kb.onpointercancel=()=>clearTimeout(rp);
+ el.onclick=e=>{const s=e.target.closest('[data-i]');com();const t=pre+post;let c=t.length;if(s){const r=s.getBoundingClientRect();c=+s.dataset.i+(e.clientX>r.left+r.width/2?1:0)}pre=t.slice(0,c);post=t.slice(c);show(1)};
+ const key=e=>{if(!document.body.contains(el)){removeEventListener('keydown',key);return}if(o.off&&o.off()||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.overlay'))return;const q=KBQ[e.code];
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){com();const t=pre+post,c=Math.min(t.length,Math.max(0,pre.length+(e.code==='ArrowLeft'?-1:1)));pre=t.slice(0,c);post=t.slice(c);show(1)}else if(q)put(e.shiftKey&&KBS[q]||q);else if(e.code==='Space')put(' ');else if(e.code==='Backspace')put('<');else if(e.code==='Enter')o.enter();else if(e.key.length===1&&/[0-9.,?!~:()'"\/%+=-]/.test(e.key))put(e.key);else return;e.preventDefault()};
+ addEventListener('keydown',key);keys();show(1);return{txt,set(t){K=[];pre=t||'';post='';show(1)},stop(){removeEventListener('keydown',key)}}}
+/* ---------- 쓰기 51 va 52 ----------
+   Bitta dastur, ikki xil sozlama (CF): N — savol raqami, X — imtihon savollari, K — turlar va oradagi testlar, G — guruhlar [nomi, rangi, bosqichlari], ph/pt — rasmlar.
+   Natija: S.prog.w51 / S.prog.w52 = {s:{'1':{rd: tushuntirish o'qildi, gr: grammatika o'qildi, r:[har savol: 2 — birinchi urinishda, 1 — ikkinchisida yoki yordam bilan, 0 — xato], rw: qaysi haftada, best, stars, wk, wb, ws, f: oxirgi marta tugatilgan vaqt}, 'A':{…}, 'x60':{…}}, at} */
+function w5Make(CF){
+const {N,K:W5K,X:W5X,G:W5G}=CF,ID='w'+N,W5A=[...W5X,...W5K],W5P={q:3,q2:1,step:10,fin:30,pass:70},FN=W5K[W5K.length-1],NT=W5K.filter(k=>/^\d/.test(k)).length;
+const W5PH=CF.ph,PT5=CF.pt;
 let W5D=null;const W5M={s:{}},w5Tab={},w5Pg={};
-const w51Load=()=>W5D?Promise.resolve(W5D):w53Txt('w51.json?v='+W53V,t=>t[0]==='{').then(t=>W5D=JSON.parse(t));
+const w51Load=()=>W5D?Promise.resolve(W5D):w53Txt(ID+'.json?v='+W53V,t=>t[0]==='{').then(t=>W5D=JSON.parse(t));
 /* ustoz o'quvchi ko'zi bilan ko'rganda: o'quvchining holati ko'chirib olinadi, o'zgarishlar saqlanmaydi */
-const w5Pv=()=>{if(W5M.of!==S.prog){W5M.of=S.prog;W5M.s=JSON.parse(JSON.stringify(((S.prog&&S.prog.w51)||{}).s||{}))}return W5M};
-const w51Src=p=>S.preview&&p===S.prog?w5Pv():(p&&p.w51)||{s:{}};
+const w5Pv=()=>{if(W5M.of!==S.prog){W5M.of=S.prog;W5M.s=JSON.parse(JSON.stringify(((S.prog&&S.prog[ID])||{}).s||{}))}return W5M};
+const w51Src=p=>S.preview&&p===S.prog?w5Pv():(p&&p[ID])||{s:{}};
 const w51Rec=(p,k)=>(w51Src(p).s||{})[k]||{},w51Ok=(p,k)=>(w51Rec(p,k).best||0)>=W5P.pass;
-const w51Of=p=>{const s=((p&&p.w51)||{}).s||{};return{n:W5A.filter(k=>(s[k]&&s[k].best||0)>=W5P.pass).length,of:W5A.length,at:((p&&p.w51)||{}).at||0,s}};
+const w51Of=p=>{const s=((p&&p[ID])||{}).s||{};return{n:W5A.filter(k=>(s[k]&&s[k].best||0)>=W5P.pass).length,of:W5A.length,at:((p&&p[ID])||{}).at||0,s}};
 /* vazifa: berilgandan keyin biror bosqich tugatilgan bo'lsa — bajarildi */
 const w51Hit=(p,at)=>Object.values(w51Of(p).s).some(x=>x.f>=at);
 const w51Free=()=>qtLockOff()||!!(S.acc&&S.acc.self),w51Open=k=>{const C=w5Xs(k)?W5X:W5K,i=C.indexOf(k);return w51Free()||i<1||w51Ok(S.prog,k)||w51Ok(S.prog,C[i-1])};
-const w5R=k=>{const o=S.preview?w5Pv():(S.prog.w51=S.prog.w51||{s:{}});o.s=o.s||{};return o.s[k]=o.s[k]||{}};
-const w5Save=()=>{if(!S.preview)save()},w5T=k=>W5D.t[+k-1],w5E=k=>W5D.e.find(x=>x.id===k),w5Is=k=>/^\d/.test(k),w5C=k=>w5Xs(k)?1:(W5G.find(g=>g[2].includes(k))||W5G[0])[1];
-const w5Nm=k=>w5Xs(k)?`${w5X(k).no}회 savoli`:w5Is(k)?`${k}-tur: ${w5T(k).ko}`:w5E(k).ko,w5Ic=k=>W5PH[k]?`<img class="k3" src="${W5PH[k]}" alt="">`:PH5[k]?phI(PH5[k]):qIc(w5Xs(k)?w5X(k).ic:w5Is(k)?'w'+k:k==='F'?'trophy':'wt');
+const w5R=k=>{const o=S.preview?w5Pv():(S.prog[ID]=S.prog[ID]||{s:{}});o.s=o.s||{};return o.s[k]=o.s[k]||{}};
+const w5Save=()=>{if(!S.preview)save()},w5T=k=>W5D.t[+k-1],w5E=k=>W5D.e.find(x=>x.id===k),w5Is=k=>/^\d/.test(k),w5C=k=>w5Xs(k)?CF.c:(W5G.find(g=>g[2].includes(k))||W5G[0])[1];
+const w5Nm=k=>w5Xs(k)?`${w5X(k).no}회 savoli`:w5Is(k)?`${k}-tur: ${w5T(k).ko}`:w5E(k).ko,w5Ic=k=>W5PH[k]?`<img class="k3" src="${W5PH[k]}" alt="">`:PT5[k]?phI(PT5[k]):qIc(w5Is(k)?'w'+k:k===FN?'trophy':'wt');
 /* mashqdagi belgilar: tugatilgan bosqichda har dushanba yangidan boshlanadi */
 const w5Q=k=>{const r=w51Rec(S.prog,k);return r.r&&!(mkOn()&&(r.best||0)>=W5P.pass&&r.rw!==weekId())?r.r:[]};
 const w5Mk=k=>{const r=w51Rec(S.prog,k);return S.preview&&r.best?{b:r.best,s:r.stars}:wkR(r)};
 function w5Pt(key,n){if(S.preview||!S.prog)return 0;const u=TK_BOOST&&(TK_BOOST.wk=TK_BOOST.wk||{});if(!((u&&!u[key])||!wkUsed(key)))return 0;if(u)u[key]=1;wkDone().k[key]=1;return award(n)}
 /* bosqich natijasi; birinchi marta o'tsa — true */
-function w5Put(k,pct,stars){const r=w5R(k),was=(r.best||0)>=W5P.pass;Object.assign(r,wkW(r,pct,stars));r.best=Math.max(r.best||0,pct);r.stars=Math.max(r.stars||0,stars);r.last=pct;r.t=Date.now();if(pct>=W5P.pass)r.f=Date.now();if(!S.preview){S.prog.w51.at=Date.now();bumpStreak()}return pct>=W5P.pass&&!was}
+function w5Put(k,pct,stars){const r=w5R(k),was=(r.best||0)>=W5P.pass;Object.assign(r,wkW(r,pct,stars));r.best=Math.max(r.best||0,pct);r.stars=Math.max(r.stars||0,stars);r.last=pct;r.t=Date.now();if(pct>=W5P.pass)r.f=Date.now();if(!S.preview){S.prog[ID].at=Date.now();bumpStreak()}return pct>=W5P.pass&&!was}
 const w5Star=n=>`<span class="stars">${[1,2,3].map(x=>IC.star(x<=n)).join('')}</span>`;
 let w51Bk=null;
 async function viewW51(back){if(back!==undefined)w51Bk=typeof back==='function'?back:null;
- const K=await loadKurs(S.acc.track),X=findQT(K,'w51');try{await w51Load()}catch(e){toast("Internet sekin. Qayta bosib ko'ring");return (w51Bk||(()=>viewQT('w')))()}
+ const K=await loadKurs(S.acc.track),X=findQT(K,ID);try{await w51Load()}catch(e){toast("Internet sekin. Qayta bosib ko'ring");return (w51Bk||(()=>viewQT('w')))()}
  const p=S.prog,t=tp(p,S.acc.track),n=W5K.filter(k=>w51Ok(p,k)).length,cur=W5K.find(k=>w51Open(k)&&w5Mk(k).b<W5P.pass&&!w51Ok(p,k))||W5K.find(k=>w51Open(k)&&w5Mk(k).b<W5P.pass);
  const xc=W5X.find(k=>w51Open(k)&&w5Mk(k).b<W5P.pass),xn=W5X.filter(k=>w51Ok(p,k)).length;
  const xt=k=>{const r=w51Rec(p,k),q=w5Q(k),d=w5X11.filter(i=>w5XN(q,i)).length,m=w5Mk(k);return{op:w51Open(k),ok:m.b>=W5P.pass,b:m.b,s:m.s,d,r,t:m.b>=W5P.pass?`${m.b}% ✓`:d?`Mashq ${d} / 11`:r.gr?'Mashq 0 / 11':r.rd?'Qoliplar':'Usul, qoliplar, 11 savol'}};
  const xcard=k=>{const z=xt(k),X=w5X(k),ph=W5PH[k]?`<img class="k3" src="${W5PH[k]}" alt="" decoding="async">`:'';if(k===xc)return `<button class="qhero x5h ${ph?'ph5':''}" data-w5="${k}">${ph||`<span class="qhp">${w5Ic(k)}</span>`}<span class="qhn">${X.no}<small>회</small></span><b class="ko">${esc(X.ko)}</b><span class="qhu">${esc(X.uz)}</span><span class="qhd">${w5X11.map(i=>`<i class="${i<z.d?'f':''}"></i>`).join('')}</span><span class="qht">${z.t}</span><span class="qhb">${z.d||z.r.rd?'Davom ettirish':'Boshlash'}</span></button>`;return `<button class="qx w5c w5e ${z.op?'op':'lk'} ${z.ok?'fin':''}" data-w5="${k}"><span class="qs">${ph||w5Ic(k)}${z.ok?`<span class="qok">${IC.check}</span>`:''}</span>${z.op?'':LKH}<span class="qb"><em>${X.no}회</em><b class="ko">${esc(X.ko)}</b><span>${esc(X.uz)}</span><i>${z.t}</i>${z.ok?w5Star(z.s):''}</span></button>`};
- const xsec=()=>{let H='',g=[];const fl=()=>{if(g.length)H+=`<div class="qg2">${g.join('')}</div>`;g=[]};W5X.forEach(k=>{if(k===xc){fl();H+=xcard(k)}else g.push(xcard(k))});fl();return `<section class="qch c1 x5s"><h2>Haqiqiy imtihon savollari<span>${xn} / ${W5X.length}</span></h2>${H}</section>`};
+ const xsec=()=>{let H='',g=[];const fl=()=>{if(g.length)H+=`<div class="qg2">${g.join('')}</div>`;g=[]};W5X.forEach(k=>{if(k===xc){fl();H+=xcard(k)}else g.push(xcard(k))});fl();return `<section class="qch c${CF.c} x5s"><h2>Haqiqiy imtihon savollari<span>${xn} / ${W5X.length}</span></h2>${H}</section>`};
  const st=k=>{const r=w51Rec(p,k),q=w5Q(k),d=q.filter(x=>x!=null).length,m=w5Mk(k);return{op:w51Open(k),ok:m.b>=W5P.pass,b:m.b,s:m.s,d,q,r,n:w5Is(k)?10:w5E(k).d.length}};
- const txt=(k,z)=>z.ok?`${z.b}% ✓`:w5Is(k)?z.d?`Mashq ${z.d} / 10`:z.r.gr||w51Ok(p,k)?'Mashq 0 / 10':z.r.rd?'Grammatika':'6 ta grammatika, 10 ta savol':z.b?`Natija ${z.b}%, ${W5P.pass}% kerak`:`${z.n} ta matn`;
- const card=(k,w)=>{const z=st(k),T=w5Is(k)?w5T(k):w5E(k),te=!w5Is(k);return `<button class="qx w5c ${te?'w5t':''} ${w||te?'w':''} ${z.op?'op':'lk'} ${z.ok?'fin':''}" data-w5="${k}"><span class="qs">${w5Ic(k)}${z.ok?`<span class="qok">${IC.check}</span>`:''}</span>${z.op?'':LKH}<span class="qb">${te?'':`<em>${k}</em>`}<b class="ko">${esc(T.ko)}</b><span>${esc(te?T.uz:T.uz)}</span><i>${z.op?txt(k,z):te?`${z.n} ta matn`:'6 ta grammatika'}</i>${z.ok?w5Star(z.s):''}</span></button>`};
+ const txt=(k,z)=>z.ok?`${z.b}% ✓`:w5Is(k)?z.d?`Mashq ${z.d} / 10`:z.r.gr||w51Ok(p,k)?'Mashq 0 / 10':z.r.rd?'Grammatika':`${w5T(k).gr.length} ta grammatika, 10 ta savol`:z.b?`Natija ${z.b}%, ${W5P.pass}% kerak`:`${z.n} ta matn`;
+ const card=(k,w)=>{const z=st(k),T=w5Is(k)?w5T(k):w5E(k),te=!w5Is(k);return `<button class="qx w5c ${te?'w5t':''} ${w||te?'w':''} ${z.op?'op':'lk'} ${z.ok?'fin':''}" data-w5="${k}"><span class="qs">${w5Ic(k)}${z.ok?`<span class="qok">${IC.check}</span>`:''}</span>${z.op?'':LKH}<span class="qb">${te?'':`<em>${k}</em>`}<b class="ko">${esc(T.ko)}</b><span>${esc(te?T.uz:T.uz)}</span><i>${z.op?txt(k,z):te?`${z.n} ta matn`:`${T.gr.length} ta grammatika`}</i>${z.ok?w5Star(z.s):''}</span></button>`};
  const hero=k=>{const z=st(k),T=w5Is(k)?w5T(k):w5E(k),te=!w5Is(k),go=z.d||z.r.rd;return `<button class="qhero ${te?'w5h':''}" data-w5="${k}"><span class="qhp">${w5Ic(k)}</span>${te?`<span class="qhn w5n1">TEST</span>`:`<span class="qhn">${k}</span>`}<b class="ko">${esc(T.ko)}</b><span class="qhu">${esc(te?T.uz:T.uz+'. '+T.d)}</span>${te?'':`<span class="qhd">${Array.from({length:10},(_,i)=>`<i class="${z.q[i]>0?'f':''}"></i>`).join('')}</span>`}<span class="qht">${txt(k,z)}</span><span class="qhb">${go?'Davom ettirish':te?'Testni boshlash':'Boshlash'}</span></button>`};
- const sec=([nm,c,L],gi)=>{const h=L.indexOf(cur),dn=L.filter(k=>st(k).ok).length,ty=L.filter(w5Is),row=[];L.forEach(k=>row.push(k===cur&&!xc?hero(k):card(k,w5Is(k)&&!xc&&ty.includes(cur))));let H='',g=[];const fl=()=>{if(g.length)H+=`<div class="qg2">${g.join('')}</div>`;g=[]};L.forEach((k,i)=>{if(k===cur&&!xc){fl();H+=row[i]}else g.push(row[i])});fl();return `<section class="qch c${c}"><h2>${nm}<span>${dn} / ${L.length}</span></h2>${H}</section>`};
- app.innerHTML=topBar('쓰기 51',true)+`<div class="wrap w5w" style="padding-top:16px;padding-bottom:56px">
-  <button class="w5in" id="w5g">${phS('letter')}<span><b>51 qanday savol?</b><small>Ball, vaqt va yechish tartibi</small></span><i>›</i></button>
+ const sec=([nm,c,L],gi)=>{const h=L.indexOf(cur),dn=L.filter(k=>st(k).ok).length,ty=L.filter(w5Is),row=[];L.forEach(k=>row.push(k===cur&&!xc?hero(k):card(k,w5Is(k)&&(ty.length===1||!xc&&ty.includes(cur)))));let H='',g=[];const fl=()=>{if(g.length)H+=`<div class="qg2">${g.join('')}</div>`;g=[]};L.forEach((k,i)=>{if(k===cur&&!xc){fl();H+=row[i]}else g.push(row[i])});fl();return `<section class="qch c${c}"><h2>${nm}<span>${dn} / ${L.length}</span></h2>${H}</section>`};
+ app.innerHTML=topBar(`쓰기 ${N}`,true)+`<div class="wrap w5w" style="padding-top:16px;padding-bottom:56px">
+  <button class="w5in" id="w5g">${phS(CF.gp)}<span><b>${N} qanday savol?</b><small>Ball, vaqt va yechish tartibi</small></span><i>›</i></button>
   <div class="qsum"><b>${xn} / ${W5X.length}</b><span>imtihon savoli tugadi. ${w51Free()?"Hammasi ochiq.":`${W5P.pass}% olsangiz, keyingisi ochiladi.`}</span></div>
   ${xsec()}
-  <div class="x5m">${phS('map')}<span><b>Qo'shimcha mashq: 10 xil matn</b>Imtihonda boshqa turdagi matn tushsa ham tayyor bo'lish uchun. Istagan paytda ishlasa bo'ladi. ${n}\u00a0/\u00a0${W5K.length}\u00a0tugadi.</span></div>
+  <div class="x5m">${phS('map')}<span><b>Qo'shimcha mashq: ${NT} xil matn</b>Imtihonda boshqa turdagi matn tushsa ham tayyor bo'lish uchun. Istagan paytda ishlasa bo'ladi. ${n}\u00a0/\u00a0${W5K.length}\u00a0tugadi.</span></div>
   ${W5G.map(sec).join('')}</div>`;
  bindSound();$('#bk').onclick=()=>{const b=w51Bk;w51Bk=null;b?b():viewQT('w')};scrollTo(0,0);{const h=$('.qhero');if(h&&h.getBoundingClientRect().bottom>innerHeight-8)h.scrollIntoView({block:'center'})}
- $('#w5g').onclick=()=>{sfx.pop();GPG.w51=0;viewSection('w51','dars',()=>viewW51())};
+ $('#w5g').onclick=()=>{sfx.pop();GPG[ID]=0;viewSection(ID,'dars',()=>viewW51())};
  app.querySelectorAll('[data-w5]').forEach(b=>b.onclick=()=>{const k=b.dataset.w5,C=w5Xs(k)?W5X:W5K;if(!w51Open(k)){sfx.bad();toast(`Avval «${w5Nm(C[C.indexOf(k)-1])}» bosqichini tugating`);return}sfx.pop();w5Go(k)})}
 const w5Go=k=>w5Xs(k)?viewX51(k):w5Is(k)?viewT51(k):viewE51(k);
 /* --- tur oynasi: Tushuntirish → Grammatika → Mashq --- */
@@ -2791,7 +2864,7 @@ async function viewT51(k,tab){try{await w51Load()}catch(e){toast("Internet sekin
  const T=w5T(k),c=w5C(k),r=w51Rec(S.prog,k),fr=w51Free()||w51Ok(S.prog,k),q=w5Q(k),d=q.filter(x=>x!=null).length,op={d:1,g:fr||r.rd,m:fr||r.gr};
  tab=tab||w5Tab[k]||(r.gr||w51Ok(S.prog,k)?'m':r.rd?'g':'d');if(!op[tab])tab='d';w5Tab[k]=tab;
  const B=[['d','book','Tushuntirish',r.rd?"o'qildi ✓":'6 qadam'],['g','gram','Grammatika',r.gr?"o'qildi ✓":`${T.gr.length} ta`],['m','diary','Mashq',`${d} / 10`]];
- app.innerHTML=topBar(`쓰기 51 · ${k}-tur`,true)+`<div class="wrap c${c} w5w" style="padding-top:14px;padding-bottom:50px"><div class="shd mini w5sh"><span class="shp">${w5Ic(k)}</span><span class="qhn">${k}</span><h1>${esc(T.ko)}</h1><span class="qhu">${esc(T.uz)}</span></div>
+ app.innerHTML=topBar(`쓰기 ${N} · ${k}-tur`,true)+`<div class="wrap c${c} w5w" style="padding-top:14px;padding-bottom:50px"><div class="shd mini w5sh"><span class="shp">${w5Ic(k)}</span><span class="qhn">${k}</span><h1>${esc(T.ko)}</h1><span class="qhu">${esc(T.uz)}</span></div>
   <div class="stb s3" role="tablist">${B.map(b=>`<button role="tab" data-t5="${b[0]}" class="${tab===b[0]?'on':''} ${op[b[0]]?'':'lk'}">${qIc(b[1])}<span><b>${b[2]}</b><small>${b[3]}</small></span>${op[b[0]]?'':LKH}</button>`).join('')}</div><div id="tb"></div></div>`;
  bindSound();$('#bk').onclick=()=>viewW51();
  app.querySelectorAll('[data-t5]').forEach(b=>b.onclick=()=>{const x=b.dataset.t5;if(!op[x]){sfx.bad();toast(x==='g'?"Avval tushuntirishni oxirigacha o'qing":"Avval tushuntirish va grammatikani o'qing");return}sfx.pop();viewT51(k,x)});
@@ -2806,9 +2879,9 @@ function w5Pager(el,key,P,last,done){let i=Math.min(w5Pg[key]||0,P.length-1);con
   const pv=el.querySelector('#gpv');if(pv)pv.onclick=()=>{sfx.pop();go(n-1,1)};el.querySelector('#gnx').onclick=()=>{sfx.pop();if(nx)go(n+1,1);else{w5Pg[key]=0;done()}};
   el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));if(p.on)p.on(el);if(sc)scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-70))};go(i)}
 /* tushuntirish: 6 qadam */
-function w5Dars(T){const sm=(s,j)=>({ic:'puzzle',t:`Birga yechamiz ${j+1}`,h:`<div class="s5d">${w5Doc(s,b=>w5B(b))}</div><ol class="s5">${s.st.map((x,i)=>`<li ${i?'hidden':''}><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol><button class="btn line full s5n">Keyingi qadamni ko'rsatish</button>`,
+function w5Dars(T){const sm=(s,j)=>({ic:'puzzle',t:`Birga yechamiz ${j+1}`,h:`<div class="s5d">${w5Doc(s,b=>w5B(b))}</div><ol class="s5">${s.st.map((x,i)=>`<li ${i?'hidden':''}><b>${esc(x[0])}</b><span>${w5Ko(x[1])}</span></li>`).join('')}</ol><button class="btn line full s5n">Keyingi qadamni ko'rsatish</button>`,
   on(el){let i=1;const L=[...el.querySelectorAll('.s5 li')],b=el.querySelector('.s5n'),one=!s.x.join('').includes('㉡');b.onclick=()=>{sfx.pop();if(i<L.length)L[i++].hidden=false;if(i>=L.length){b.remove();el.querySelector('.s5d').innerHTML=w5Doc(s,j=>w5B(j,s.m[j],'ok'))+(one&&s.m[1]?`<p class="s5m">Bunday ham bo'ladi: <b class="ko">${esc(s.m[1])}</b></p>`:'');sfx.ok()}else L[i-1].scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})}}});
- return[{ic:'ask',t:'Bu qanday matn?',h:T.w.map(x=>`<p class="p5">${w5Ko(x)}</p>`).join('')+`<h4>Qayerda uchraydi</h4><div class="wh5">${T.wh.map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join('')}</div>`},
+ return[{ic:'ask',t:'Bu qanday matn?',h:T.w.map(x=>`<p class="p5">${w5Ko(x)}</p>`).join('')+`<h4>${CF.wh}</h4><div class="wh5">${T.wh.map((x,i)=>`<div><i>${i+1}</i>${esc(x)}</div>`).join('')}</div>`},
  {ic:'road',t:'Qanday tuziladi?',h:`<p class="p5">Matn odatda shu tartibda yoziladi. Bo'sh joy shu qismlardan bittasida bo'ladi.</p><div class="fl5">${T.fl.map((x,i)=>`<div><i>${i+1}</i><span><b><em class="ko">${esc(x[0])}</em> ${esc(x[1])}</b><q class="ko">${esc(x[2])}</q></span></div>`).join('')}</div>`},
  {ic:'key',t:"Iz so'zlar",h:`<p class="p5">Shu so'zlarni ko'rsangiz, bo'sh joyga nima yozilishini darrov bilasiz.</p><div class="iz5">${T.iz.map(x=>`<div><b class="ko">${esc(x[0])}</b><span>${w5Ko(x[1])}</span></div>`).join('')}</div>`},
  sm(T.sm[0],0),sm(T.sm[1],1),
@@ -2819,7 +2892,7 @@ const w5Ko=s=>esc(s).replace(/(?:\d*-?\(?[가-힣ㄱ-ㅎㅏ-ㅣ][가-힣ㄱ-ㅎ�
 function w5Lb(f,v){const w=v.replace(/다$/,''),q=W5C.sp(w[w.length-1])||[0,0,0],b=q[2];if(f==='A')return /하$/.test(w)?'하다':b===17&&W5C.A(v,'').slice(-1)!=='어'&&/[워와]$/.test(W5C.A(v,''))?(/와$/.test(W5C.A(v,''))?'ㅂ → 오':'ㅂ → 우'):b===7&&/걷|듣/.test(w)?'ㄷ → ㄹ':q[1]===18&&!b?'ㅡ tushadi':q[1]===0||q[1]===8?'ㅏ, ㅗ':'Boshqa unli';
  if(f==='S')return b===8?'ㄹ patchim':b?'Patchim bor':"Patchim yo'q";return b===7&&/걷|듣/.test(w)?'ㄷ → ㄹ':b===17&&/우|울/.test(W5C.B(v,'면').slice(-2))?'ㅂ → 우':b===8?'ㄹ patchim':b?'Patchim bor':"Patchim yo'q"}
 function w5Gr(g){const [c,vs]=(g.f||'S:|').split('|'),f=c[0],tl=c.slice(2),R=(g.rows?g.rows.map(x=>`<div><small>${esc(x[0])}</small><span class="ko"><s>${esc(x[1])}</s><i>→</i><b>${esc(x[2])}</b></span></div>`):vs.split(',').map(v=>{const o=W5C[f](v,tl),w=v.replace(/다$/,'');let i=0;while(i<w.length&&i<o.length&&o[i]===w[i])i++;return `<div><small>${w5Lb(f,v)}</small><span class="ko"><s>${esc(v)}</s><i>→</i><b>${esc(o.slice(0,i))}<u>${esc(o.slice(i))}</u></b></span></div>`})).join('');
- return{t:g.t,ko:1,h:`<p class="mn5">${esc(g.uz)}</p><p class="p5">${w5Ko(g.d)}</p><h4>Qanday yasaladi</h4><div class="fm5">${R}</div><div class="us5">${qIc('key')}<span><b>51-savolda</b>${w5Ko(g.use)}</span></div>
+ return{t:g.t,ko:1,h:`<p class="mn5">${esc(g.uz)}</p><p class="p5">${w5Ko(g.d)}</p><h4>Qanday yasaladi</h4><div class="fm5">${R}</div><div class="us5">${qIc('key')}<span><b>${N}-savolda</b>${w5Ko(g.use)}</span></div>
   <h4>Misollar</h4><div class="ex5">${g.ex.map(x=>`<button data-say="${esc(x[0])}"><b class="ko">${esc(x[0])}</b><span>${esc(x[1])}</span></button>`).join('')}</div>
   <h4>Shu xatoni qilmang</h4><div class="no5"><p class="n ko">${esc(g.no[0])}</p><p class="y ko">${esc(g.no[1])}</p><span>${w5Ko(g.no[2])}</span></div>
   <h4>O'zingizni sinang</h4><div class="ck5"><p class="ko">${esc(g.q[0]).replace('___','<span class="b5"><em>?</em></span>')}</p><div>${(g._o||(g._o=shuffle(g.q[1].slice()))).map(o=>`<button class="ko" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><span class="wy5" hidden></span></div>`,
@@ -2833,24 +2906,14 @@ function w5Mash(el,k){const q=w5Q(k),n=q.filter(x=>x!=null).length,ok=q.filter(x
  $('#mgo').onclick=()=>{if(all&&(bad.length))run(bad);else if(all){const r=w5R(k);r.r=[];r.rw=weekId();w5Save();run([...Array(10).keys()])}else run([...Array(10).keys()].filter(i=>q[i]==null))};
  const re=$('#mre');if(re)re.onclick=()=>{const r=w5R(k);r.r=[];r.rw=weekId();w5Save();run([...Array(10).keys()])};
  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q[i]==null?run([...Array(10).keys()].filter(j=>q[j]==null&&(!w51Free()||j>=i))):run([i],1)})}
-/* --- yozuv maydoni va koreyscha klaviatura (53 va IBT dagi bilan bir xil) --- */
-function w5F(el,kb,o){let pre=o.val||'',K=[],post='',sh=false,pg=0,rp=0;const txt=()=>pre+kbC(K)+post,com=()=>{pre+=kbC(K);K=[]};
- const show=q=>{const t=txt(),c=(pre+kbC(K)).length;let h='';for(let i=0;i<=t.length;i++){if(i===c)h+='<i class="car"></i>';if(i<t.length)h+=`<span data-i="${i}">${esc(t[i])}</span>`}el.innerHTML=t?h:`<i class="car"></i><span class="ph">${esc(o.ph||'')}</span>`;const k=el.querySelector('.car');if(k.offsetTop+k.offsetHeight>el.scrollTop+el.clientHeight-6)el.scrollTop=k.offsetTop+k.offsetHeight-el.clientHeight+10;else if(k.offsetTop<el.scrollTop+4)el.scrollTop=k.offsetTop-8;if(!q)o.on(t)};
- const put=k=>{if(txt().length>90&&k!=='<')return;if(k==='<'){if(K.length)K.pop();else pre=pre.slice(0,-1)}else if(KBL.includes(k)||KBV.includes(k))K.push(k);else{com();pre+=k}if(sh||(pg&&k===' ')){sh=false;if(k===' ')pg=0;keys()}show()};
- const keys=()=>{const b=(c,x='',f='')=>`<button type="button" ${f?`data-f="${f}"`:`data-c="${esc(c)}"`} class="${x}">${esc(c)}</button>`,R=pg?['1234567890',"~%‘’'\"()",'+-=/:;!']:KBR;
-  kb.innerHTML=R.map((r,i)=>`<div>${i===2&&!pg?b('⇧','f'+(sh?' on':''),'s'):''}${[...r].map(c=>b(!pg&&sh&&KBS[c]||c)).join('')}${i===2?b('⌫','f','b'):''}</div>`).join('')+`<div>${b(pg?'한글':'123','f','n')}${b(',','pt')}<button type="button" class="sp" data-c=" ">Oraliq</button>${b('.','pt')}${b('?','pt')}</div>`};
- kb.onpointerdown=e=>{const x=e.target.closest('button');if(!x)return;e.preventDefault();x.classList.add('dn');setTimeout(()=>x.classList.remove('dn'),110);const f=x.dataset.f;if(f==='s'){sh=!sh;keys()}else if(f==='n'){pg=pg?0:1;sh=false;keys()}else if(f==='b'){put('<');clearTimeout(rp);const go=()=>{put('<');rp=setTimeout(go,70)};rp=setTimeout(go,420)}else put(x.dataset.c)};
- kb.onpointerup=kb.onpointerleave=kb.onpointercancel=()=>clearTimeout(rp);
- el.onclick=e=>{const s=e.target.closest('[data-i]');com();const t=pre+post;let c=t.length;if(s){const r=s.getBoundingClientRect();c=+s.dataset.i+(e.clientX>r.left+r.width/2?1:0)}pre=t.slice(0,c);post=t.slice(c);show(1)};
- const key=e=>{if(!document.body.contains(el)){removeEventListener('keydown',key);return}if(o.off&&o.off()||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.overlay'))return;const q=KBQ[e.code];
-  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){com();const t=pre+post,c=Math.min(t.length,Math.max(0,pre.length+(e.code==='ArrowLeft'?-1:1)));pre=t.slice(0,c);post=t.slice(c);show(1)}else if(q)put(e.shiftKey&&KBS[q]||q);else if(e.code==='Space')put(' ');else if(e.code==='Backspace')put('<');else if(e.code==='Enter')o.enter();else if(e.key.length===1&&/[0-9.,?!~:()'"\/%+=-]/.test(e.key))put(e.key);else return;e.preventDefault()};
- addEventListener('keydown',key);keys();show(1);return{txt,set(t){K=[];pre=t||'';post='';show(1)},stop(){removeEventListener('keydown',key)}}}
 /* yozilgan gap: xato so'zlar tagiga chiziladi */
 const w5Mark=(v,E)=>v.map((w,i)=>E.some(e=>e.ws&&e.ws.includes(i))?`<u>${esc(w)}</u>`:esc(w)).join(' ');
 /* tekshiruv izohi. fin — ikkinchi urinishdan keyin: xatoning to'g'risi ham ko'rsatiladi */
 function w5Say(q,r,fin){const D=W5C.diff(r.t,r.near),E=D.E.filter(e=>!e.sp),cl=r.c&&r.s&&!r.o&&!r.rep&&r.d<=6;let h;
  const wq=!fin&&(q.w||[]).find(([a])=>new RegExp('^('+a+')$').test(r.t));
  if(wq)h=w5Ko(wq[1]);else if(r.rep)h=`<b class="ko">${esc(r.rep)}</b> qavsdan oldin yozilgan. Uni qayta yozmang.`;
+ else if(q.z&&q.e==='-'&&/다$/.test(r.t)&&!r.c)h="Gap bu yerda tugamaydi, keyin davomi bor. <b>-다</b> bilan tugatmang.";
+ else if(q.z&&!r.s)h=W5C.fm(r.t)?"52-savolda <b>-ㅂ니다/습니다</b> yozilmaydi. Yozma uslubda tugating: <b>-다</b>.":/요$/.test(r.t)?"-아요/어요 emas, yozma uslubda <b>-다</b> bilan tugating.":"Qavsdan keyin nuqta bor. Gap <b>-다</b> bilan tugashi kerak.";
  else if(q.e==='-'&&/(니다|니까|시오)$/.test(r.t))h="Gap bu yerda tugamaydi, keyin davomi bor. -ㅂ니다 bilan tugatmang.";
  else if(!r.s)h=q.e==='?'?"Qavsdan keyin <b>?</b> bor. Gap -니까 bilan tugashi kerak.":/니까$/.test(r.t)?"Qavsdan keyin nuqta bor. Savol emas, darak gap yozing.":/요$/.test(r.t)?"-아요/어요/세요 emas, <b>-ㅂ니다/-습니다</b> bilan tugating.":"Gap rasmiy tugashi kerak: <b>-ㅂ니다/-습니다</b>.";
  else if(!r.c)h=fin?'Mazmuni matnga mos emas.':"Mazmuni matnga mos emas. Belgilangan izga qarang, javob o'sha yerda.";
@@ -2867,16 +2930,16 @@ function w5Run(k,L,one){const T=w5T(k),c=w5C(k);let p=0,pts=0;const t0=Date.now(
  const out=()=>{w5Tab[k]='m';viewT51(k,'m')};
  const fin=()=>{if(one)return out();const q=w5Q(k),n=q.filter(x=>x!=null).length;if(n<10)return out();const ok=q.filter(x=>x>0).length,pct=ok*10,st=pct>=90?3:pct>=80?2:1,ps=pct>=W5P.pass,fr=w5Put(k,pct,st);if(fr)pts+=award(W5P.step);w5Save();const nx=W5K[W5K.indexOf(k)+1],bad=q.map((x,i)=>x===0?i:-1).filter(i=>i>=0);if(ps)sfx.win();
   winScreen({ok:ps,stamp:ps?'합격':0,title:ps?`${k}-tur tugadi`:'Yana ozgina qoldi',sub:ps?`${T.ko}: 10 ta gapdan ${ok} tasi to'g'ri. ${fr?`Ochildi: ${w5Nm(nx)}`:''}`:`10 ta gapdan ${ok} tasi to'g'ri. Keyingi bosqich uchun 7 ta kerak.`,stars:ps?st:0,stats:[[pct+'%','natija'],[`${ok}/10`,"to'g'ri"],[ptsTxt(pts),'ball']],
-   primary:ps?[w5Nm(nx),()=>w5Go(nx)]:[`Xatolarni qayta ishlash (${bad.length})`,()=>w5Run(k,bad)],secondary:ps?["51 bosqichlari",()=>viewW51()]:['Grammatikani qayta o\'qish',()=>{w5Pg[k+'g']=0;viewT51(k,'g')}],tertiary:ps&&bad.length?[`Xatolarni qayta ishlash (${bad.length})`,()=>w5Run(k,bad)]:null})};
+   primary:ps?[w5Nm(nx),()=>w5Go(nx)]:[`Xatolarni qayta ishlash (${bad.length})`,()=>w5Run(k,bad)],secondary:ps?[`${N} bosqichlari`,()=>viewW51()]:['Grammatikani qayta o\'qish',()=>{w5Pg[k+'g']=0;viewT51(k,'g')}],tertiary:ps&&bad.length?[`Xatolarni qayta ishlash (${bad.length})`,()=>w5Run(k,bad)]:null})};
  const draw=()=>{const i=L[p],q=T.q[i],[a0]=q.s.split('[ ]'),pre=a0.replace(/\*/g,'').trim();let tr=0,end=0;
   const seg=()=>{const z=w5Q(k);return Array.from({length:10},(_,j)=>`<i class="${j===i&&!end?'cu':z[j]==null?'':z[j]===2?'a':z[j]===1?'b':'z'}"></i>`).join('')};
   app.innerHTML=`<div class="w5x c${c}"><div class="lbar"><button class="x" id="xx" aria-label="Chiqish">${IC.x}</button><div class="sg5">${seg()}</div><span class="gzn">${i+1}/10</span></div>
-   <div class="w5b">${w5Ln(w5Txt(q.s,'<span class="xk" id="bl">(<em>㉠</em>)</span>')).replace('xdr ko',`xdr ko w5q ${i<3?'sz':''}`)}<div id="rs"></div></div>
+   <div class="w5b">${(CF.text?w5LnT:w5Ln)(w5Txt(q.s,'<span class="xk" id="bl">(<em>㉠</em>)</span>')).replace('xdr ko',`xdr ko w5q ${i<3?'sz':''}`)}<div id="rs"></div></div>
    <div class="w5a"><div id="ms"></div><div class="fd5 ko" id="fd"></div><div class="bt5"><button class="btn line" id="iz" ${i<3?'hidden':''}>Izlar</button><button class="btn line" id="idk">Bilmayman</button><button class="btn" id="ck" disabled>Tekshirish</button></div></div><div class="kb51" id="kb"></div></div>`;
   const bl=$('#bl'),ck=$('#ck'),sync=t=>{ck.disabled=W5C.nz(t).length<2;if(tr&&!end)$('#ms').classList.add('old51')};
   const F=w5F($('#fd'),$('#kb'),{ph:'Shu yerga yozing',on:sync,off:()=>end,enter:()=>{if(!ck.disabled&&!end)go()}});
   const set=s=>{const r=w5R(k);if(!r.r||w5Q(k)!==r.r){r.r=[]}r.rw=weekId();r.r[i]=one?Math.max(s,r.r[i]||0):s;for(let j=0;j<i;j++)if(r.r[j]===undefined)r.r[j]=null;w5Save()};
-  const close=(ok,h,ty)=>{end=1;F.stop();const g=ok?w5Pt(`w51:${k}:${i}`,tr?W5P.q2:W5P.q):0;pts+=g;set(ok?tr?1:2:0);app.querySelector('.sg5').innerHTML=seg();const w=$('.w5x');w.classList.add('end51');$('.w5q').classList.add('sz');bl.outerHTML=w5B(0,ok?W5C.nz(F.txt()):q.m[0],ok?'ok':'no');const oth=q.m.filter(m=>!ok||W5C.cn(m)!==W5C.cn(F.txt()));
+  const close=(ok,h,ty)=>{end=1;F.stop();const g=ok?w5Pt(`${ID}:${k}:${i}`,tr?W5P.q2:W5P.q):0;pts+=g;set(ok?tr?1:2:0);app.querySelector('.sg5').innerHTML=seg();const w=$('.w5x');w.classList.add('end51');$('.w5q').classList.add('sz');bl.outerHTML=w5B(0,ok?W5C.nz(F.txt()):q.m[0],ok?'ok':'no');const oth=q.m.filter(m=>!ok||W5C.cn(m)!==W5C.cn(F.txt()));
    $('#rs').innerHTML=`<div class="r5 ${ok?'ok':'no'}"><div class="r5h"><b>${ok?tr?"To'g'ri, ikkinchi urinishda":"To'g'ri!":ty?'Xato':"To'g'ri javob"}</b>${g?`<span class="ptp up">${ptsTxt(g)} ball</span>`:''}</div>${h||''}${ok?'':`<p class="an5 ko">${ty?`<small>To'g'ri javob</small>`:''}${q.m.map(esc).join('<br>')}</p>`}<p class="x5">${w5Ko(q.x)}</p>${ok&&oth.length?`<p class="ot5">Bunday ham bo'ladi: <b class="ko">${oth.map(esc).join(' / ')}</b></p>`:''}<p class="tr5">${esc(q.u)}</p>${ok?'':`<p class="nt5">Boshqacha yozilgan to'g'ri gap ham bo'lishi mumkin, shubhalansangiz ustozdan so'rang.</p>`}</div>`;
    $('.w5a').innerHTML=`<button class="btn full" id="nx5">${p+1<L.length?'Keyingi savol':one?'Ro\'yxatga qaytish':'Natijani ko\'rish'}</button>`;const b=$('#nx5');b.onclick=()=>{sfx.pop();p++;p<L.length?draw():fin()};setTimeout(()=>b.focus({preventScroll:true}),60);$('.w5b').scrollTop=0;setTimeout(()=>{const R=$('#rs');if(R&&R.getBoundingClientRect().top>innerHeight*.6)R.scrollIntoView({block:'start'})},30)};
   const go=()=>{const v=F.txt(),r=W5C.check(q,v,pre);if(r.ok){sfx.ok();return close(1,r.sp?`<p class="sp5">Bo'sh joylarga e'tibor bering: <b class="ko">${esc(r.sp)}</b></p>`:'')}
@@ -2886,7 +2949,7 @@ function w5Run(k,L,one){const T=w5T(k),c=w5C(k);let p=0,pts=0;const t0=Date.now(
   $('#xx').onclick=()=>{F.stop();out()}};
  draw()}
 /* --- umumiy test: javoblar oxirida tekshiriladi, imtihondagidek --- */
-const w5EK=k=>`kp_w51_${(S.acc&&S.acc.login)||''}_${k}`;
+const w5EK=k=>`kp_${ID}_${(S.acc&&S.acc.login)||''}_${k}`;
 async function viewE51(k){try{await w51Load()}catch(e){toast("Internet sekin. Qayta bosib ko'ring");return}
  const E=w5E(k),c=w5C(k),N=E.d.length,sv=S.preview?null:LS.get(w5EK(k),null),A=sv&&sv.a&&sv.a.length===N?sv.a:E.d.map(()=>['','']);let d=sv?Math.min(sv.d||0,N-1):0,b=0,t0=Date.now(),us=sv&&sv.s||0,tm=0;
  const mx=N*10,m=w5Mk(k),z=A.flat().filter(x=>W5C.nz(x)).length;
@@ -2902,22 +2965,22 @@ async function viewE51(k){try{await w51Load()}catch(e){toast("Internet sekin. Qa
   const mv=x=>{P.stop();keep();d=x;b=0;draw()};{const v=$('#pv');if(v)v.onclick=()=>{sfx.pop();mv(d-1)}}app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>mv(+x.dataset.d));
   $('#xx').onclick=()=>{P.stop();clearInterval(tm);keep();viewW51()};
   const tick=()=>{const e=$('#tm');if(!e){clearInterval(tm);return}const z=us+Math.round((Date.now()-t0)/1000);e.textContent=Math.floor(z/60)+':'+String(z%60).padStart(2,'0')};tick();tm=setInterval(tick,1000)};
- const done=()=>{const secs=us+Math.round((Date.now()-t0)/1000);let sc=0,g=0,ok=0;const R=E.d.map((D,i)=>D.b.map((q,j)=>{const v=A[i][j],pr=(D.x.find(l=>l.includes(j?'( ㉡ )':'( ㉠ )'))||'').split(j?'( ㉡ )':'( ㉠ )')[0],r=W5C.nz(v)?W5C.check(q,v,pr):{ok:0,c:0,s:0,t:'',no:1};r.p=r.ok?5:r.c||r.rep?2:0;sc+=r.p;if(r.ok){ok++;g+=w5Pt(`w51:${k}:${i}${j}`,W5P.q)}return r}));
-  const pct=Math.round(sc/mx*100),ps=pct>=W5P.pass,st=pct>=90?3:pct>=80?2:1,fr=w5Put(k,pct,st);if(fr)g+=award(k==='F'?W5P.fin:W5P.step);w5Save();LS.set(w5EK(k),null);const nx=W5K[W5K.indexOf(k)+1];if(ps)sfx.win();
-  const win=()=>winScreen({ok:ps,stamp:'합격',title:ps?k==='F'?'51 to\'liq tugadi!':'Test topshirildi':'Yana bir urinish',sub:ps?nx&&fr?`Ochildi: ${w5Nm(nx)}`:k==='F'?"10 xil matnning hammasi tugadi.":`${E.ko} tugagan.`:`O'tish uchun ${W5P.pass}% kerak. Avval xatolaringizni ko'ring.`,stars:ps?st:0,stats:[[pct+'%','natija'],[`${sc}/${mx}`,'ball (imtihon)'],[ptsTxt(g),'ball']],
-   primary:ps?nx?[w5Nm(nx),()=>w5Go(nx)]:['51 bosqichlari',()=>viewW51()]:["Xatolarni ko'rish",rev],secondary:ps?["Javoblarni ko'rish",rev]:['Qayta topshirish',()=>viewE51(k)],tertiary:['51 bosqichlari',()=>viewW51()]});
+ const done=()=>{const secs=us+Math.round((Date.now()-t0)/1000);let sc=0,g=0,ok=0;const R=E.d.map((D,i)=>D.b.map((q,j)=>{const v=A[i][j],pr=(D.x.find(l=>l.includes(j?'( ㉡ )':'( ㉠ )'))||'').split(j?'( ㉡ )':'( ㉠ )')[0],r=W5C.nz(v)?W5C.check(q,v,pr):{ok:0,c:0,s:0,t:'',no:1};r.p=r.ok?5:r.c||r.rep?2:0;sc+=r.p;if(r.ok){ok++;g+=w5Pt(`${ID}:${k}:${i}${j}`,W5P.q)}return r}));
+  const pct=Math.round(sc/mx*100),ps=pct>=W5P.pass,st=pct>=90?3:pct>=80?2:1,fr=w5Put(k,pct,st);if(fr)g+=award(k===FN?W5P.fin:W5P.step);w5Save();LS.set(w5EK(k),null);const nx=W5K[W5K.indexOf(k)+1];if(ps)sfx.win();
+  const win=()=>winScreen({ok:ps,stamp:'합격',title:ps?k===FN?`${N} to'liq tugadi!`:'Test topshirildi':'Yana bir urinish',sub:ps?nx&&fr?`Ochildi: ${w5Nm(nx)}`:k===FN?`${NT} xil matnning hammasi tugadi.`:`${E.ko} tugagan.`:`O'tish uchun ${W5P.pass}% kerak. Avval xatolaringizni ko'ring.`,stars:ps?st:0,stats:[[pct+'%','natija'],[`${sc}/${mx}`,'ball (imtihon)'],[ptsTxt(g),'ball']],
+   primary:ps?nx?[w5Nm(nx),()=>w5Go(nx)]:[`${N} bosqichlari`,()=>viewW51()]:["Xatolarni ko'rish",rev],secondary:ps?["Javoblarni ko'rish",rev]:['Qayta topshirish',()=>viewE51(k)],tertiary:[`${N} bosqichlari`,()=>viewW51()]});
   const rev=()=>{app.innerHTML=topBar(E.ko,true)+`<div class="wrap c${c} w5w" style="padding-top:16px;padding-bottom:110px"><div class="qsum"><b>${sc} / ${mx}</b><span>ball, ${pct}%. Vaqt: ${fmtSecs(secs)}</span></div>${E.d.map((D,i)=>`<section class="rv5"><h3>${i+1}-matn<span>${R[i][0].p+R[i][1].p} / 10</span></h3>${w5Doc(D,j=>w5B(j,R[i][j].ok?R[i][j].t:D.b[j].m[0],R[i][j].ok?'ok':'no'))}
     ${D.b.map((q,j)=>{const r=R[i][j];return `<div class="r5 ${r.ok?'ok':r.p?'md':'no'}"><div class="r5h"><b>${j?'㉡':'㉠'} ${r.ok?"To'g'ri":r.p?"Mazmuni to'g'ri, gap xato":r.no?'Yozilmagan':'Xato'}</b><span class="pp5">${r.p} / 5</span></div>${r.ok?'':(r.no?'':w5You(q,r)+w5Say(q,r,1))+`<p class="an5 ko"><small>To'g'ri javob</small>${q.m.map(esc).join('<br>')}</p>`}<p class="x5">${w5Ko(q.x)}</p></div>`}).join('')}<p class="tr5">${esc(D.u)}</p></section>`).join('')}</div>
-   <div class="foot"><div class="in"><button class="btn full" id="rb">${ps&&nx?w5Nm(nx):ps?'51 bosqichlari':'Qayta topshirish'}</button></div></div>`;bindSound();$('#bk').onclick=()=>viewW51();$('#rb').onclick=()=>{sfx.pop();ps&&nx?w5Go(nx):ps?viewW51():viewE51(k)};scrollTo(0,0)};
+   <div class="foot"><div class="in"><button class="btn full" id="rb">${ps&&nx?w5Nm(nx):ps?`${N} bosqichlari`:'Qayta topshirish'}</button></div></div>`;bindSound();$('#bk').onclick=()=>viewW51();$('#rb').onclick=()=>{sfx.pop();ps&&nx?w5Go(nx):ps?viewW51():viewE51(k)};scrollTo(0,0)};
   win()};
  intro()}
 /* ustoz: o'quvchi qaysi bosqichda */
-function w51View(a,p){const w=w51Of(p),m=modal(`<div class="t-h">쓰기 51 · ${esc(a.name||a.login)}</div><p class="t-s mute" style="margin:4px 0 14px">${w.n} / ${w.of} bosqich tugadi${w.at?` · oxirgi marta ${fmtDate(w.at)}`:''}</p>
- <div class="w5tv">${W5X.map(k=>{const r=w.s[k]||{},d=w5X11.filter(i=>w5XN(r.r||[],i)).length,b=r.best||0;return `<div class="${b>=W5P.pass?'f':b||d||r.rd?'h':''}"><b>${k.slice(1)}회</b><span>${b?b+'%':d?`${d}/11`:r.gr?'qoliplar ✓':r.rd?'usul ✓':'—'}</span></div>`}).join('')}</div><p class="t-s mute" style="margin:14px 0 8px">Qo'shimcha mashq</p><div class="w5tv">${W5K.map(k=>{const r=w.s[k]||{},d=(r.r||[]).filter(x=>x!=null).length,b=r.best||0;return `<div class="${b>=W5P.pass?'f':b||d||r.rd?'h':''}"><b>${w5Is(k)?k+'-tur':k==='F'?'Yakuniy':'Test '+(('ABCDE'.indexOf(k))+1)}</b><span>${b?b+'%':d?`${d}/10`:r.gr?'grammatika ✓':r.rd?'tushuntirish ✓':'—'}</span></div>`}).join('')}</div>
+function w51View(a,p){const w=w51Of(p),m=modal(`<div class="t-h">쓰기 ${N} · ${esc(a.name||a.login)}</div><p class="t-s mute" style="margin:4px 0 14px">${w.n} / ${w.of} bosqich tugadi${w.at?` · oxirgi marta ${fmtDate(w.at)}`:''}</p>
+ <div class="w5tv">${W5X.map(k=>{const r=w.s[k]||{},d=w5X11.filter(i=>w5XN(r.r||[],i)).length,b=r.best||0;return `<div class="${b>=W5P.pass?'f':b||d||r.rd?'h':''}"><b>${k.slice(1)}회</b><span>${b?b+'%':d?`${d}/11`:r.gr?'qoliplar ✓':r.rd?'usul ✓':'—'}</span></div>`}).join('')}</div><p class="t-s mute" style="margin:14px 0 8px">Qo'shimcha mashq</p><div class="w5tv">${W5K.map(k=>{const r=w.s[k]||{},d=(r.r||[]).filter(x=>x!=null).length,b=r.best||0;return `<div class="${b>=W5P.pass?'f':b||d||r.rd?'h':''}"><b>${w5Is(k)?k+'-tur':k===FN?'Yakuniy':'Test '+('ABCDE'.indexOf(k)+1)}</b><span>${b?b+'%':d?`${d}/10`:r.gr?'grammatika ✓':r.rd?'tushuntirish ✓':'—'}</span></div>`}).join('')}</div>
  <p class="t-s mute" style="margin:12px 0 14px">Foiz: eng yaxshi natija. To'q rang: bosqich tugagan.</p><button class="btn full">Yopish</button>`);m.el.querySelector('.btn').onclick=m.close}
 /* ---------- 51: haqiqiy imtihon savollari ----------
    Har savol: Usul (㉠ va ㉡ ni topish) → Qoliplar (tushgan 2 tasi, keyin shu turning hammasi) → Mashq (3 ta oson, 3 ta o'rtacha, 4 ta qiyin, oxirida imtihon savolining o'zi).
-   Natija S.prog.w51.s ichida: s.x60={rd,gr,r:[22 ta bo'sh joy: 2|1|0],rw,best,stars,…} */
+   Natija S.prog[ID].s ichida: s.x60={rd,gr,r:[22 ta bo'sh joy: 2|1|0],rw,best,stars,…} */
 const w5X11=[0,1,2,3,4,5,6,7,8,9,10],w5Xs=k=>k[0]==='x',w5X=k=>W5D.x.find(x=>x.id===k),w5XD=(X,i)=>i<10?X.d[i]:X,w5XL=i=>i<3?0:i<6?1:i<10?2:3,W5LV=[['Oson',"Fe'l tayyor, izlar sariq. Faqat qolipini qo'shasiz."],["O'rtacha","Izlar sariq. Fe'lni o'zingiz topasiz."],['Qiyin',"Yordam yo'q. Qiynalsangiz, «Izlar» ni bosing."],['Imtihon',"Haqiqiy imtihonda tushgan savolning o'zi."]],W5LH=[['Oson','Matn qisqa, izlar sariq.'],["O'rtacha",'Boshqa qoliplar, izlar sariq.'],['Qiyin','Matn uzunroq, izlarni o\'zingiz topasiz.'],W5LV[3]],W5HP=[['bulb','Yordam'],['key','Qolip'],['ok','Javob']],w5Lv=l=>`<span class="lv5 l${l}" aria-hidden="true"><i></i><i></i><i></i></span>`,w5XP=(X,i)=>{const l=w5XL(i);return `${w5Lv(l)}${l===3?`${X.no}회 ${X.hp?'':'imtihon '}savoli`:W5LV[l][0]}`};
 const w5Un=s=>s.replace(/\*[12]([^*]+)\*/g,'$1'),w5Pre=(D,j)=>w5Un(D.x.find(l=>l.includes(j?'( ㉡ )':'( ㉠ )'))||'').split(j?'( ㉡ )':'( ㉠ )')[0];
 const w5XN=(q,i)=>q[i*2]!=null&&q[i*2+1]!=null,w5Ty=n=>W5D.t[n-1];
@@ -2930,7 +2993,7 @@ async function viewX51(k,tab){try{await w51Load()}catch(e){toast("Internet sekin
  const X=w5X(k),r=w51Rec(S.prog,k),fr=w51Free()||w51Ok(S.prog,k),q=w5Q(k),d=w5X11.filter(i=>w5XN(q,i)).length,op={d:1,g:fr||r.rd,m:fr||r.gr},np=X.ty.reduce((a,n)=>a+W5D.p[n-1].reduce((x,g)=>x+g[2].length,0),0);
  tab=tab||w5Tab[k]||(r.gr||w51Ok(S.prog,k)?'m':r.rd?'g':'d');if(!op[tab])tab='d';w5Tab[k]=tab;
  const B=[['d','bulb','Usul',r.rd?"o'qildi ✓":'3 qadam'],['g','key','Qoliplar',r.gr?"o'qildi ✓":`${np} ta`],['m','diary','Mashq',`${d} / 11`]];
- app.innerHTML=topBar(`쓰기 51 · ${X.no}회`,true)+`<div class="wrap c1 w5w" style="padding-top:14px;padding-bottom:50px"><div class="shd mini w5sh"><span class="shp">${w5Ic(k)}</span><span class="qhn">${X.no}<small>회</small></span><h1>${esc(X.ty.map(n=>w5Ty(n).ko).join(' · '))}</h1><span class="qhu">${esc(X.uz)}</span></div>
+ app.innerHTML=topBar(`쓰기 ${N} · ${X.no}회`,true)+`<div class="wrap c${CF.c} w5w" style="padding-top:14px;padding-bottom:50px"><div class="shd mini w5sh"><span class="shp">${w5Ic(k)}</span><span class="qhn">${X.no}<small>회</small></span><h1>${X.ty.map(n=>`<span style="white-space:nowrap">${esc(w5Ty(n).ko)}</span>`).join(' · ')}</h1><span class="qhu">${esc(X.uz)}</span></div>
   <div class="stb s3" role="tablist">${B.map(b=>`<button role="tab" data-t5="${b[0]}" class="${tab===b[0]?'on':''} ${op[b[0]]?'':'lk'}">${qIc(b[1])}<span><b>${b[2]}</b><small>${b[3]}</small></span>${op[b[0]]?'':LKH}</button>`).join('')}</div><div id="tb"></div></div>`;
  bindSound();$('#bk').onclick=()=>viewW51();
  app.querySelectorAll('[data-t5]').forEach(b=>b.onclick=()=>{const x=b.dataset.t5;if(!op[x]){sfx.bad();toast(x==='g'?"Avval usulni oxirigacha o'qing":"Avval usul va qoliplarni o'qing");return}sfx.pop();viewX51(k,x)});
@@ -2943,7 +3006,7 @@ const W5ST=['Oldiga qaraymiz','Orqasiga qaraymiz','Izni topamiz','Yozamiz'];
 function w5XU(X){const one=j=>{const c=j?'㉡':'㉠',q=X.b[j];return{t:`${c} ni topamiz`,h:`<div class="s5d">${w5Doc(X,b=>b<j?w5B(b,X.b[b].m[0],'ok'):w5B(b,'',b===j?'on':''))}</div><ol class="s5 u5">${X.st[j].map((x,i)=>`<li ${i?'hidden':''}><b>${W5ST[i]}</b><span>${w5Ko(x)}</span></li>`).join('')}</ol><button class="btn line full s5n">Keyingi qadam</button>
    <div class="s5r" hidden><h4>To'g'ri javob</h4><div class="ok5 ko">${q.m.map(m=>`<b>${esc(m)}</b>`).join('')}</div><h4>Nega bunday emas</h4>${X.bd[j].map(x=>`<div class="no5"><p class="n ko">${esc(x[0])}</p><span>${w5Ko(x[1])}</span></div>`).join('')}</div>`,
   on(el){let i=1;const L=[...el.querySelectorAll('.s5 li')],b=el.querySelector('.s5n'),d=el.querySelector('.s5d');b.onclick=()=>{sfx.pop();L[i++].hidden=false;if(i===3)d.classList.add('s'+(j+1));if(i>=L.length){b.remove();d.innerHTML=w5Doc(X,z=>z<=j?w5B(z,X.b[z].m[0],'ok'):w5B(z));el.querySelector('.s5r').hidden=false;sfx.ok()}L[i-1].scrollIntoView({block:i>=L.length?'center':'nearest',behavior:reduced?'auto':'smooth'})}}}};
- return[{ic:'news',t:X.rec?'Imtihonda tushgan savol':'Imtihonda shunday tushgan',h:`<button class="sc5" id="shb"><img src="${X.img}" alt="제${X.no}회 51-savol varag'i"><span>Kattalashtirib ko'rish</span></button>${X.rec?`<p class="t-s mute" style="margin:9px 2px 0">Bu savolning rasmiy varag'i chiqmagan. Matni qayta tiklangan, rasmi shunga qarab chizilgan.</p>`:''}<p class="tr5 u5t">${esc(X.u)}</p><h4>Kitobdagi turi</h4><div class="ty5">${X.ty.map(n=>`<div><b class="ko">${n}. ${esc(w5Ty(n).ko)}</b><span>${esc(w5Ty(n).uz)}</span></div>`).join('')}</div><h4>Avval uch narsani bilib oling</h4><div class="wh5 one w3">${['Kim yozyapti?','Kimga?','Nima uchun?'].map((t,i)=>`<div><i>${i+1}</i><span><b>${t}</b>${esc(X.who[i])}</span></div>`).join('')}</div>`,on(el){el.querySelector('#shb').onclick=()=>{sfx.pop();zoomImg(X.img)}}},one(0),one(1)]}
+ return[{ic:'news',t:X.rec?'Imtihonda tushgan savol':'Imtihonda shunday tushgan',h:`<button class="sc5" id="shb"><img src="${X.img}" alt="제${X.no}회 ${N}-savol varag'i"><span>Kattalashtirib ko'rish</span></button>${X.rec?`<p class="t-s mute" style="margin:9px 2px 0">${X.rec===2?`Rasmiy varaq chiqmagan. Matn ${X.no}-imtihonda tushgan mavzu va javoblar asosida qayta yozilgan, so'zma-so'z asl matn emas.`:"Bu savolning rasmiy varag'i chiqmagan. Matni qayta tiklangan, rasmi shunga qarab chizilgan."}</p>`:''}<p class="tr5 u5t">${esc(X.u)}</p><h4>Kitobdagi turi</h4><div class="ty5">${X.ty.map(n=>`<div><b class="ko">${n}. ${esc(w5Ty(n).ko)}</b><span>${esc(w5Ty(n).uz)}</span></div>`).join('')}</div><h4>Avval uch narsani bilib oling</h4><div class="wh5 one w3">${CF.who.map((t,i)=>`<div><i>${i+1}</i><span><b>${t}</b>${esc(X.who[i])}</span></div>`).join('')}</div>`,on(el){el.querySelector('#shb').onclick=()=>{sfx.pop();zoomImg(X.img)}}},one(0),one(1)]}
 /* mashq ro'yxati */
 function w5XM(el,k){const X=w5X(k),q=w5Q(k),dn=w5X11.filter(i=>w5XN(q,i)),ok=q.filter(x=>x>0).length,all=dn.length===11,ps=all&&ok>=16,nx=w5X11.find(i=>!w5XN(q,i)),bad=w5X11.filter(i=>w5XN(q,i)&&(q[i*2]===0||q[i*2+1]===0)),z=w5Mk(k);
  const nm=i=>{const D=X.d[i];return(/^제목/.test(D.x[0])?D.x[0]:D.h||(D.x[0]==='L'?D.x[1]:D.x[0])).replace(/^제목:\s*/,'')};
@@ -2958,15 +3021,15 @@ function w5XM(el,k){const X=w5X(k),q=w5Q(k),dn=w5X11.filter(i=>w5XN(q,i)),ok=q.f
 function w5XR(k,L,one){const X=w5X(k);let p=0,pts=0;const out=()=>{w5Tab[k]='m';viewX51(k,'m')};
  const fin=()=>{const q=w5Q(k);if(one||!w5X11.every(i=>w5XN(q,i)))return out();const ok=q.filter(x=>x>0).length,pct=Math.round(ok/22*100),ps=pct>=W5P.pass,st=pct>=90?3:pct>=80?2:1,fr=w5Put(k,pct,st);if(fr)pts+=award(W5P.step);w5Save();const nx=W5X[W5X.indexOf(k)+1],bad=w5X11.filter(i=>q[i*2]===0||q[i*2+1]===0);if(ps)sfx.win();
   winScreen({ok:ps,stamp:ps?'합격':0,title:ps?`${X.no}회 savoli tugadi`:'Yana ozgina qoldi',sub:ps?nx?fr?`Ochildi: ${w5Nm(nx)}`:`22 ta bo'sh joydan ${ok} tasi to'g'ri.`:"Hamma imtihon savollari tugadi. Endi qo'shimcha mashqlarni ishlang.":`22 ta bo'sh joydan ${ok} tasi to'g'ri. Keyingi savol uchun 16 ta kerak.`,stars:ps?st:0,stats:[[pct+'%','natija'],[`${ok}/22`,"to'g'ri"],[ptsTxt(pts),'ball']],
-   primary:ps?nx?[w5Nm(nx),()=>w5Go(nx)]:['51 bosqichlari',()=>viewW51()]:[`Xatolarni qayta ishlash (${bad.length})`,()=>w5XR(k,bad)],secondary:ps?nx?['51 bosqichlari',()=>viewW51()]:null:["Usulni qayta ko'rish",()=>{w5Pg[k+'d']=0;viewX51(k,'d')}],tertiary:ps&&bad.length?[`Xatolarni qayta ishlash (${bad.length})`,()=>w5XR(k,bad)]:null})};
+   primary:ps?nx?[w5Nm(nx),()=>w5Go(nx)]:[`${N} bosqichlari`,()=>viewW51()]:[`Xatolarni qayta ishlash (${bad.length})`,()=>w5XR(k,bad)],secondary:ps?nx?[`${N} bosqichlari`,()=>viewW51()]:null:["Usulni qayta ko'rish",()=>{w5Pg[k+'d']=0;viewX51(k,'d')}],tertiary:ps&&bad.length?[`Xatolarni qayta ishlash (${bad.length})`,()=>w5XR(k,bad)]:null})};
  const draw=()=>{const i=L[p],D=w5XD(X,i),A=['',''],R=[null,null];let tr=0,end=0,hl=0;const need=j=>!(R[j]&&R[j].ok);
   const seg=()=>{const z=w5Q(k);return w5X11.map(j=>{const s=w5XN(z,j)?Math.min(z[j*2],z[j*2+1]):-1;return `<i class="${j===i&&!end?'cu':s<0?'':s===2?'a':s?'b':'z'} ${j===3||j===6||j===10?'gp':''}"></i>`}).join('')};
-  const P=w5Pen({c:1,cls:'xr5',D,A,re:i===10,lab:w5XP(X,i),tools:D.hp?`<button id="nt" hidden>Izoh</button><button id="yo" class="yo5"></button>`:`<button id="nt" hidden>Izoh</button><button id="iz" ${i<6?'hidden':''}>Izlar</button><button id="idk">Bilmayman</button>`,
+  const P=w5Pen({c:CF.c,cls:'xr5',D,A,re:i===10,lab:w5XP(X,i),tools:D.hp?`<button id="nt" hidden>Izoh</button><button id="yo" class="yo5"></button>`:`<button id="nt" hidden>Izoh</button><button id="iz" ${i<6?'hidden':''}>Izlar</button><button id="idk">Bilmayman</button>`,
    bar:`<button class="x" id="xx" aria-label="Chiqish">${IC.x}</button><div class="sg5">${seg()}</div><span class="gzn">${i+1}/11</span>`,
    lock:j=>!need(j),off:()=>end,on:()=>{if(tr){const m=$('#ms');if(m)m.classList.add('old51')}},lab2:b=>need(1-b)&&!W5C.nz(A[1-b])?`${b?'㉠':'㉡'} ga o'tish`:'Tekshirish',go:b=>go(b)});
   const chk=j=>W5C.nz(A[j])?W5C.check(D.b[j],A[j],w5Pre(D,j)):{ok:0,c:0,s:0,t:'',no:1};
   const set=v=>{const r=w5R(k);if(!r.r||w5Q(k)!==r.r)r.r=[];r.rw=weekId();v.forEach((s,j)=>{r.r[i*2+j]=one?Math.max(s,r.r[i*2+j]||0):s});for(let j=0;j<i*2;j++)if(r.r[j]===undefined)r.r[j]=null;w5Save()};
-  const close=()=>{end=1;P.stop();let g=0;const v=[0,1].map(j=>R[j].ok?R[j].sc:0);[0,1].forEach(j=>{if(R[j].ok)g+=w5Pt(`w51:${k}:${i}${j}`,R[j].sc===2?W5P.q:W5P.q2)});pts+=g;set(v);const al=v.every(x=>x>0);al?sfx.ok():sfx.bad();app.querySelector('.sg5').innerHTML=seg();P.W.classList.add('end51');P.W.classList.remove('rd5');app.querySelectorAll('.xlb button,.hp5').forEach(b=>b.remove());
+  const close=()=>{end=1;P.stop();let g=0;const v=[0,1].map(j=>R[j].ok?R[j].sc:0);[0,1].forEach(j=>{if(R[j].ok)g+=w5Pt(`${ID}:${k}:${i}${j}`,R[j].sc===2?W5P.q:W5P.q2)});pts+=g;set(v);const al=v.every(x=>x>0);al?sfx.ok():sfx.bad();app.querySelector('.sg5').innerHTML=seg();P.W.classList.add('end51');P.W.classList.remove('rd5');app.querySelectorAll('.xlb button,.hp5').forEach(b=>b.remove());
    P.dc.className='s1 s2';P.dc.removeAttribute('style');P.dc.innerHTML=w5Doc(D,j=>w5B(j,R[j].ok?R[j].t:D.b[j].m[0],R[j].ok?'ok':'no'),1);
    $('#rs').innerHTML=[0,1].map(j=>{const r=R[j],q=D.b[j],ot=q.m.filter(m=>!r.ok||W5C.cn(m)!==W5C.cn(r.t));return `<div class="r5 ${r.ok?'ok':'no'}"><div class="r5h"><b>${j?'㉡':'㉠'} ${r.ok?r.sc===1?r.h?"To'g'ri, yordam bilan":"To'g'ri, ikkinchi urinishda":"To'g'ri!":r.no?"To'g'ri javob":'Xato'}</b></div>${r.ok?r.sp?`<p class="sp5">Bo'sh joylarga e'tibor bering: <b class="ko">${esc(r.sp)}</b></p>`:'':(r.no?'':w5You(q,r)+w5Say(q,r,1))+`<p class="an5 ko">${r.no?'':"<small>To'g'ri javob</small>"}${q.m.map(esc).join('<br>')}</p>`}<p class="x5">${w5Ko(q.x)}</p>${r.ok&&ot.length?`<p class="ot5">${i===10&&!X.rec?'Rasmiy javoblarda':"Bunday ham bo'ladi"}: <b class="ko">${ot.map(esc).join(' / ')}</b></p>`:''}</div>`}).join('')+(D.n?`<div class="tip5 n5">${qIc('bulb')}<span><b>${D.ch?"Nima o'zgardi":'Qaysi qoliplar'}</b>${w5Ko(D.n)}</span></div>`:'')+(i===10?`<button class="btn line full" id="shb" style="margin-top:14px">${X.rec?'Savol varag\'ini ko\'rish':'Asl varaqni ko\'rish'}</button>`:'')+`<p class="tr5 u5t">${esc(D.u)}</p>${al?'':`<p class="nt5">Boshqacha yozilgan to'g'ri gap ham bo'lishi mumkin, shubhalansangiz ustozdan so'rang.</p>`}`;
    {const s=$('#shb');if(s)s.onclick=()=>zoomImg(X.img)}
@@ -2986,6 +3049,17 @@ function w5XR(k,L,one){const X=w5X(k);let p=0,pts=0;const out=()=>{w5Tab[k]='m';
   else{$('#iz').onclick=e=>{sfx.pop();P.hint();e.currentTarget.hidden=true};$('#idk').onclick=ans}
   $('#xx').onclick=()=>{P.stop();out()}};
  draw()}
+
+return{N,ID,view:viewW51,of:w51Of,hit:w51Hit,ok:w51Ok,A:W5A,tv:w51View}}
+const W5Z={
+w51:w5Make({N:51,c:1,gp:'letter',wh:'Qayerda uchraydi',who:['Kim yozyapti?','Kimga?','Nima uchun?'],
+ X:['x60','x64','x83','x91','x96','x102','x108','x109'],K:['1','2','A','3','4','B','5','6','C','7','8','D','9','10','E','F'],
+ G:[["E'lon va so'rov",0,['1','2','A']],['Iltimos va uzr',2,['3','4','B']],["O'zgartirish va rad etish",1,['5','6','C']],['Taklif va minnatdorchilik',3,['7','8','D']],['Tavsiya va maslahat',4,['9','10','E']],['Yakuniy sinov',0,['F']]],
+ ph:Object.fromEntries([60,64,83,91,96,102,108,109].map(n=>['x'+n,`k3-51-${n}.jpg`])),pt:{1:'mega',2:'phones',3:'bell-2',4:'glasses',5:'clock',6:'cups',7:'e64-3',8:'quill',9:'trip-4',10:'compass',A:'check-k',B:'check-k',C:'check-k',D:'check-k',E:'check-k',F:'check-k'}}),
+w52:w5Make({N:52,c:4,text:1,gp:'pad',wh:'Qanday mavzular tushadi',who:['Mavzu nima?','Qanday tuzilgan?','Xulosasi nima?'],
+ X:['x60','x64','x83','x91','x96','x102','x108','x109'],K:['1','2','A','3','4','B','5','6','C','7','D'],
+ G:[['Xulosa va sabab',0,['1','2','A']],['Burilish va misol',2,['3','4','B']],['Maqol, yaxshi va yomon tomon',3,['5','6','C']],['Solishtirish',1,['7']],['Yakuniy sinov',0,['D']]],
+ ph:Object.fromEntries([60,64,83,91,96,102,108,109].map(n=>['x'+n,`k3-52-${n}.jpg`])),pt:{1:'target-0',2:'cork',3:'glasses',4:'bulb',5:'quill',6:'masks',7:'chess',A:'check-k',B:'check-k',C:'check-k',D:'check-k'}})};
 async function viewQT(gid){
  const K=await loadKurs(S.acc.track),t=tp(S.prog,S.acc.track);if(!K)return viewHome();
  if(typeof gid==='string'){const i=K.groups.findIndex(G=>G.id===gid);if(i>=0)qtSel=i}
@@ -3012,7 +3086,7 @@ async function viewSection(id,tab,back){
  if(!X.exams)return viewSoon(X,back);
  {const t0=tp(S.prog,S.acc.track);if(!qtOpen(t0,X)&&(qtCapped(X)||!qtBlock(t0,X))){app.innerHTML=topBar(`${X._g.ko} ${X.n}`,true)+`<div class="wrap"><div class="card" style="text-align:center"><div class="sad">${LOCK.replace('width="16" height="16"','width="34" height="34"')}</div><div class="t-h">Bu savol turi hali yopiq</div><p class="mute">${CAPMSG}. Ustoz ochganda shu yerda paydo bo'ladi.</p></div></div>`;bindSound();$('#bk').onclick=()=>(back||viewQT)();return}
   if(!qtOpen(t0,X)){const p=qtBlock(t0,X);app.innerHTML=topBar(`${X._g.ko} ${X.n}`,true)+`<div class="wrap"><div class="card" style="text-align:center"><div class="sad">${LOCK.replace('width="16" height="16"','width="34" height="34"')}</div><div class="t-h">Bu savol turi hali yopiq</div><p class="mute">Avval «${esc(p.n)} · ${esc(p.ko)}» savol turidagi ${p.exams.length} ta imtihonning har biridan ${PASSL}% oling.</p><button class="btn" id="pv">Oldingi savol turiga o'tish</button></div></div>`;bindSound();$('#bk').onclick=()=>(back||viewQT)();$('#pv').onclick=()=>viewSection(p.id,'mashq',back);return}}
- const G=X._g,C=await loadContent(S.acc.track),vid=(C.videos||{})['q:'+id],t=tp(S.prog,S.acc.track),qp=qpGet(t,id),max=exMax(X.exams[0]);back=back||(id==='w51'?()=>viewW51():viewQT);
+ const G=X._g,C=await loadContent(S.acc.track),vid=(C.videos||{})['q:'+id],t=tp(S.prog,S.acc.track),qp=qpGet(t,id),max=exMax(X.exams[0]);back=back||(W5Z[id]?()=>W5Z[id].view():viewQT);
  tab=tab||LTAB[id]||(Object.keys(qp).length?'mashq':'dars');LTAB[id]=tab;
  const trackName=(TRACKS[S.acc.track]||{}).name||'TOPIK';
  const cc=qCol(X),PG=X.exams.filter(e=>mEx(qp,e)).length,pic=phQ(X)?phI(phQ(X),1):G.id==='w'&&WP[X.n]?`<svg class="qpi wpi" viewBox="0 0 135 88" aria-hidden="true">${WP[X.n]}</svg>`:qPic(X);
@@ -5771,7 +5845,7 @@ function tkLabel(it){const n=it.n||0;if(it.per){const k=Object.keys(it.per).leng
  case'rev':return `${it.f}–${it.to}-so'zlarni yodlang (kartochkalar)`;
  case'learn':return it.u1===it.u2?`${it.u1}-bo'lim so'zlarini yodlang (bo'lim testidan o'ting)`:`${it.u1}–${it.u2}-bo'limlar so'zlarini yodlang (bo'lim testlaridan o'ting)`;
  case'gram':return `${it.r?it.r[0]+'–'+it.r[1]+'-grammatikalar':(it.c||[]).length+' ta grammatika'}${` · mashqdan ${TK_PASS}%${n?`, keyin har biriga ${n} ta misol`:''}`}`;
- case'qt':return it.x==='w51'?'쓰기 51: navbatdagi bosqichni tugating':it.x==='w53'?'쓰기 53: navbatdagi bosqichni tugating':`«${esc(it.nm||'')}» mashqini ishlang`;
+ case'qt':return W5Z[it.x]?`쓰기 ${W5Z[it.x].N}: navbatdagi bosqichni tugating`:it.x==='w53'?'쓰기 53: navbatdagi bosqichni tugating':`«${esc(it.nm||'')}» mashqini ishlang`;
  default:return esc(it.x||'')}}
 /* o'quvchiga tegishli ishlar: T.who — kimlarga, it.per — har bir o'quvchiga alohida oraliq */
 function tkFor(T,login){const out=[];if(T.who&&!T.who.includes(login))return out;T.items.forEach((it,i)=>{if(it.per){const v=it.per[login];if(!v)return;out.push({it:Object.assign({},it,v,{per:null}),i})}else out.push({it,i})});return out}
@@ -5784,7 +5858,7 @@ async function tkStatus(T,it,i,prog,msgs){const tk=((prog.tk||{})[T.id]||{})[i],
  if(it.t==='gram'){const G=(msgs&&msgs.gx)||[],n=it.n||0;
   const tg={n,at:T.at,g:it.g?1:0},P=(it.c||[]).map(id=>gmP(tg,t,id,G)),N=P.length,e=P.filter(x=>x.p).length,k=P.reduce((a,x)=>a+x.k,0);
   return{done:P.every(x=>x.ok),txt:`mashq ${e}/${N}${n?` · misol ${k}/${N*n}`:''}`,pc:tkgPc(P.map(x=>[x.p,x.k]),n),gm:{N,e,kd:P.filter(x=>x.k>=n).length,w:P.reduce((a,x)=>a+x.w,0),op:P.some(x=>x.p)}}}
- if(it.t==='qt'){const q=(t.qt||{})[it.x]||{},hit=Object.values(q).some(e=>e&&e.t>=T.at);if(it.x==='w51'){const w=w51Of(prog);return{done:hit||!!tk||w51Hit(prog,T.at),txt:`${w.n}/${w.of} bosqich`,pc:Math.min(95,Math.round(w.n/w.of*100))}}if(it.x==='w53'){const w=w53Of(prog),h=w53Hit(prog,T.at);return{done:h||hit||!!tk,txt:`${w.n}/${w.of} bosqich`,pc:Math.min(95,(w.d||0)*20)}}return{done:hit||!!tk,txt:hit?'ishlandi':''}}
+ if(it.t==='qt'){const q=(t.qt||{})[it.x]||{},hit=Object.values(q).some(e=>e&&e.t>=T.at);if(W5Z[it.x]){const Z=W5Z[it.x],w=Z.of(prog);return{done:hit||!!tk||Z.hit(prog,T.at),txt:`${w.n}/${w.of} bosqich`,pc:Math.min(95,Math.round(w.n/w.of*100))}}if(it.x==='w53'){const w=w53Of(prog),h=w53Hit(prog,T.at);return{done:h||hit||!!tk,txt:`${w.n}/${w.of} bosqich`,pc:Math.min(95,(w.d||0)*20)}}return{done:hit||!!tk,txt:hit?'ishlandi':''}}
  if(it.t==='self'||it.t==='rev'){const P=tk||{},N=Math.max(1,it.to-it.f+1),old=T.at<TK_NEW&&P.s!=null,yd=it.t==='self'||!!P.rd||old,ok=(P.t||0)>=TK_PASS||(old&&it.t==='self'),yp=yd?1:tkLdFrac(P.ld,N);
   return it.t==='rev'?{done:yd,txt:yd?'bajarildi':`${Math.round(yp*100)}%`,P,N,yd,ok,yp,only:1}:{done:ok,txt:P.t!=null?`eng yaxshi ${P.t}% · ${TK_PASS}% kerak`:(old?P.s+'%':''),P,N,yd:true,ok,yp:1,only:1}}
  if(tk)return{done:true,txt:'✓',ans:tk.ans||'',at:tk.at};return{done:false,txt:''}}
@@ -5823,7 +5897,7 @@ async function tkGo(T,it,i,sub){sfx.pop();const tr=S.acc.track;
  TK_CUR=null;
  if(it.t==='learn'){openUnit=it.u1;return viewPath()}
  if(it.t==='gram')return tkGramOpen(T,it,i,sub);
- if(it.t==='qt'&&it.x==='w51')return viewW51(viewHome);if(it.t==='qt'&&it.x==='w53')return viewQT('w').then(()=>openW53(viewHome));if(it.t==='qt')return viewSection(it.x,'mashq',viewHome);
+ if(it.t==='qt'&&W5Z[it.x])return W5Z[it.x].view(viewHome);if(it.t==='qt'&&it.x==='w53')return viewQT('w').then(()=>openW53(viewHome));if(it.t==='qt')return viewSection(it.x,'mashq',viewHome);
  if(it.t==='media')return viewMedia();
  tkMark(T,i)}
 const TK_ASK={media:["Nima haqida ekan? Topgan 3 ta yangi so'zingizni ham yozing","Masalan: Shifokor ayol kasalxonaga qaytdi. 환자 — bemor, 수술 — operatsiya, 퇴원 — kasalxonadan chiqish"],mock:["Nechta to'g'ri chiqdi? Qaysi savollarda xato qildingiz?","Masalan: 50 tadan 34 ta to'g'ri. 12, 19, 25-savollarda xato qildim, so'zlarni bilmadim"],text:["Javobingizni yoki natijani yozing","Masalan: bajargan mashqingiz javoblari yoki yozgan matningiz"]};
@@ -6169,7 +6243,7 @@ async function viewTeacher(){
  app.innerHTML=`<div class="top">${tTab!=='home'?'<button class="ib" id="thm" aria-label="Bosh panel">'+IC.back+'</button>':''}<div class="t">${tTab==='sched'?TNM.sched:'Ustoz paneli'}</div>${isStandalone()?'':'<button class="ib tins" id="ins" aria-label="Telefonga o\'rnatish">📲</button>'}${soundBtn()}<button class="ib" id="lo" aria-label="Chiqish">${IC.out}</button></div><div class="wrap" style="max-width:860px">
   ${DEMO?`<div class="dmn">Namuna: o'zgarishlar faqat shu qurilmada qoladi</div>`:''}
   ${tTab==='sched'?'':tHead(tTab,TNM[tTab]||'')}<div class="tdrw" id="tdrw"><div class="tdrb" id="tdrb"></div><nav class="tdrp"><div class="tdrh"><b>Menyu</b><button class="ib" id="tdrx" aria-label="Yopish">✕</button></div><div class="tabs tdl"><button data-t="home" class="${tTab==='home'?'on':''}"><i>🏠</i><span>Bosh panel</span></button><button data-t="list" class="${tTab==='list'?'on':''}"><i>👥</i><span>O'quvchilar</span></button><button data-t="grp" class="${tTab==='grp'?'on':''}"><i>🗂️</i><span>Guruhlar</span></button><button data-t="sched" class="${tTab==='sched'?'on':''}"><i>📅</i><span>Jadval va oylik</span></button><button data-t="gx" class="${tTab==='gx'?'on':''}"><i>✍️</i><span>Grammatika misollari</span></button><button data-t="task" class="${tTab==='task'?'on':''}"><i>📋</i><span>Vazifalar</span></button><button data-t="hw" class="${tTab==='hw'?'on':''}"><i>📝</i><span>Lug'at tekshirish</span></button><button data-t="vr" class="${tTab==='vr'?'on':''}"><i>📍</i><span>Lug'atda yetgan joyi</span></button><button data-t="hard" class="${tTab==='hard'?'on':''}"><i>🧠</i><span>Qiyin so'zlar</span></button><button data-t="msg" class="${tTab==='msg'?'on':''}"><i>✉️</i><span>Xabarlar</span></button><button data-t="draw" class="${tTab==='draw'?'on':''}"><i>🎡</i><span>Qur'a tashlash</span></button><button data-t="mock" class="${tTab==='mock'?'on':''}"><i>⏱️</i><span>Mock test</span></button><button data-t="game" class="${tTab==='game'?'on':''}"><i>🎮</i><span>Jonli o'yin</span></button><button data-t="med" class="${tTab==='med'?'on':''}"><i>🎧</i><span>Media</span></button><button data-t="video" class="${tTab==='video'?'on':''}"><i>🎬</i><span>Video darslar</span></button><button data-t="add" class="${tTab==='add'?'on':''}"><i>➕</i><span>Yangi o'quvchi</span></button><button data-t="news" class="${tTab==='news'?'on':''}"><i>📣</i><span>E'lonlar</span></button><button data-t="tg" class="${tTab==='tg'?'on':''}"><i>✈️</i><span>Telegram</span></button><button data-t="att" class="${tTab==='att'?'on':''}"><i>⚠️</i><span>E'tibor kerak</span></button><button data-t="set" class="${tTab==='set'?'on':''}"><i>⚙️</i><span>Sozlamalar</span></button></div><button class="tdpv" id="tdpv"><i>👁</i><span>O'quvchi ko'zi bilan</span></button></nav></div><div id="tc"><p class="mute">Yuklanmoqda…</p></div></div>`;
- app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 26.12.2026 · 13:07</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
+ app.insertAdjacentHTML('beforeend','<div class="verl">Platforma versiyasi: 26.12.2026 · 14:16</div>');bindSound();$('#lo').onclick=logout;app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;viewTeacher()});{const on=app.querySelector('.tabs .on'),tb=app.querySelector('.tabs');if(on&&tb)tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.offsetWidth)/2}{const ins=$('#ins');if(ins)ins.onclick=()=>{sfx.pop();installGuide()}}tmOpen=null;if(tTab!=='msg')msgBadge();{const d=$('#tdrw'),op=()=>{if(d.classList.contains('on')){d.classList.remove('on');return}d.classList.add('on');sfx.pop()},cl=()=>d.classList.remove('on');{const tb=$('#tmn');if(tb)tb.onclick=op}$('#tdrb').onclick=cl;$('#tdrx').onclick=cl}
  {const pv=()=>{sfx.pop();const d=$('#tdrw');if(d)d.classList.remove('on');pvPick()};$('#tdpv').onclick=pv;const h=$('#thm');if(h)h.onclick=()=>{tTab='home';viewTeacher()}}
  try{if(tTab==='home')await tHome();else if(tTab==='list')await tList();else if(tTab==='add')tForm(null);else if(tTab==='video')await tVideos();else if(tTab==='grp')await tGroups();else if(tTab==='task')await tTask();else if(tTab==='vr')await tReach();else if(tTab==='hard')await tHard();else if(tTab==='att')await tAttention();else if(tTab==='draw')await tDraw();else if(tTab==='hw')await tHw();else if(tTab==='med')await tMedia();else if(tTab==='mock')await tMock();else if(tTab==='game')await tGame();else if(tTab==='sched')await tSched();else if(tTab==='gx')await tGx();else if(tTab==='news')await tNews();else if(tTab==='msg')await tMsg();else if(tTab==='tg')await tTg();else tSettings()}catch(e){$('#tc').innerHTML=`<div class="card">Ma'lumotlarni olishda xatolik. Sahifani yangilang.</div>`}
 }
@@ -6194,12 +6268,12 @@ async function tList(){
  c.innerHTML=(rvOk?'':`<div class="card rvnew"><div class="t-h" style="font-size:19px">🔒 Yangi himoya: ballni qo'lda o'zgartirib bo'lmaydi</div><p class="t-s" style="margin:6px 0 10px">O'quvchilar mashq qilib xohlagancha ball olaveradi — chegara yo'q. Faqat ballni qo'lda katta songa o'zgartirib qo'yishni server qabul qilmaydi. Buning uchun Firebase qoidasini bir marta yangilang (2 daqiqa):</p>${rulesCard(true)}<button class="btn jade full" id="rvdone" style="margin-top:10px">Qoidani yangiladim (Publish bosdim)</button></div>`)+(sus.length?`<div class="card susc"><b>⚠ Ballari mos kelmayotgan o'quvchilar: ${sus.length}</b><p class="t-s mute" style="margin:4px 0 0">Qurilmadagi ball reytingdagidan juda katta farq qiladi. Ism ostidagi «⚠ Tekshirish» tugmasini bosing.</p></div>`:'')+`<div class="row" style="margin-bottom:12px"><div class="t-h grow">O'quvchilar (${accs.length})</div><button class="btn line sm" id="anl">📊 Tahlil</button><button class="btn gold sm" id="ghb">🎁 Tarix</button><button class="btn sm" id="ad">+ Qo'shish</button></div>${chips}<div class="actsum"><span><i class="ad on"></i>Bugun faol: <b>${sumA.on}</b></span><span><i class="ad mid"></i>1–3 kun: <b>${sumA.mid}</b></span><span><i class="ad off"></i>4+ kun kirmagan: <b>${sumA.off}</b></span></div><div class="slist">${shown.map(a=>{const p=prog[a.login]||normProg(null),t=tp(p,a.track),V=S.vocab[a.track],st=calcStats(p,a.track),L=lvlOf(st.score);
   const tot=V?V.units.length:0,dun=V?V.units.filter(U=>unitPassed(t,U.n)).length:0,atts=Object.values(t.units).flatMap(x=>x.att||[]).sort((x,y)=>x.t-y.t),la=atts[atts.length-1],gn=gname(a.group);
   return `<div class="card"><div class="hello"><div class="ava" style="width:46px;height:46px;font-size:20px">${esc((a.name||a.login)[0])}</div><div class="grow"><b>${esc(a.name||a.login)}</b><div class="t-s mute">${esc(a.login)} · ${esc((TRACKS[a.track]||{}).name||a.track)}</div><div class="ago ${actC(p.last)}"><i class="ad ${actC(p.last)}"></i>${ago(p.last)}</div></div>${gn?`<span class="pill p">${esc(gn)}</span>`:''}</div>
-   <div class="row" style="margin-top:12px">${lvChip(L.n)}<span class="pill">${esc(st.pos)}</span>${tot?`<span class="pill">Bo'lim ${dun}/${tot}</span>`:''}${la?`<span class="pill ${la.s>=S.settings.pass?'ok':'bad'}">Test ${la.s}%</span>`:''}<span class="pill g">${st.score} ball · hafta ${st.week||0}</span>${p.w51&&p.w51.at?`<button class="pill w5p" data-w51="${esc(a.login)}">쓰기 51 · ${w51Of(p).n}/${w51Of(p).of} bosqich ›</button>`:''}${p.w53?`<button class="pill w5p" data-w5="${esc(a.login)}">쓰기 53 · ${p.w53.n||0}/${p.w53.of||28} bosqich ›</button>`:''}</div>${(()=>{const os=openSummary(a.track,(a.open||{})[a.track]);return os?`<div class="t-s" style="margin-top:10px"><b>Ochiq:</b> ${esc(os)}</div>`:''})()}
+   <div class="row" style="margin-top:12px">${lvChip(L.n)}<span class="pill">${esc(st.pos)}</span>${tot?`<span class="pill">Bo'lim ${dun}/${tot}</span>`:''}${la?`<span class="pill ${la.s>=S.settings.pass?'ok':'bad'}">Test ${la.s}%</span>`:''}<span class="pill g">${st.score} ball · hafta ${st.week||0}</span>${Object.values(W5Z).map(Z=>p[Z.ID]&&p[Z.ID].at?`<button class="pill w5p" data-wz="${Z.ID}" data-wl="${esc(a.login)}">쓰기 ${Z.N} · ${Z.of(p).n}/${Z.of(p).of} bosqich ›</button>`:'').join('')}${p.w53?`<button class="pill w5p" data-w5="${esc(a.login)}">쓰기 53 · ${p.w53.n||0}/${p.w53.of||28} bosqich ›</button>`:''}</div>${(()=>{const os=openSummary(a.track,(a.open||{})[a.track]);return os?`<div class="t-s" style="margin-top:10px"><b>Ochiq:</b> ${esc(os)}</div>`:''})()}
    <div class="row t-s mute" style="margin-top:12px"><span class="grow">Oxirgi faollik: ${fmtDate(p.last)}</span>${tSuspect(a,st,BD[a.login])?`<button class="btn red sm" data-sus="${esc(a.login)}">⚠ Tekshirish</button>`:''}<button class="btn gold sm" data-gift="${esc(a.login)}">🎁 Ball</button><button class="btn line sm" data-e="${esc(a.login)}">Tahrirlash</button><button class="btn sm" data-v="${esc(a.login)}">Ko'rish</button></div></div>`}).join('')||`<div class="card mute">Bu guruhda hali o'quvchi yo'q.</div>`}</div><div style="margin-top:24px">${previewCard()}</div>`;
  $('#ad').onclick=()=>{tTab='add';viewTeacher()};
  c.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tGrpF=b.dataset.f;tList()});
  c.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const a=accs.find(x=>x.login===b.dataset.e);tTab='add';app.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='add'));tForm(a,prog[a.login])});
- c.querySelectorAll('[data-w51]').forEach(b=>b.onclick=()=>{sfx.pop();w51View(accs.find(x=>x.login===b.dataset.w51),prog[b.dataset.w51])});c.querySelectorAll('[data-w5]').forEach(b=>b.onclick=()=>{sfx.pop();w53View(accs.find(x=>x.login===b.dataset.w5),prog[b.dataset.w5])});
+ c.querySelectorAll('[data-wz]').forEach(b=>b.onclick=()=>{sfx.pop();W5Z[b.dataset.wz].tv(accs.find(x=>x.login===b.dataset.wl),prog[b.dataset.wl])});c.querySelectorAll('[data-w5]').forEach(b=>b.onclick=()=>{sfx.pop();w53View(accs.find(x=>x.login===b.dataset.w5),prog[b.dataset.w5])});
  $('#ghb').onclick=()=>{sfx.pop();giftHistory()};
 $('#anl').onclick=()=>{sfx.pop();tAnalysis()};
  {const ag=$('#attgx');if(ag)ag.onclick=()=>{tTab='gx';viewTeacher()};const AL=attList(accs,prog);c.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{const x=AL.find(y=>y.a.login===b.dataset.att);if(x)attRemind(x.a,x.why)})}
@@ -7877,7 +7951,7 @@ button.scl{width:100%;font:inherit;color:inherit;text-align:start;cursor:pointer
 .qx .qb{padding:13px 14px 16px}.qx em,.w5e .qb em{font-size:26px}.qx b,.qx.wx b{font-size:19.5px;line-height:1.25;margin-top:5px}.qx .qb>span:not(.whr):not(.wpr):not(.stars){font-size:16px;line-height:1.35;color:#3d3740;margin-top:5px}.qx .qb i{font-size:15.5px;line-height:1.35;margin-top:auto;padding-top:9px}
 .qx.w .qb{padding:16px}.qx.w em{font-size:29px}.qx.w b{font-size:21px}.qx.w.lk .qb{padding-right:44px}
 .qx .qs:has(.k3) .qok{top:10px;right:auto;left:10px;width:38px;height:38px}.qx .qs:has(.k3) .ring{top:9px;right:auto;left:9px;width:50px;height:50px;box-shadow:0 3px 9px rgba(20,5,20,.35)}
-.w5w .qx.w5e .qs{height:auto}
+.w5w .qx.w5e .qs,.w5w .qx.w5c .qs{height:auto}
 /* davom etayotgan katta kartochka */
 .qhero:has(>.qhp>.k3):not(.ldh):not(.m5){padding-top:236px}.qhero:not(.ldh):not(.m5)>.qhp:has(>.k3){position:absolute;left:0;right:0;top:0;height:262px;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
 .qhero.x5h.ph5{padding-top:236px}.ph5>.k3{height:262px;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
@@ -7918,6 +7992,8 @@ button.scl{width:100%;font:inherit;color:inherit;text-align:start;cursor:pointer
 .qx.wx b{font-size:23px}.qx.wx .qb>span:not(.whr):not(.wpr){font-size:17.5px}.qx.wx.w .qs:has(.k3){min-height:250px}
 .shd:has(.shp>.k3){min-height:170px}.shd h1{font-size:34px}.shd .shp:has(.k3){width:42%}.va:has(.k3){flex-direction:column}.va .k3{aspect-ratio:2/1}.gjad:has(.k3),.gtst:has(>.k3){min-height:160px}}
 @media(min-width:700px){.qhero:has([src*="kp-h-"],[src*="kp-gana"]):not(.ldh){min-height:300px!important;padding-left:58%!important}.qhero:has([src*="kp-h-"],[src*="kp-gana"])>.qhp{width:58%!important}.qx.w:has([src*="kp-h-"],[src*="kp-gana"]){flex-direction:column}.qx.w:has([src*="kp-h-"],[src*="kp-gana"]) .qs{width:100%!important;aspect-ratio:2/1!important;min-height:0!important;border-radius:20px 20px 0 0!important}}
+
+@media(min-width:700px){.w5w .qx.w5t .qs:has(.kp,.k3){width:36%;min-height:206px}.w5w .qx.w5c.w:not(.w5t) .qs:has(.k3){min-height:262px}}
 </style>
 <style data-sk="y" media="not all">/* bosh oyna (kechagi ko'rinish): rang va tartib o'sha, faqat ustida rasm */
 .sec:has(>.k3){min-height:0;padding:0 0 17px;justify-content:flex-start}.sec>.k3{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
